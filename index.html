@@ -8,24 +8,30 @@
 <title>KAAMSETU | हर काम का डिजिटल साथी</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--navy:#102c59;--blue:#1765d1;--green:#12a66a;--ink:#17243b;--muted:#64748b;--bg:#f4f7fc;--line:#e5eaf2}
+:root{
+ --navy:#102c59;--blue:#1765d1;--green:#12a66a;
+ --ink:#17243b;--muted:#64748b;--bg:#f4f7fc;--line:#e5eaf2
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Hind,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,92%);margin:auto}
+
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;color:var(--navy);text-decoration:none}
 .logo-icon{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#1765d1,#102c59);color:#fff;display:grid;place-items:center;font-size:22px}
-.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .nav-links a{color:#34445e;text-decoration:none;font-weight:600;font-size:14px}
 .primary,.secondary{border:0;border-radius:11px;padding:12px 18px;font-weight:700}
 .primary{background:var(--blue);color:white}
 .primary:hover{background:#0e50ae}
 .secondary{background:#edf3ff;color:var(--blue)}
+
 .hero{background:linear-gradient(120deg,#102c59,#1765d1);color:#fff;padding:76px 0 85px;overflow:hidden;position:relative}
 .hero:after{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-170px;box-shadow:0 0 0 55px #ffffff09,0 0 0 110px #ffffff08}
 .hero-content{position:relative;z-index:1;max-width:720px}
@@ -35,6 +41,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .primary{background:#fff;color:var(--navy)}
 .hero .secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff40}
+
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-32px;position:relative;z-index:2}
 .stat{background:#fff;padding:20px;border-radius:16px;box-shadow:0 8px 30px #142b5010;text-align:center}
 .stat strong{display:block;font-size:25px;color:var(--blue)}
@@ -43,20 +50,29 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .section-head{text-align:center;margin-bottom:30px}
 .section-head h2{font-size:30px;margin:0 0 8px;color:var(--navy)}
 .section-head p{margin:0;color:var(--muted)}
+
 .category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .category{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 10px;text-align:center;transition:.2s;cursor:pointer}
 .category:hover,.category.active{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 8px 22px #1765d119}
 .category .emoji{font-size:28px;display:block;margin-bottom:9px}
 .category strong{font-size:13px}
-.search-panel{background:#fff;padding:18px;border-radius:16px;box-shadow:0 8px 25px #142b500b;display:flex;gap:12px;margin-bottom:24px}
-.search-panel input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:13px;outline:none}
-.search-panel input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+
+.search-panel{background:#fff;padding:20px;border-radius:18px;box-shadow:0 8px 25px #142b500b;margin-bottom:24px}
+.search-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search-heading strong{color:var(--navy);font-size:17px}
+.filter-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+.filter-grid input,.filter-grid select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff;outline:none}
+.filter-grid input:focus,.filter-grid select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1765d115}
+.filter-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.result-count{font-size:13px;color:var(--muted)}
+.reset-btn{border:0;background:#edf3ff;color:var(--blue);border-radius:9px;padding:10px 15px;font-weight:700}
+
 .business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .business-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;transition:.2s}
 .business-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #142b5012}
 .business-top{display:flex;align-items:center;gap:13px;margin-bottom:15px}
 .business-icon{width:49px;height:49px;border-radius:14px;background:#edf3ff;display:grid;place-items:center;font-size:24px;flex-shrink:0}
-.business-card h3{font-size:17px;margin:0 0 5px}
+.business-card h3{font-size:17px;margin:0 0 5px;overflow-wrap:anywhere}
 .business-card .category-name{font-size:12px;color:var(--blue);font-weight:700}
 .business-meta{color:var(--muted);font-size:13px;line-height:1.8}
 .business-desc{font-size:13px;color:#53627a;line-height:1.7;min-height:40px}
@@ -65,6 +81,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .details-btn{background:#edf3ff;color:var(--blue)}
 .whatsapp-btn{background:#e7f8ee;color:#087d43}
 .empty{text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:15px;padding:35px;color:var(--muted);grid-column:1/-1}
+
 .register-section{background:#fff}
 .register-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:start}
 .register-info{background:linear-gradient(145deg,#102c59,#1765d1);border-radius:20px;color:#fff;padding:30px;position:sticky;top:100px}
@@ -82,17 +99,21 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#43516a;line-height:1.6;margin:17px 0}
 .consent input{margin-top:4px;accent-color:var(--green)}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
-.status{margin-top:15px;font-size:14px;font-weight:600}
+.status{margin-top:15px;font-size:14px;font-weight:600;line-height:1.6}
+
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .how-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
 .how-card .emoji{font-size:30px}
 .how-card h3{font-size:17px}
 .how-card p{font-size:13px;color:var(--muted);line-height:1.7}
+
 footer{background:#0d2040;color:#d9e4f6;padding:40px 0 22px}
 .footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
 footer .logo{color:white}
 footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 .footer-bottom{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;font-size:12px;color:#aebed8}
+.footer-row a{color:#d9e4f6}
+
 .modal{display:none;position:fixed;inset:0;background:#08172dcc;z-index:50;padding:18px;align-items:center;justify-content:center}
 .modal.show{display:flex}
 .modal-box{background:#fff;width:min(480px,100%);border-radius:19px;padding:26px;position:relative;max-height:90vh;overflow:auto}
@@ -100,184 +121,282 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 .modal-box h2{padding-right:35px;margin-top:5px}
 .modal-box p{color:var(--muted);font-size:14px;line-height:1.8}
 .modal-whatsapp{display:block;text-decoration:none;text-align:center;background:#e7f8ee;color:#087d43;padding:13px;border-radius:10px;font-weight:800;margin-top:15px}
-@media(max-width:850px){.category-grid{grid-template-columns:repeat(3,1fr)}.business-grid{grid-template-columns:repeat(2,1fr)}.register-wrap{grid-template-columns:1fr}.register-info{position:static}}
-@media(max-width:600px){.nav{height:65px}.nav-links{gap:10px}.nav-links a{display:none}.logo{font-size:20px}.hero{padding:55px 0 70px}.stats{gap:8px}.stat{padding:14px 5px}.stat strong{font-size:20px}.stat span{font-size:11px}.section{padding:48px 0}.section-head h2{font-size:25px}.business-grid{grid-template-columns:1fr}.category-grid{gap:9px}.category{padding:15px 5px}.search-panel{flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card{padding:19px}.how-grid{grid-template-columns:1fr}.hero p{font-size:15px}}
+
+@media(max-width:850px){
+ .category-grid{grid-template-columns:repeat(3,1fr)}
+ .business-grid{grid-template-columns:repeat(2,1fr)}
+ .register-wrap{grid-template-columns:1fr}
+ .register-info{position:static}
+ .filter-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .nav{padding:10px 0}
+ .nav-links{gap:8px}
+ .nav-links a{font-size:12px}
+ .nav-links a:nth-child(2),.nav-links a:nth-child(3){display:none}
+ .logo{font-size:20px}
+ .logo-icon{width:38px;height:38px}
+ .nav-links button{padding:10px;font-size:12px}
+ .hero{padding:55px 0 70px}
+ .stats{gap:8px}
+ .stat{padding:14px 5px}
+ .stat strong{font-size:20px}
+ .stat span{font-size:11px}
+ .section{padding:48px 0}
+ .section-head h2{font-size:25px}
+ .business-grid{grid-template-columns:1fr}
+ .category-grid{gap:9px}
+ .category{padding:15px 5px}
+ .filter-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .form-card{padding:19px}
+ .how-grid{grid-template-columns:1fr}
+ .hero p{font-size:15px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="container nav">
-  <a class="logo" href="#">
-   <span class="logo-icon">⚡</span> KAAMSETU
-  </a>
-  <nav class="nav-links">
-   <a href="#categories">श्रेणियाँ</a>
-   <a href="#businesses">बिजनेस खोजें</a>
-   <a href="#how">कैसे काम करता है</a>
-   <button class="primary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">+ बिजनेस जोड़ें</button>
-  </nav>
- </div>
+<div class="container nav">
+<a class="logo" href="#">
+<span class="logo-icon">⚡</span> KAAMSETU
+</a>
+<nav class="nav-links">
+<a href="#categories">श्रेणियाँ</a>
+<a href="#businesses">बिजनेस खोजें</a>
+<a href="#how">कैसे काम करता है</a>
+<a href="./account.html">Login</a>
+<a href="./my-business.html">My Business</a>
+<button class="primary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">+ बिजनेस जोड़ें</button>
+</nav>
+</div>
 </header>
 
 <section class="hero">
- <div class="container hero-content">
-  <span class="eyebrow">🇮🇳 आपका अपना डिजिटल बिजनेस प्लेटफॉर्म</span>
-  <h1>हर काम का<br>डिजिटल साथी।</h1>
-  <p>अपने शहर में सही सर्विस और भरोसेमंद बिजनेस खोजें। अपना बिजनेस रजिस्टर करें और नए ग्राहकों तक पहुँचें।</p>
-  <div class="hero-actions">
-   <button class="primary" onclick="document.getElementById('businesses').scrollIntoView({behavior:'smooth'})">बिजनेस खोजें →</button>
-   <button class="secondary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">अपना बिजनेस जोड़ें +</button>
-  </div>
- </div>
+<div class="container hero-content">
+<span class="eyebrow">🇮🇳 आपका अपना डिजिटल बिजनेस प्लेटफॉर्म</span>
+<h1>हर काम का<br>डिजिटल साथी।</h1>
+<p>अपने शहर में सही सर्विस और भरोसेमंद बिजनेस खोजें। अपना बिजनेस रजिस्टर करें और नए ग्राहकों तक पहुँचें।</p>
+<div class="hero-actions">
+<button class="primary" onclick="document.getElementById('businesses').scrollIntoView({behavior:'smooth'})">बिजनेस खोजें →</button>
+<button class="secondary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">अपना बिजनेस जोड़ें +</button>
+</div>
+</div>
 </section>
 
 <main>
- <div class="container stats">
-  <div class="stat"><strong id="businessCount">0</strong><span>रजिस्टर्ड बिजनेस</span></div>
-  <div class="stat"><strong>24×7</strong><span>ऑनलाइन प्लेटफॉर्म</span></div>
-  <div class="stat"><strong>भारत</strong><span>हमारा लक्ष्य</span></div>
- </div>
+<div class="container stats">
+<div class="stat"><strong id="businessCount">0</strong><span>रजिस्टर्ड बिजनेस</span></div>
+<div class="stat"><strong>24×7</strong><span>ऑनलाइन प्लेटफॉर्म</span></div>
+<div class="stat"><strong>भारत</strong><span>हमारा लक्ष्य</span></div>
+</div>
 
- <section class="section" id="categories">
-  <div class="container">
-   <div class="section-head">
-    <h2>अपनी जरूरत की सर्विस चुनें</h2>
-    <p>एक क्लिक में अपनी पसंद की कैटेगरी के बिजनेस खोजें।</p>
-   </div>
-   <div class="category-grid" id="categoryGrid">
-    <div class="category active" data-category="सभी" onclick="filterCategory('सभी')"><span class="emoji">🌐</span><strong>सभी</strong></div>
-    <div class="category" data-category="मोबाइल रिपेयर" onclick="filterCategory('मोबाइल रिपेयर')"><span class="emoji">📱</span><strong>मोबाइल रिपेयर</strong></div>
-    <div class="category" data-category="इलेक्ट्रिशियन" onclick="filterCategory('इलेक्ट्रिशियन')"><span class="emoji">💡</span><strong>इलेक्ट्रिशियन</strong></div>
-    <div class="category" data-category="प्लंबर" onclick="filterCategory('प्लंबर')"><span class="emoji">🔧</span><strong>प्लंबर</strong></div>
-    <div class="category" data-category="ब्यूटी पार्लर" onclick="filterCategory('ब्यूटी पार्लर')"><span class="emoji">💇</span><strong>ब्यूटी पार्लर</strong></div>
-    <div class="category" data-category="कंप्यूटर" onclick="filterCategory('कंप्यूटर')"><span class="emoji">💻</span><strong>कंप्यूटर</strong></div>
-    <div class="category" data-category="शिक्षा" onclick="filterCategory('शिक्षा')"><span class="emoji">📚</span><strong>शिक्षा</strong></div>
-    <div class="category" data-category="फोटोग्राफी" onclick="filterCategory('फोटोग्राफी')"><span class="emoji">📸</span><strong>फोटोग्राफी</strong></div>
-    <div class="category" data-category="ऑटो सर्विस" onclick="filterCategory('ऑटो सर्विस')"><span class="emoji">🚗</span><strong>ऑटो सर्विस</strong></div>
-    <div class="category" data-category="अन्य" onclick="filterCategory('अन्य')"><span class="emoji">🛍️</span><strong>अन्य सर्विस</strong></div>
-   </div>
-  </div>
- </section>
+<section class="section" id="categories">
+<div class="container">
+<div class="section-head">
+<h2>अपनी जरूरत की सर्विस चुनें</h2>
+<p>एक क्लिक में अपनी पसंद की कैटेगरी के बिजनेस खोजें।</p>
+</div>
 
- <section class="section" id="businesses" style="padding-top:15px">
-  <div class="container">
-   <div class="section-head">
-    <h2>लोकप्रिय बिजनेस</h2>
-    <p>अपने आसपास उपलब्ध सर्विस और बिजनेस खोजें।</p>
-   </div>
-   <div class="search-panel">
-    <input id="searchInput" type="search" placeholder="बिजनेस, कैटेगरी या शहर खोजें..." oninput="renderBusinesses()">
-    <button class="primary" onclick="loadBusinesses()">↻ Refresh</button>
-   </div>
-   <div class="business-grid" id="businessGrid">
-    <div class="empty">बिजनेस लोड हो रहे हैं...</div>
-   </div>
-  </div>
- </section>
+<div class="category-grid" id="categoryGrid">
+<div class="category active" data-category="सभी" onclick="filterCategory('सभी')"><span class="emoji">🌐</span><strong>सभी</strong></div>
+<div class="category" data-category="मोबाइल रिपेयर" onclick="filterCategory('मोबाइल रिपेयर')"><span class="emoji">📱</span><strong>मोबाइल रिपेयर</strong></div>
+<div class="category" data-category="इलेक्ट्रिशियन" onclick="filterCategory('इलेक्ट्रिशियन')"><span class="emoji">💡</span><strong>इलेक्ट्रिशियन</strong></div>
+<div class="category" data-category="प्लंबर" onclick="filterCategory('प्लंबर')"><span class="emoji">🔧</span><strong>प्लंबर</strong></div>
+<div class="category" data-category="ब्यूटी पार्लर" onclick="filterCategory('ब्यूटी पार्लर')"><span class="emoji">💇</span><strong>ब्यूटी पार्लर</strong></div>
+<div class="category" data-category="कंप्यूटर" onclick="filterCategory('कंप्यूटर')"><span class="emoji">💻</span><strong>कंप्यूटर</strong></div>
+<div class="category" data-category="शिक्षा" onclick="filterCategory('शिक्षा')"><span class="emoji">📚</span><strong>शिक्षा</strong></div>
+<div class="category" data-category="फोटोग्राफी" onclick="filterCategory('फोटोग्राफी')"><span class="emoji">📸</span><strong>फोटोग्राफी</strong></div>
+<div class="category" data-category="ऑटो सर्विस" onclick="filterCategory('ऑटो सर्विस')"><span class="emoji">🚗</span><strong>ऑटो सर्विस</strong></div>
+<div class="category" data-category="अन्य" onclick="filterCategory('अन्य')"><span class="emoji">🛍️</span><strong>अन्य सर्विस</strong></div>
+</div>
+</div>
+</section>
 
- <section class="section register-section" id="register">
-  <div class="container register-wrap">
-   <div class="register-info">
-    <h2>अपना बिजनेस ऑनलाइन लाएँ 🚀</h2>
-    <p>KAAMSETU पर अपना बिजनेस रजिस्टर करें और डिजिटल दुनिया में अपनी पहचान बनाएँ।</p>
-    <ul>
-     <li>✓ अपने बिजनेस की ऑनलाइन प्रोफाइल</li>
-     <li>✓ नए ग्राहकों तक पहुँचने का अवसर</li>
-     <li>✓ कैटेगरी और शहर के अनुसार लिस्टिंग</li>
-     <li>✓ अनुमति देने पर WhatsApp संपर्क</li>
-    </ul>
-   </div>
+<section class="section" id="businesses" style="padding-top:15px">
+<div class="container">
+<div class="section-head">
+<h2>लोकप्रिय बिजनेस</h2>
+<p>नाम, कैटेगरी, शहर या पिनकोड से अपनी जरूरत का बिजनेस खोजें।</p>
+</div>
 
-   <div class="form-card">
-    <h3>बिजनेस रजिस्ट्रेशन फॉर्म</h3>
-    <form id="businessForm">
-     <div class="form-grid">
-      <div class="field">
-       <label>बिजनेस का नाम *</label>
-       <input name="business_name" required placeholder="जैसे: Choudhary E Seva Kendra">
-      </div>
-      <div class="field">
-       <label>मालिक का नाम *</label>
-       <input name="owner_name" required placeholder="आपका नाम">
-      </div>
-      <div class="field">
-       <label>कैटेगरी *</label>
-       <select name="category" required>
-        <option value="">कैटेगरी चुनें</option>
-        <option>मोबाइल रिपेयर</option><option>इलेक्ट्रिशियन</option>
-        <option>प्लंबर</option><option>ब्यूटी पार्लर</option>
-        <option>कंप्यूटर</option><option>शिक्षा</option>
-        <option>फोटोग्राफी</option><option>ऑटो सर्विस</option>
-        <option>किराना स्टोर</option><option>अन्य</option>
-       </select>
-      </div>
-      <div class="field">
-       <label>मोबाइल नंबर *</label>
-       <input name="phone" type="tel" required maxlength="15" placeholder="10 अंकों का मोबाइल नंबर">
-      </div>
-      <div class="field">
-       <label>शहर *</label>
-       <input name="city" required placeholder="जैसे: Noida">
-      </div>
-      <div class="field">
-       <label>पिनकोड *</label>
-       <input name="pincode" required maxlength="6" pattern="[0-9]{6}" placeholder="6 अंकों का पिनकोड">
-      </div>
-      <div class="field full">
-       <label>पूरा पता</label>
-       <input name="address" placeholder="दुकान या ऑफिस का पता">
-      </div>
-      <div class="field full">
-       <label>बिजनेस की जानकारी</label>
-       <textarea name="description" placeholder="आप कौन-कौन सी सर्विस देते हैं?"></textarea>
-      </div>
-     </div>
+<div class="search-panel">
+<div class="search-heading">
+<strong>🔎 बिजनेस खोजें और Filter करें</strong>
+<span class="result-count" id="resultCount">बिजनेस लोड हो रहे हैं...</span>
+</div>
 
-     <label class="consent">
-      <input type="checkbox" name="whatsapp_public" value="yes">
-      <span>मैं सहमत हूँ कि मेरा दिया गया मोबाइल नंबर KAAMSETU पर सार्वजनिक WhatsApp संपर्क के रूप में दिखाया जा सकता है।</span>
-     </label>
-     <p class="notice">यह विकल्प वैकल्पिक है। इसे नहीं चुनने पर आपका नंबर सार्वजनिक नहीं दिखेगा। आपका बिजनेस जाँच और स्वीकृति के बाद ही वेबसाइट पर दिखाई देगा।</p>
-     <button class="primary" id="submitBtn" type="submit" style="width:100%;margin-top:12px">बिजनेस रजिस्टर करें →</button>
-     <div class="status" id="formStatus"></div>
-    </form>
-   </div>
-  </div>
- </section>
+<div class="filter-grid">
+<input id="searchInput" type="search" placeholder="🔍 बिजनेस का नाम खोजें..." oninput="renderBusinesses()">
 
- <section class="section" id="how">
-  <div class="container">
-   <div class="section-head"><h2>KAAMSETU कैसे काम करता है?</h2><p>तीन आसान स्टेप में अपना काम पूरा करें।</p></div>
-   <div class="how-grid">
-    <div class="how-card"><div class="emoji">🔎</div><h3>1. खोजें</h3><p>अपनी जरूरत और शहर के अनुसार बिजनेस खोजें।</p></div>
-    <div class="how-card"><div class="emoji">📋</div><h3>2. जानकारी देखें</h3><p>बिजनेस की प्रोफाइल और उपलब्ध जानकारी पढ़ें।</p></div>
-    <div class="how-card"><div class="emoji">💬</div><h3>3. संपर्क करें</h3><p>जहाँ मालिक ने अनुमति दी हो, वहाँ WhatsApp से संपर्क करें।</p></div>
-   </div>
-  </div>
- </section>
+<select id="categoryFilter" onchange="renderBusinesses()">
+<option value="">सभी कैटेगरी</option>
+<option>मोबाइल रिपेयर</option>
+<option>इलेक्ट्रिशियन</option>
+<option>प्लंबर</option>
+<option>ब्यूटी पार्लर</option>
+<option>कंप्यूटर</option>
+<option>शिक्षा</option>
+<option>फोटोग्राफी</option>
+<option>ऑटो सर्विस</option>
+<option>किराना स्टोर</option>
+<option>अन्य</option>
+</select>
+
+<input id="cityFilter" type="search" placeholder="📍 शहर लिखें..." oninput="renderBusinesses()">
+
+<input id="pincodeFilter" type="search" inputmode="numeric" maxlength="6" placeholder="📮 पिनकोड लिखें..." oninput="renderBusinesses()">
+</div>
+
+<div class="filter-actions">
+<span class="result-count">आपकी खोज के अनुसार बिजनेस दिखाई देंगे।</span>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<button class="reset-btn" onclick="resetFilters()">✕ Reset Filters</button>
+<button class="primary" onclick="loadBusinesses()">↻ Refresh</button>
+</div>
+</div>
+</div>
+
+<div class="business-grid" id="businessGrid">
+<div class="empty">बिजनेस लोड हो रहे हैं...</div>
+</div>
+</div>
+</section>
+
+<section class="section register-section" id="register">
+<div class="container register-wrap">
+<div class="register-info">
+<h2>अपना बिजनेस ऑनलाइन लाएँ 🚀</h2>
+<p>KAAMSETU पर अपना बिजनेस रजिस्टर करें और डिजिटल दुनिया में अपनी पहचान बनाएँ।</p>
+<ul>
+<li>✓ अपने बिजनेस की ऑनलाइन प्रोफाइल</li>
+<li>✓ नए ग्राहकों तक पहुँचने का अवसर</li>
+<li>✓ कैटेगरी और शहर के अनुसार लिस्टिंग</li>
+<li>✓ अनुमति देने पर WhatsApp संपर्क</li>
+</ul>
+</div>
+
+<div class="form-card">
+<h3>बिजनेस रजिस्ट्रेशन फॉर्म</h3>
+<form id="businessForm">
+<div class="form-grid">
+
+<div class="field">
+<label>बिजनेस का नाम *</label>
+<input name="business_name" required maxlength="120" placeholder="जैसे: Choudhary E Seva Kendra">
+</div>
+
+<div class="field">
+<label>मालिक का नाम *</label>
+<input name="owner_name" required maxlength="100" placeholder="आपका नाम">
+</div>
+
+<div class="field">
+<label>कैटेगरी *</label>
+<select name="category" required>
+<option value="">कैटेगरी चुनें</option>
+<option>मोबाइल रिपेयर</option>
+<option>इलेक्ट्रिशियन</option>
+<option>प्लंबर</option>
+<option>ब्यूटी पार्लर</option>
+<option>कंप्यूटर</option>
+<option>शिक्षा</option>
+<option>फोटोग्राफी</option>
+<option>ऑटो सर्विस</option>
+<option>किराना स्टोर</option>
+<option>अन्य</option>
+</select>
+</div>
+
+<div class="field">
+<label>मोबाइल नंबर *</label>
+<input name="phone" type="tel" required maxlength="15" placeholder="मोबाइल नंबर">
+</div>
+
+<div class="field">
+<label>शहर *</label>
+<input name="city" required maxlength="100" placeholder="जैसे: Noida">
+</div>
+
+<div class="field">
+<label>पिनकोड *</label>
+<input name="pincode" required maxlength="6" pattern="[0-9]{6}" placeholder="6 अंकों का पिनकोड">
+</div>
+
+<div class="field full">
+<label>पूरा पता</label>
+<input name="address" maxlength="250" placeholder="दुकान या ऑफिस का पता">
+</div>
+
+<div class="field full">
+<label>बिजनेस की जानकारी</label>
+<textarea name="description" maxlength="1000" placeholder="आप कौन-कौन सी सर्विस देते हैं?"></textarea>
+</div>
+</div>
+
+<label class="consent">
+<input type="checkbox" name="whatsapp_public" value="yes">
+<span>मैं सहमत हूँ कि मेरा दिया गया मोबाइल नंबर KAAMSETU पर सार्वजनिक WhatsApp संपर्क के रूप में दिखाया जा सकता है।</span>
+</label>
+
+<p class="notice">यह विकल्प वैकल्पिक है। इसे नहीं चुनने पर आपका नंबर सार्वजनिक नहीं दिखेगा। आपका बिजनेस जाँच और स्वीकृति के बाद ही वेबसाइट पर दिखाई देगा।</p>
+
+<button class="primary" id="submitBtn" type="submit" style="width:100%;margin-top:12px">बिजनेस रजिस्टर करें →</button>
+<div class="status" id="formStatus" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section" id="how">
+<div class="container">
+<div class="section-head">
+<h2>KAAMSETU कैसे काम करता है?</h2>
+<p>तीन आसान स्टेप में अपना काम पूरा करें।</p>
+</div>
+<div class="how-grid">
+<div class="how-card"><div class="emoji">🔎</div><h3>1. खोजें</h3><p>अपनी जरूरत और शहर के अनुसार बिजनेस खोजें।</p></div>
+<div class="how-card"><div class="emoji">📋</div><h3>2. जानकारी देखें</h3><p>बिजनेस की प्रोफाइल और उपलब्ध जानकारी पढ़ें।</p></div>
+<div class="how-card"><div class="emoji">💬</div><h3>3. संपर्क करें</h3><p>जहाँ मालिक ने अनुमति दी हो, वहाँ WhatsApp से संपर्क करें।</p></div>
+</div>
+</div>
+</section>
 </main>
 
 <footer>
- <div class="container">
-  <div class="footer-row">
-   <div><a class="logo" href="#"><span class="logo-icon">⚡</span> KAAMSETU</a><p>हर काम का डिजिटल साथी।<br>लोकल बिजनेस को डिजिटल पहचान देने की एक पहल।</p></div>
-   <div><strong>महत्वपूर्ण लिंक</strong><p><a href="#businesses" style="color:#d9e4f6">बिजनेस खोजें</a><br><a href="#register" style="color:#d9e4f6">बिजनेस रजिस्टर करें</a></p></div>
-  </div>
-  <div class="footer-bottom">© 2026 KAAMSETU. All rights reserved.</div>
- </div>
+<div class="container">
+<div class="footer-row">
+<div>
+<a class="logo" href="#"><span class="logo-icon">⚡</span> KAAMSETU</a>
+<p>हर काम का डिजिटल साथी।<br>लोकल बिजनेस को डिजिटल पहचान देने की एक पहल।</p>
+</div>
+<div>
+<strong>महत्वपूर्ण लिंक</strong>
+<p>
+<a href="#businesses">बिजनेस खोजें</a><br>
+<a href="#register">बिजनेस रजिस्टर करें</a><br>
+<a href="./account.html">User Login</a><br>
+<a href="./my-business.html">My Business Dashboard</a>
+</p>
+</div>
+</div>
+<div class="footer-bottom">© 2026 KAAMSETU. All rights reserved.</div>
+</div>
 </footer>
 
 <div class="modal" id="businessModal" onclick="if(event.target===this)closeModal()">
- <div class="modal-box">
-  <button class="modal-close" onclick="closeModal()">×</button>
-  <div class="business-icon">🏪</div>
-  <h2 id="modalName">Business Name</h2>
-  <p id="modalCategory"></p>
-  <p id="modalCity"></p>
-  <p id="modalDescription"></p>
-  <a id="modalWhatsapp" class="modal-whatsapp" href="#" target="_blank" rel="noopener" style="display:none">💬 WhatsApp पर संपर्क करें</a>
- </div>
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal()">×</button>
+<div class="business-icon">🏪</div>
+<h2 id="modalName">Business Name</h2>
+<p id="modalCategory"></p>
+<p id="modalCity"></p>
+<p id="modalDescription"></p>
+<a id="modalWhatsapp" class="modal-whatsapp" href="#" target="_blank" rel="noopener" style="display:none">💬 WhatsApp पर संपर्क करें</a>
+</div>
 </div>
 
 <script>
@@ -288,220 +407,291 @@ let businesses = [];
 let activeCategory = "सभी";
 
 const headers = {
- "apikey": SUPABASE_KEY,
- "Authorization": "Bearer " + SUPABASE_KEY
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY
 };
 
 function safeText(value){
- return value == null ? "" : String(value);
+  return value == null ? "" : String(value);
 }
 
 function whatsappLink(number){
- let digits = safeText(number).replace(/\D/g,"");
- if(digits.length === 10) digits = "91" + digits;
- if(digits.length < 10) return "";
- return "https://wa.me/" + digits;
+  let digits = safeText(number).replace(/\D/g,"");
+  if(digits.length === 10) digits = "91" + digits;
+  if(digits.length < 10) return "";
+  return "https://wa.me/" + digits;
 }
 
 function getBusinessIcon(category){
- const icons = {
-  "मोबाइल रिपेयर":"📱","इलेक्ट्रिशियन":"💡","प्लंबर":"🔧",
-  "ब्यूटी पार्लर":"💇","कंप्यूटर":"💻","शिक्षा":"📚",
-  "फोटोग्राफी":"📸","ऑटो सर्विस":"🚗","किराना स्टोर":"🛍️"
- };
- return icons[category] || "🏪";
+  const icons = {
+    "मोबाइल रिपेयर":"📱",
+    "इलेक्ट्रिशियन":"💡",
+    "प्लंबर":"🔧",
+    "ब्यूटी पार्लर":"💇",
+    "कंप्यूटर":"💻",
+    "शिक्षा":"📚",
+    "फोटोग्राफी":"📸",
+    "ऑटो सर्विस":"🚗",
+    "किराना स्टोर":"🛍️"
+  };
+  return icons[category] || "🏪";
 }
 
 async function loadBusinesses(){
- const grid = document.getElementById("businessGrid");
- grid.innerHTML = '<div class="empty">बिजनेस लोड हो रहे हैं...</div>';
+  const grid = document.getElementById("businessGrid");
+  grid.innerHTML = '<div class="empty">बिजनेस लोड हो रहे हैं...</div>';
 
- try{
-  const response = await fetch(
-   SUPABASE_URL + "/rest/v1/approved_businesses?select=id,business_name,category,city,pincode,description,whatsapp_phone&order=id.desc",
-   {headers}
-  );
-  if(!response.ok){
-   const error = await response.text();
-   throw new Error(error);
+  try{
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/approved_businesses?select=id,business_name,category,city,pincode,description,whatsapp_phone&order=id.desc",
+      {headers}
+    );
+
+    if(!response.ok){
+      throw new Error(await response.text());
+    }
+
+    businesses = await response.json();
+    document.getElementById("businessCount").textContent = businesses.length;
+    renderBusinesses();
+
+  }catch(error){
+    console.error(error);
+    grid.innerHTML = '<div class="empty">बिजनेस लोड नहीं हो पाए। कृपया पेज Refresh करें।</div>';
+    document.getElementById("resultCount").textContent = "लोड करने में समस्या";
   }
-  businesses = await response.json();
-  document.getElementById("businessCount").textContent = businesses.length;
-  renderBusinesses();
- }catch(error){
-  console.error(error);
-  grid.innerHTML = '<div class="empty">बिजनेस लोड नहीं हो पाए। कृपया पेज Refresh करें।</div>';
- }
 }
 
 function renderBusinesses(){
- const grid = document.getElementById("businessGrid");
- const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const grid = document.getElementById("businessGrid");
 
- const filtered = businesses.filter(b=>{
-  const matchesCategory = activeCategory === "सभी" || b.category === activeCategory;
-  const haystack = [b.business_name,b.category,b.city,b.pincode,b.description].join(" ").toLowerCase();
-  return matchesCategory && haystack.includes(search);
- });
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const categoryFilter = document.getElementById("categoryFilter").value.trim().toLowerCase();
+  const cityFilter = document.getElementById("cityFilter").value.trim().toLowerCase();
+  const pincodeFilter = document.getElementById("pincodeFilter").value.trim();
 
- if(!filtered.length){
-  grid.innerHTML = '<div class="empty">इस खोज में कोई स्वीकृत बिजनेस नहीं मिला।</div>';
-  return;
- }
+  const filtered = businesses.filter(b=>{
+    const name = safeText(b.business_name).toLowerCase();
+    const category = safeText(b.category).toLowerCase();
+    const city = safeText(b.city).toLowerCase();
+    const pincode = safeText(b.pincode);
+    const description = safeText(b.description).toLowerCase();
 
- grid.innerHTML = "";
- filtered.forEach(b=>{
-  const card = document.createElement("article");
-  card.className = "business-card";
+    const matchesSearch = !search ||
+      [name,category,city,pincode,description].some(value=>value.includes(search));
 
-  const top = document.createElement("div");
-  top.className = "business-top";
+    const matchesActiveCategory =
+      activeCategory === "सभी" || category === activeCategory.toLowerCase();
 
-  const icon = document.createElement("div");
-  icon.className = "business-icon";
-  icon.textContent = getBusinessIcon(b.category);
+    const matchesCategoryFilter =
+      !categoryFilter || category === categoryFilter;
 
-  const heading = document.createElement("div");
-  const name = document.createElement("h3");
-  name.textContent = safeText(b.business_name);
-  const category = document.createElement("div");
-  category.className = "category-name";
-  category.textContent = safeText(b.category);
+    const matchesCity =
+      !cityFilter || city.includes(cityFilter);
 
-  heading.append(name,category);
-  top.append(icon,heading);
+    const matchesPincode =
+      !pincodeFilter || pincode.includes(pincodeFilter);
 
-  const meta = document.createElement("div");
-  meta.className = "business-meta";
-  meta.textContent = "📍 " + safeText(b.city) + (b.pincode ? " - " + safeText(b.pincode) : "");
+    return matchesSearch && matchesActiveCategory &&
+      matchesCategoryFilter && matchesCity && matchesPincode;
+  });
 
-  const desc = document.createElement("p");
-  desc.className = "business-desc";
-  desc.textContent = safeText(b.description) || "इस बिजनेस की अधिक जानकारी के लिए View Details देखें।";
+  document.getElementById("resultCount").textContent =
+    "कुल " + filtered.length + " बिजनेस मिले";
 
-  const actions = document.createElement("div");
-  actions.className = "card-actions";
-
-  const details = document.createElement("button");
-  details.className = "details-btn";
-  details.textContent = "View Details ↗";
-  details.addEventListener("click",()=>openBusiness(b));
-  actions.append(details);
-
-  const link = whatsappLink(b.whatsapp_phone);
-  if(link){
-   const wa = document.createElement("a");
-   wa.className = "whatsapp-btn";
-   wa.href = link;
-   wa.target = "_blank";
-   wa.rel = "noopener";
-   wa.textContent = "💬 WhatsApp";
-   actions.append(wa);
+  if(!filtered.length){
+    grid.innerHTML = '<div class="empty">😕 इस खोज में कोई स्वीकृत बिजनेस नहीं मिला।<br>दूसरा नाम, शहर या पिनकोड आजमाएँ।</div>';
+    return;
   }
 
-  card.append(top,meta,desc,actions);
-  grid.append(card);
- });
+  grid.innerHTML = "";
+
+  filtered.forEach(b=>{
+    const card = document.createElement("article");
+    card.className = "business-card";
+
+    const top = document.createElement("div");
+    top.className = "business-top";
+
+    const icon = document.createElement("div");
+    icon.className = "business-icon";
+    icon.textContent = getBusinessIcon(b.category);
+
+    const heading = document.createElement("div");
+
+    const name = document.createElement("h3");
+    name.textContent = safeText(b.business_name);
+
+    const category = document.createElement("div");
+    category.className = "category-name";
+    category.textContent = safeText(b.category);
+
+    heading.append(name,category);
+    top.append(icon,heading);
+
+    const meta = document.createElement("div");
+    meta.className = "business-meta";
+    meta.textContent = "📍 " + safeText(b.city) +
+      (b.pincode ? " - " + safeText(b.pincode) : "");
+
+    const desc = document.createElement("p");
+    desc.className = "business-desc";
+    desc.textContent = safeText(b.description) ||
+      "इस बिजनेस की अधिक जानकारी के लिए View Details देखें।";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const details = document.createElement("button");
+    details.className = "details-btn";
+    details.textContent = "View Details ↗";
+    details.addEventListener("click",()=>openBusiness(b));
+    actions.append(details);
+
+    const link = whatsappLink(b.whatsapp_phone);
+
+    if(link){
+      const wa = document.createElement("a");
+      wa.className = "whatsapp-btn";
+      wa.href = link;
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      wa.textContent = "💬 WhatsApp";
+      actions.append(wa);
+    }
+
+    card.append(top,meta,desc,actions);
+    grid.append(card);
+  });
 }
 
 function filterCategory(category){
- activeCategory = category;
- document.querySelectorAll(".category").forEach(el=>{
-  el.classList.toggle("active",el.dataset.category === category);
- });
- renderBusinesses();
+  activeCategory = category;
+
+  document.querySelectorAll(".category").forEach(el=>{
+    el.classList.toggle("active",el.dataset.category === category);
+  });
+
+  document.getElementById("categoryFilter").value = "";
+  renderBusinesses();
+
+  document.getElementById("businesses").scrollIntoView({behavior:"smooth"});
+}
+
+function resetFilters(){
+  document.getElementById("searchInput").value = "";
+  document.getElementById("categoryFilter").value = "";
+  document.getElementById("cityFilter").value = "";
+  document.getElementById("pincodeFilter").value = "";
+
+  activeCategory = "सभी";
+
+  document.querySelectorAll(".category").forEach(el=>{
+    el.classList.toggle("active",el.dataset.category === "सभी");
+  });
+
+  renderBusinesses();
 }
 
 function openBusiness(b){
- document.getElementById("modalName").textContent = safeText(b.business_name);
- document.getElementById("modalCategory").textContent = "कैटेगरी: " + safeText(b.category);
- document.getElementById("modalCity").textContent = "📍 " + safeText(b.city) + (b.pincode ? " - " + safeText(b.pincode) : "");
- document.getElementById("modalDescription").textContent = safeText(b.description) || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।";
+  document.getElementById("modalName").textContent = safeText(b.business_name);
+  document.getElementById("modalCategory").textContent = "कैटेगरी: " + safeText(b.category);
+  document.getElementById("modalCity").textContent =
+    "📍 " + safeText(b.city) + (b.pincode ? " - " + safeText(b.pincode) : "");
+  document.getElementById("modalDescription").textContent =
+    safeText(b.description) || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।";
 
- const wa = document.getElementById("modalWhatsapp");
- const link = whatsappLink(b.whatsapp_phone);
- if(link){
-  wa.href = link;
-  wa.style.display = "block";
- }else{
-  wa.removeAttribute("href");
-  wa.style.display = "none";
- }
- document.getElementById("businessModal").classList.add("show");
+  const wa = document.getElementById("modalWhatsapp");
+  const link = whatsappLink(b.whatsapp_phone);
+
+  if(link){
+    wa.href = link;
+    wa.style.display = "block";
+  }else{
+    wa.removeAttribute("href");
+    wa.style.display = "none";
+  }
+
+  document.getElementById("businessModal").classList.add("show");
 }
 
 function closeModal(){
- document.getElementById("businessModal").classList.remove("show");
+  document.getElementById("businessModal").classList.remove("show");
 }
+
 document.addEventListener("keydown",e=>{
- if(e.key === "Escape") closeModal();
+  if(e.key === "Escape") closeModal();
 });
 
 document.getElementById("businessForm").addEventListener("submit",async function(e){
- e.preventDefault();
+  e.preventDefault();
 
- const form = e.target;
- const btn = document.getElementById("submitBtn");
- const status = document.getElementById("formStatus");
- const data = new FormData(form);
+  const form = e.target;
+  const btn = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+  const data = new FormData(form);
 
- const phone = safeText(data.get("phone")).replace(/\D/g,"");
- if(phone.length < 10 || phone.length > 15){
-  status.style.color = "#dc2626";
-  status.textContent = "कृपया सही मोबाइल नंबर दर्ज करें।";
-  return;
- }
+  const phone = safeText(data.get("phone")).replace(/\D/g,"");
 
- const pincode = safeText(data.get("pincode")).trim();
- if(!/^\d{6}$/.test(pincode)){
-  status.style.color = "#dc2626";
-  status.textContent = "कृपया 6 अंकों का सही पिनकोड दर्ज करें।";
-  return;
- }
-
- const business = {
-  business_name: safeText(data.get("business_name")).trim(),
-  owner_name: safeText(data.get("owner_name")).trim(),
-  category: safeText(data.get("category")).trim(),
-  phone: phone,
-  city: safeText(data.get("city")).trim(),
-  pincode: pincode,
-  address: safeText(data.get("address")).trim(),
-  description: safeText(data.get("description")).trim(),
-  whatsapp_public: data.get("whatsapp_public") === "yes"
- };
-
- btn.disabled = true;
- btn.textContent = "रजिस्टर हो रहा है...";
- status.textContent = "";
-
- try{
-  const response = await fetch(SUPABASE_URL + "/rest/v1/businesses",{
-   method:"POST",
-   headers:{
-    ...headers,
-    "Content-Type":"application/json",
-    "Prefer":"return=minimal"
-   },
-   body:JSON.stringify(business)
-  });
-
-  if(!response.ok){
-   const error = await response.text();
-   throw new Error(error);
+  if(phone.length < 10 || phone.length > 15){
+    status.style.color = "#dc2626";
+    status.textContent = "कृपया सही मोबाइल नंबर दर्ज करें।";
+    return;
   }
 
-  form.reset();
-  status.style.color = "#087d43";
-  status.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
- }catch(error){
-  console.error(error);
-  status.style.color = "#dc2626";
-  status.textContent = "रजिस्ट्रेशन नहीं हो पाया। कृपया दोबारा कोशिश करें।";
- }finally{
-  btn.disabled = false;
-  btn.textContent = "बिजनेस रजिस्टर करें →";
- }
+  const pincode = safeText(data.get("pincode")).trim();
+
+  if(!/^\d{6}$/.test(pincode)){
+    status.style.color = "#dc2626";
+    status.textContent = "कृपया 6 अंकों का सही पिनकोड दर्ज करें।";
+    return;
+  }
+
+  const business = {
+    business_name: safeText(data.get("business_name")).trim(),
+    owner_name: safeText(data.get("owner_name")).trim(),
+    category: safeText(data.get("category")).trim(),
+    phone: phone,
+    city: safeText(data.get("city")).trim(),
+    pincode: pincode,
+    address: safeText(data.get("address")).trim(),
+    description: safeText(data.get("description")).trim(),
+    whatsapp_public: data.get("whatsapp_public") === "yes"
+  };
+
+  btn.disabled = true;
+  btn.textContent = "रजिस्टर हो रहा है...";
+  status.textContent = "";
+
+  try{
+    const response = await fetch(SUPABASE_URL + "/rest/v1/businesses",{
+      method:"POST",
+      headers:{
+        ...headers,
+        "Content-Type":"application/json",
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify(business)
+    });
+
+    if(!response.ok){
+      throw new Error(await response.text());
+    }
+
+    form.reset();
+    status.style.color = "#087d43";
+    status.textContent =
+      "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
+
+  }catch(error){
+    console.error(error);
+    status.style.color = "#dc2626";
+    status.textContent = "रजिस्ट्रेशन नहीं हो पाया। कृपया दोबारा कोशिश करें।";
+
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "बिजनेस रजिस्टर करें →";
+  }
 });
 
 loadBusinesses();
