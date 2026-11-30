@@ -173,5 +173,115 @@ function searchServices(){
  document.getElementById('services').scrollIntoView({behavior:'smooth'});
 }
 </script>
+ 
+<!-- KAAMSETU BUSINESS REGISTRATION -->
+<section id="business-register" style="padding:55px 20px;background:#f0f7ff;">
+  <div style="max-width:700px;margin:auto;background:white;padding:30px;border-radius:18px;box-shadow:0 8px 30px #0001;">
+    <h2 style="text-align:center;color:#1246a0;">अपना बिजनेस KAAMSETU पर जोड़ें</h2>
+    <p style="text-align:center;color:#64748b;">अपने बिजनेस को नए ग्राहकों तक पहुँचाएँ।</p>
+
+    <form id="businessForm">
+      <input name="business_name" placeholder="दुकान / बिजनेस का नाम" required>
+      <input name="owner_name" placeholder="मालिक का नाम" required>
+
+      <select name="category" required>
+        <option value="">बिजनेस कैटेगरी चुनें</option>
+        <option>Electrician</option>
+        <option>Plumber</option>
+        <option>Computer Service</option>
+        <option>Mobile Repair</option>
+        <option>Clothing Shop</option>
+        <option>Grocery Shop</option>
+        <option>Education / Tuition</option>
+        <option>Other</option>
+      </select>
+
+      <input name="phone" placeholder="मोबाइल नंबर" type="tel" required>
+      <input name="city" placeholder="शहर / गाँव" required>
+      <input name="pincode" placeholder="पिनकोड" maxlength="6" required>
+      <textarea name="address" placeholder="पूरा पता" required></textarea>
+      <textarea name="description" placeholder="अपने बिजनेस के बारे में बताएं"></textarea>
+
+      <button type="submit" id="registerBtn">बिजनेस रजिस्टर करें</button>
+      <p id="registerMessage" style="text-align:center;"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+#business-register input,
+#business-register select,
+#business-register textarea {
+  box-sizing:border-box;
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  border:1px solid #dbe5f1;
+  border-radius:9px;
+  font-size:15px;
+}
+#business-register textarea {min-height:85px;}
+#business-register button {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:#1246a0;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+</style>
+
+<script>
+const SUPABASE_URL = "YAHAN_APNA_PROJECT_URL";
+const SUPABASE_KEY = "YAHAN_APNI_PUBLISHABLE_KEY";
+
+document.getElementById("businessForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form).entries());
+  const message = document.getElementById("registerMessage");
+  const btn = document.getElementById("registerBtn");
+
+  if (!/^[0-9]{6}$/.test(data.pincode)) {
+    message.textContent = "सही 6 अंकों का पिनकोड डालें।";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "रजिस्ट्रेशन हो रहा है...";
+  message.textContent = "";
+
+  try {
+    const response = await fetch(SUPABASE_URL + "/rest/v1/businesses", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) throw new Error(await response.text());
+
+    message.style.color = "green";
+    message.textContent = "बधाई हो! आपका बिजनेस रजिस्टर हो गया है।";
+    form.reset();
+  } catch (error) {
+    message.style.color = "red";
+    message.textContent = "रजिस्ट्रेशन नहीं हुआ। कृपया दोबारा कोशिश करें।";
+    console.error(error);
+  }
+
+  btn.disabled = false;
+  btn.textContent = "बिजनेस रजिस्टर करें";
+});
+</script>
+
 </body>
 </html>
