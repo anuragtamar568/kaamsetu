@@ -53,12 +53,16 @@ nav a:hover{color:var(--blue)}
 .banner img{height:285px;width:100%;object-fit:cover}
 .popular{background:var(--bg)}
 .business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.business-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #e8edf6}
-.business-card img{width:100%;height:175px;object-fit:cover}
-.business-info{padding:18px}
-.business-info h3{font-size:17px;margin-bottom:7px}
-.business-info p{color:var(--muted);font-size:12px;line-height:1.7}
-.business-info span{display:inline-block;background:#edf4ff;color:var(--blue);padding:5px 9px;border-radius:5px;font-size:11px;margin-top:12px}
+.business-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #e8edf6;box-shadow:0 5px 20px #102c5909;transition:.25s}
+.business-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #155eef15}
+.business-top{height:105px;background:linear-gradient(135deg,#102c59,#155eef,#22c9ed);display:grid;place-items:center;color:white;font-size:42px}
+.business-info{padding:19px}
+.business-info h3{font-size:17px;margin-bottom:8px;overflow-wrap:anywhere}
+.business-info p{color:var(--muted);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.business-info .business-tag{display:inline-block;background:#edf4ff;color:var(--blue);padding:6px 10px;border-radius:6px;font-size:11px;margin-top:12px;font-weight:700}
+.business-city{margin-top:10px!important;color:#334155!important}
+.status-message{grid-column:1/-1;text-align:center;padding:30px;background:white;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;line-height:1.8}
+.refresh-btn{display:block;margin:24px auto 0;border:0;background:#eaf2ff;color:var(--blue);padding:11px 20px;border-radius:9px;font-weight:700;cursor:pointer}
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .how-card{padding:25px;border:1px solid #e7edf7;border-radius:15px}
 .number{height:42px;width:42px;background:#eaf2ff;color:var(--blue);border-radius:12px;display:grid;place-items:center;font-weight:800;margin-bottom:17px}
@@ -68,7 +72,7 @@ nav a:hover{color:var(--blue)}
 .register-card h2{text-align:center;color:var(--navy);font-size:29px}
 .register-card>p{text-align:center;color:var(--muted);margin:10px 0 25px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.register-card input,.register-card select,.register-card textarea{width:100%;padding:14px;border:1px solid #dbe5f1;border-radius:9px;font:14px inherit;font-family:inherit;outline:none;background:white}
+.register-card input,.register-card select,.register-card textarea{width:100%;padding:14px;border:1px solid #dbe5f1;border-radius:9px;font-size:14px;font-family:inherit;outline:none;background:white}
 .register-card input:focus,.register-card select:focus,.register-card textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #155eef15}
 .full{grid-column:1/-1}
 .register-card textarea{min-height:90px;resize:vertical}
@@ -108,7 +112,7 @@ footer a{display:block}
 <h1>हर जरूरत के लिए<br><span>एक भरोसेमंद साथी।</span></h1>
 <p class="hero-copy">अपने आसपास की सेवाएँ खोजें, बेहतरीन प्रोफेशनल्स से जुड़ें और अपने बिजनेस को डिजिटल दुनिया में आगे बढ़ाएँ।</p>
 <div class="search">
-<input id="searchInput" placeholder="जैसे: इलेक्ट्रिशियन, प्लंबर, डिजाइनर..." aria-label="सेवा खोजें">
+<input id="searchInput" placeholder="जैसे: इलेक्ट्रिशियन, प्लंबर, डिजाइनर..." aria-label="सेवा या बिजनेस खोजें">
 <button type="button" onclick="searchServices()">⌕ खोजें</button>
 </div>
 <p class="trust">✓ आसान खोज &nbsp; ✓ सभी सेवाएँ एक जगह &nbsp; ✓ बिजनेस नेटवर्क</p>
@@ -140,13 +144,16 @@ footer a{display:block}
 <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&auto=format&fit=crop&q=85" alt="Business team">
 </section>
 
-<section class="section popular">
-<div class="heading"><small>BUSINESS NETWORK</small><h2>लोकल बिजनेस को मिलेगा नया मंच</h2><p>दुकानदारों, प्रोफेशनल्स और सेवा प्रदाताओं के लिए</p></div>
-<div class="business-grid">
-<div class="business-card"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&auto=format&fit=crop&q=80" alt="Retail store"><div class="business-info"><h3>लोकल दुकानें</h3><p>अपने आसपास के स्टोर और दुकानों की खोज करें।</p><span>BUSINESS</span></div></div>
-<div class="business-card"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=700&auto=format&fit=crop&q=80" alt="Technician"><div class="business-info"><h3>प्रोफेशनल सेवाएँ</h3><p>अपने काम के लिए सही प्रोफेशनल तक पहुँचें।</p><span>SERVICES</span></div></div>
-<div class="business-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&auto=format&fit=crop&q=80" alt="Small business team"><div class="business-info"><h3>छोटे बिजनेस</h3><p>अपने व्यवसाय को ऑनलाइन पहचान दिलाएँ।</p><span>GROW YOUR BUSINESS</span></div></div>
+<section class="section popular" id="approved">
+<div class="heading">
+<small>VERIFIED BUSINESS NETWORK</small>
+<h2>हमारे रजिस्टर्ड बिजनेस</h2>
+<p>यहाँ सिर्फ स्वीकृत बिजनेस दिखाए जाते हैं।</p>
 </div>
+<div class="business-grid" id="businessGrid">
+<div class="status-message">⏳ बिजनेस लोड हो रहे हैं...</div>
+</div>
+<button class="refresh-btn" type="button" onclick="loadBusinesses()">↻ बिजनेस रिफ्रेश करें</button>
 </section>
 
 <section class="section" id="how">
@@ -199,31 +206,149 @@ footer a{display:block}
 </footer>
 
 <script>
-function searchServices(){
- const q=document.getElementById('searchInput').value.trim().toLowerCase();
- const cards=document.querySelectorAll('.category');
- let count=0;
- cards.forEach(card=>{
-  const match=card.innerText.toLowerCase().includes(q);
-  card.style.display=(!q||match)?'block':'none';
-  if(!q||match)count++;
- });
- let old=document.getElementById('noResult');
- if(old)old.remove();
- if(q&&count===0){
-  const msg=document.createElement('p');
-  msg.id='noResult';
-  msg.style.cssText='grid-column:1/-1;text-align:center;padding:25px;color:#64748b';
-  msg.innerText='यह सेवा अभी सूची में नहीं है। दूसरी सेवा खोजकर देखें।';
-  document.getElementById('categoryList').appendChild(msg);
- }
- document.getElementById('services').scrollIntoView({behavior:'smooth'});
-}
-
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
 
+const businessGrid = document.getElementById("businessGrid");
+let approvedBusinesses = [];
+
+const categoryIcons = {
+ "इलेक्ट्रिशियन":"🔧",
+ "प्लंबर":"🚰",
+ "कंप्यूटर सर्विस":"💻",
+ "मोबाइल रिपेयर":"📱",
+ "किराना दुकान":"🛒",
+ "कपड़ों की दुकान":"👕",
+ "ट्यूशन":"📚",
+ "ग्राफिक डिजाइन":"🎨",
+ "अन्य":"🏢"
+};
+
+// Safe text rendering: database text is never inserted as HTML.
+function makeTextElement(tag, className, value){
+ const element = document.createElement(tag);
+ if(className) element.className = className;
+ element.textContent = value || "";
+ return element;
+}
+
+function renderBusinesses(list){
+ businessGrid.replaceChildren();
+
+ if(!list.length){
+  const empty = makeTextElement(
+   "div",
+   "status-message",
+   "अभी कोई approved बिजनेस उपलब्ध नहीं है। जैसे ही किसी बिजनेस को मंजूरी मिलेगी, वह यहाँ दिखाई देगा।"
+  );
+  businessGrid.appendChild(empty);
+  return;
+ }
+
+ list.forEach(business => {
+  const card = document.createElement("article");
+  card.className = "business-card";
+
+  const top = makeTextElement(
+   "div",
+   "business-top",
+   categoryIcons[business.category] || "🏢"
+  );
+
+  const info = document.createElement("div");
+  info.className = "business-info";
+
+  const name = makeTextElement("h3","",business.business_name);
+  const category = makeTextElement("span","business-tag",business.category || "अन्य");
+  const city = makeTextElement("p","business-city","📍 " + (business.city || "") + (business.pincode ? " - " + business.pincode : ""));
+  const description = makeTextElement("p","",business.description || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।");
+
+  info.append(name, category, city, description);
+  card.append(top, info);
+  businessGrid.appendChild(card);
+ });
+}
+
+// Load only approved and public-safe fields from Supabase view.
+async function loadBusinesses(){
+ businessGrid.innerHTML = "";
+ const loading = makeTextElement("div","status-message","⏳ बिजनेस लोड हो रहे हैं...");
+ businessGrid.appendChild(loading);
+
+ try{
+  const response = await fetch(
+   SUPABASE_URL + "/rest/v1/approved_businesses?select=id,business_name,category,city,pincode,description&order=id.desc",
+   {
+    method:"GET",
+    headers:{
+     "apikey":SUPABASE_KEY,
+     "Accept":"application/json"
+    }
+   }
+  );
+
+  if(!response.ok){
+   const errorText = await response.text();
+   throw new Error(errorText);
+  }
+
+  approvedBusinesses = await response.json();
+  renderBusinesses(approvedBusinesses);
+
+ }catch(error){
+  console.error("KAAMSETU business loading error:",error);
+  businessGrid.replaceChildren();
+
+  const errorBox = makeTextElement(
+   "div",
+   "status-message",
+   "बिजनेस लोड नहीं हो पाए। कृपया इंटरनेट कनेक्शन चेक करें और थोड़ी देर बाद रिफ्रेश करें।"
+  );
+  businessGrid.appendChild(errorBox);
+ }
+}
+
+// Search categories and approved businesses.
+function searchServices(){
+ const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+ const categories = document.querySelectorAll(".category");
+ let categoryCount = 0;
+
+ categories.forEach(card => {
+  const match = card.innerText.toLowerCase().includes(q);
+  card.style.display = (!q || match) ? "" : "none";
+  if(!q || match) categoryCount++;
+ });
+
+ const matchingBusinesses = approvedBusinesses.filter(business => {
+  const searchable = [
+   business.business_name,
+   business.category,
+   business.city,
+   business.pincode,
+   business.description
+  ].join(" ").toLowerCase();
+
+  return !q || searchable.includes(q);
+ });
+
+ renderBusinesses(matchingBusinesses);
+
+ if(q && categoryCount === 0 && matchingBusinesses.length === 0){
+  const msg = makeTextElement(
+   "div",
+   "status-message",
+   "इस नाम से कोई सेवा या approved बिजनेस नहीं मिला। दूसरी चीज खोजकर देखें।"
+  );
+  businessGrid.appendChild(msg);
+ }
+
+ document.getElementById("approved").scrollIntoView({behavior:"smooth"});
+}
+
+// BUSINESS REGISTRATION
 const form = document.getElementById("businessForm");
 const message = document.getElementById("registerMessage");
 const btn = document.getElementById("registerBtn");
@@ -235,13 +360,10 @@ form.addEventListener("submit", async function(e){
  message.textContent = "";
 
  const data = Object.fromEntries(new FormData(form).entries());
- data.business_name = data.business_name.trim();
- data.owner_name = data.owner_name.trim();
- data.phone = data.phone.trim();
- data.city = data.city.trim();
- data.pincode = data.pincode.trim();
- data.address = data.address.trim();
- data.description = data.description.trim();
+
+ Object.keys(data).forEach(key => {
+  data[key] = data[key].trim();
+ });
 
  if(!/^[0-9]{10}$/.test(data.phone)){
   message.style.color = "red";
@@ -266,14 +388,14 @@ form.addEventListener("submit", async function(e){
  message.textContent = "कृपया इंतजार करें...";
 
  try{
-  const response = await fetch(SUPABASE_URL + "/rest/v1/businesses", {
-   method: "POST",
-   headers: {
-    "apikey": SUPABASE_KEY,
-    "Content-Type": "application/json",
-    "Prefer": "return=minimal"
+  const response = await fetch(SUPABASE_URL + "/rest/v1/businesses",{
+   method:"POST",
+   headers:{
+    "apikey":SUPABASE_KEY,
+    "Content-Type":"application/json",
+    "Prefer":"return=minimal"
    },
-   body: JSON.stringify(data)
+   body:JSON.stringify(data)
   });
 
   if(!response.ok){
@@ -283,9 +405,11 @@ form.addEventListener("submit", async function(e){
    try{
     const errorJson = JSON.parse(errorText);
     if(errorJson.message) friendlyError = errorJson.message;
+
     if(errorJson.code === "42501"){
      friendlyError = "डेटाबेस अनुमति नहीं दे रहा। Supabase की INSERT RLS Policy चेक करें।";
     }
+
     if(errorJson.code === "PGRST204"){
      friendlyError = "डेटाबेस में फॉर्म का कोई कॉलम मौजूद नहीं है: " + errorJson.message;
     }
@@ -295,11 +419,11 @@ form.addEventListener("submit", async function(e){
   }
 
   message.style.color = "green";
-  message.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है।";
+  message.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। Admin approval के बाद यह वेबसाइट पर दिखाई देगा।";
   form.reset();
 
  }catch(error){
-  console.error("KAAMSETU registration error:", error);
+  console.error("KAAMSETU registration error:",error);
   message.style.color = "red";
   message.textContent = "रजिस्ट्रेशन नहीं हुआ: " + error.message;
  }finally{
@@ -307,6 +431,9 @@ form.addEventListener("submit", async function(e){
   btn.textContent = "बिजनेस रजिस्टर करें";
  }
 });
+
+// Load approved businesses when page opens.
+loadBusinesses();
 </script>
 </body>
 </html>
