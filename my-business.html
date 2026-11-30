@@ -1,1 +1,253 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c59">
+<title>KAAMSETU | My Business</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6fc;color:#17243b;font-family:'Hind Siliguri',sans-serif}
+header{background:linear-gradient(110deg,#102c59,#087e91);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:27px}
+header p{margin:0;color:#d5e9f6}
+header a{color:white;text-decoration:none;border:1px solid #ffffff66;padding:9px 14px;border-radius:9px}
+main{max-width:1050px;margin:30px auto;padding:0 16px}
+.welcome{background:white;padding:22px;border-radius:16px;box-shadow:0 5px 22px #1c355510;margin-bottom:22px}
+.welcome h2{margin:0 0 5px;color:#102c59}
+.muted{color:#718096}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:white;padding:23px;border-radius:16px;box-shadow:0 5px 22px #1c355510}
+.panel h2{color:#102c59;margin:0 0 17px;font-size:22px}
+label{display:block;font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d6deea;border-radius:9px;font:16px 'Hind Siliguri';background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#087e91;box-shadow:0 0 0 3px #087e9115}
+textarea{min-height:80px;resize:vertical}
+.check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font-size:14px;font-weight:400}
+.check input{width:auto;margin-top:5px}
+button{border:0;background:linear-gradient(90deg,#123d70,#087e91);color:white;border-radius:10px;padding:12px 18px;font:700 16px 'Hind Siliguri';cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.submit{width:100%;margin-top:18px}
+#status{display:none;margin-top:15px;padding:12px;border-radius:10px}
+.success{display:block!important;background:#e8f8ef;color:#17643b}
+.error{display:block!important;background:#fff0f0;color:#a52c2c}
+.business{border:1px solid #e5eaf1;padding:16px;border-radius:12px;margin:12px 0}
+.business h3{margin:0 0 5px;color:#123d70}
+.tag{display:inline-block;background:#fff4d9;color:#91620b;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600}
+.tag.approved{background:#e4f7eb;color:#177340}
+.empty{text-align:center;color:#718096;padding:25px 5px}
+#loading{text-align:center;padding:20px;color:#718096}
+@media(max-width:750px){.grid{grid-template-columns:1fr}header{padding:18px}main{margin:18px auto}.panel{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🌐 KAAMSETU</h1>
+    <p>My Business Dashboard</p>
+  </div>
+  <a href="./index.html">← Main Website</a>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>नमस्ते! 👋</h2>
+    <p class="muted" id="accountEmail">आपका अकाउंट चेक हो रहा है...</p>
+    <p class="muted">यहाँ से अपने बिजनेस को रजिस्टर और मैनेज करें।</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>➕ नया बिजनेस रजिस्टर करें</h2>
+      <form id="businessForm">
+        <label for="businessName">बिजनेस का नाम *</label>
+        <input id="businessName" maxlength="120" required placeholder="जैसे: Choudhary E Seva Kendra">
+
+        <label for="ownerName">मालिक का नाम *</label>
+        <input id="ownerName" maxlength="100" required placeholder="अपना नाम">
+
+        <label for="category">कैटेगरी *</label>
+        <select id="category" required>
+          <option value="">कैटेगरी चुनें</option>
+          <option>मोबाइल रिपेयर</option>
+          <option>कंप्यूटर एवं लैपटॉप</option>
+          <option>इलेक्ट्रिशियन</option>
+          <option>प्लंबर</option>
+          <option>ब्यूटी पार्लर</option>
+          <option>फोटोग्राफी</option>
+          <option>ट्यूशन एवं कोचिंग</option>
+          <option>जन सेवा केंद्र</option>
+          <option>दुकान एवं व्यापार</option>
+          <option>अन्य सेवाएँ</option>
+        </select>
+
+        <label for="phone">मोबाइल नंबर *</label>
+        <input id="phone" type="tel" maxlength="15" required placeholder="मोबाइल नंबर">
+
+        <label for="city">शहर *</label>
+        <input id="city" maxlength="100" required placeholder="शहर का नाम">
+
+        <label for="pincode">पिनकोड *</label>
+        <input id="pincode" inputmode="numeric" maxlength="6" required pattern="[0-9]{6}" placeholder="6 अंकों का पिनकोड">
+
+        <label for="address">पूरा पता</label>
+        <input id="address" maxlength="250" placeholder="दुकान या ऑफिस का पता">
+
+        <label for="description">बिजनेस की जानकारी</label>
+        <textarea id="description" maxlength="1000" placeholder="आप कौन-कौन सी सेवाएँ देते हैं?"></textarea>
+
+        <label class="check">
+          <input type="checkbox" id="whatsappPublic">
+          <span>मैं सहमत हूँ कि मेरा दिया गया मोबाइल नंबर KAAMSETU पर सार्वजनिक WhatsApp संपर्क के रूप में दिखाया जा सकता है। यह विकल्प वैकल्पिक है। इसे नहीं चुनने पर आपका नंबर सार्वजनिक नहीं दिखेगा। आपका बिजनेस जाँच और स्वीकृति के बाद ही वेबसाइट पर दिखाई देगा।</span>
+        </label>
+
+        <button class="submit" id="submitBtn" type="submit">बिजनेस रजिस्टर करें</button>
+      </form>
+      <div id="status" role="status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>🏢 मेरे बिजनेस</h2>
+      <p class="muted">आपके अकाउंट से जुड़े बिजनेस और उनका Approval Status।</p>
+      <div id="businessList"><div id="loading">लोड हो रहा है...</div></div>
+      <button type="button" id="refreshBtn" style="width:100%;margin-top:10px">↻ Refresh List</button>
+    </section>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser = null;
+
+const form = document.getElementById("businessForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusBox = document.getElementById("status");
+const list = document.getElementById("businessList");
+
+function showStatus(text,type){
+  statusBox.textContent=text;
+  statusBox.className=type;
+}
+
+async function getLoggedInUser(){
+  const {data,error} = await db.auth.getUser();
+  if(error || !data.user){
+    document.getElementById("accountEmail").textContent="Login जरूरी है।";
+    form.style.display="none";
+    list.innerHTML='<div class="empty">पहले अपने KAAMSETU अकाउंट में Login करें।</div>';
+    setTimeout(()=>location.href="./account.html",1800);
+    return false;
+  }
+  currentUser=data.user;
+  document.getElementById("accountEmail").textContent="Login: "+currentUser.email;
+  return true;
+}
+
+async function loadBusinesses(){
+  if(!currentUser)return;
+  list.innerHTML='<div id="loading">बिजनेस लोड हो रहे हैं...</div>';
+
+  const {data,error}=await db
+    .from("businesses")
+    .select("id,business_name,category,city,pincode,is_approved")
+    .eq("user_id",currentUser.id)
+    .order("id",{ascending:false});
+
+  if(error){
+    list.innerHTML='<div class="empty">लोड नहीं हुआ: '+escapeHTML(error.message)+'</div>';
+    return;
+  }
+
+  if(!data || data.length===0){
+    list.innerHTML='<div class="empty">अभी आपके अकाउंट से कोई बिजनेस रजिस्टर नहीं है।<br>बाईं तरफ फॉर्म भरकर पहला बिजनेस जोड़ें।</div>';
+    return;
+  }
+
+  list.innerHTML=data.map(b=>`
+    <div class="business">
+      <h3>${escapeHTML(b.business_name)}</h3>
+      <div class="muted">${escapeHTML(b.category||"")} · ${escapeHTML(b.city||"")} / ${escapeHTML(b.pincode||"")}</div>
+      <p><span class="tag ${b.is_approved?'approved':''}">${b.is_approved?'✓ Approved':'⏳ Pending Approval'}</span></p>
+      <div class="muted">Business ID: ${b.id}</div>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+form.addEventListener("submit",async(event)=>{
+  event.preventDefault();
+  if(!currentUser)return;
+
+  const businessName=document.getElementById("businessName").value.trim();
+  const ownerName=document.getElementById("ownerName").value.trim();
+  const category=document.getElementById("category").value;
+  const phone=document.getElementById("phone").value.trim();
+  const city=document.getElementById("city").value.trim();
+  const pincode=document.getElementById("pincode").value.trim();
+  const address=document.getElementById("address").value.trim();
+  const description=document.getElementById("description").value.trim();
+  const whatsappPublic=document.getElementById("whatsappPublic").checked;
+
+  if(!/^[0-9]{6}$/.test(pincode)){
+    showStatus("कृपया सही 6 अंकों का पिनकोड लिखें।","error");
+    return;
+  }
+
+  if(!/^[0-9+\-\s]{7,15}$/.test(phone)){
+    showStatus("कृपया सही मोबाइल नंबर लिखें।","error");
+    return;
+  }
+
+  submitBtn.disabled=true;
+  submitBtn.textContent="रजिस्ट्रेशन हो रहा है...";
+  statusBox.className="";
+
+  const {data,error}=await db.rpc("register_my_business",{
+    p_business_name:businessName,
+    p_owner_name:ownerName,
+    p_category:category,
+    p_phone:phone,
+    p_city:city,
+    p_pincode:pincode,
+    p_address:address,
+    p_description:description,
+    p_whatsapp_public:whatsappPublic
+  });
+
+  submitBtn.disabled=false;
+  submitBtn.textContent="बिजनेस रजिस्टर करें";
+
+  if(error){
+    showStatus("रजिस्ट्रेशन नहीं हुआ: "+error.message,"error");
+    return;
+  }
+
+  showStatus("🎉 बिजनेस सफलतापूर्वक रजिस्टर हो गया! अब Admin Approval का इंतजार करें।","success");
+  form.reset();
+  await loadBusinesses();
+});
+
+document.getElementById("refreshBtn").addEventListener("click",loadBusinesses);
+
+async function init(){
+  const loggedIn=await getLoggedInUser();
+  if(loggedIn)await loadBusinesses();
+}
+
+init();
+</script>
+</body>
+</html>
+
