@@ -273,7 +273,7 @@ document.getElementById("businessForm").addEventListener("submit", async functio
     form.reset();
   } catch (error) {
     message.style.color = "red";
-    message.textContent = "रजिस्ट्रेशन नहीं हुआ। कृपया दोबारा कोशिश करें।";
+    message.textContent = "Error: " + error.message;
     console.error(error);
   }
 
