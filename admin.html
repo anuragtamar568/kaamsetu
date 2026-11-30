@@ -1,1 +1,370 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c59">
+<title>KAAMSETU | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#17243b;font-family:Inter,Hind,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{background:#102c59;color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:22px;font-weight:800}
+.brand span{color:#61d6a0}
+.topbar small{color:#c9d9f2}
+.container{width:min(1150px,92%);margin:35px auto}
+.login-wrap{min-height:80vh;display:grid;place-items:center;padding:25px}
+.login-card{background:#fff;width:min(420px,100%);padding:32px;border-radius:20px;box-shadow:0 15px 50px #102c5915}
+.login-icon{width:58px;height:58px;background:#eaf1ff;border-radius:17px;display:grid;place-items:center;font-size:27px}
+h1{font-size:25px;margin:18px 0 7px}
+.muted{color:#64748b;font-size:14px;line-height:1.7}
+label{display:block;font-size:13px;font-weight:700;margin:17px 0 7px}
+input{width:100%;padding:13px;border:1px solid #dce3ee;border-radius:10px;outline:none}
+input:focus{border-color:#1765d1}
+.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:700}
+.blue{background:#1765d1;color:#fff}
+.blue:hover{background:#1052b3}
+.green{background:#e5f8ed;color:#087d43}
+.red{background:#fff0f0;color:#c62828}
+.gray{background:#edf1f7;color:#34445e}
+.full{width:100%;margin-top:20px}
+.message{font-size:13px;margin-top:14px;line-height:1.6}
+.dashboard{display:none}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.welcome h1{margin:0 0 5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat{background:#fff;padding:22px;border-radius:15px;border:1px solid #e5eaf2}
+.stat span{font-size:13px;color:#64748b}
+.stat strong{display:block;font-size:30px;margin-top:8px;color:#102c59}
+.panel{background:#fff;padding:22px;border-radius:16px;border:1px solid #e5eaf2}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head h2{font-size:19px;margin:0}
+.search{max-width:300px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:14px 11px;border-bottom:1px solid #edf0f5;font-size:13px}
+th{color:#64748b;background:#f8faff}
+td strong{color:#17243b}
+.pill{display:inline-block;padding:6px 9px;border-radius:30px;font-size:11px;font-weight:700}
+.pending{background:#fff4d8;color:#9a6500}
+.approved{background:#e3f8ec;color:#087d43}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions .btn{padding:8px 10px;font-size:11px}
+.empty{text-align:center;color:#64748b;padding:35px}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8491a5;font-size:12px;padding:30px}
+@media(max-width:650px){
+ .stats{grid-template-columns:1fr}
+ .container{margin:22px auto}
+ .panel{padding:14px}
+ .topbar{padding:15px 4%}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="brand">⚡ KAAM<span>SETU</span></div>
+ <small>Admin Control Panel</small>
+</header>
+
+<section id="loginSection" class="login-wrap">
+ <div class="login-card">
+  <div class="login-icon">🔐</div>
+  <h1>Admin Login</h1>
+  <p class="muted">KAAMSETU के Admin Dashboard में आपका स्वागत है।</p>
+
+  <form id="loginForm">
+   <label>Email Address</label>
+   <input id="email" type="email" placeholder="अपनी Admin Email डालें" required>
+   <label>Password</label>
+   <input id="password" type="password" placeholder="अपना Password डालें" required>
+   <button class="btn blue full" id="loginBtn" type="submit">Login करें →</button>
+  </form>
+  <div id="loginMessage" class="message"></div>
+ </div>
+</section>
+
+<main id="dashboard" class="dashboard">
+ <div class="container">
+  <div class="welcome">
+   <div>
+    <h1>Admin Dashboard 👋</h1>
+    <div class="muted">KAAMSETU बिजनेस मैनेजमेंट</div>
+   </div>
+   <button class="btn red" id="logoutBtn">Logout ↗</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><span>कुल बिजनेस</span><strong id="totalCount">0</strong></div>
+   <div class="stat"><span>Pending Requests</span><strong id="pendingCount">0</strong></div>
+   <div class="stat"><span>Approved Businesses</span><strong id="approvedCount">0</strong></div>
+  </div>
+
+  <section class="panel">
+   <div class="panel-head">
+    <h2>📋 बिजनेस रजिस्ट्रेशन</h2>
+    <button class="btn gray" id="refreshBtn">↻ Refresh</button>
+   </div>
+   <input class="search" id="searchInput" placeholder="बिजनेस या शहर खोजें...">
+   <div id="tableMessage" class="message"></div>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>बिजनेस</th>
+       <th>मालिक</th>
+       <th>कैटेगरी</th>
+       <th>शहर / पिनकोड</th>
+       <th>मोबाइल</th>
+       <th>WhatsApp अनुमति</th>
+       <th>Status</th>
+       <th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="businessRows">
+      <tr><td colspan="8" class="empty">डेटा लोड हो रहा है...</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+  <div class="footer">KAAMSETU Admin Panel · Secure Access</div>
+ </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let allBusinesses = [];
+
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const loginMessage = document.getElementById("loginMessage");
+const tableMessage = document.getElementById("tableMessage");
+
+function showLogin(message = "") {
+ dashboard.style.display = "none";
+ loginSection.style.display = "grid";
+ loginMessage.textContent = message;
+}
+
+function showDashboard() {
+ loginSection.style.display = "none";
+ dashboard.style.display = "block";
+}
+
+async function verifyAdmin() {
+ const { data, error } = await db.rpc("is_kaamsetu_admin");
+
+ if (error || data !== true) {
+  await db.auth.signOut();
+  showLogin("यह अकाउंट Admin नहीं है या Admin अनुमति की जाँच नहीं हो पाई।");
+  return false;
+ }
+
+ return true;
+}
+
+async function loadBusinesses() {
+ const rows = document.getElementById("businessRows");
+ rows.innerHTML = '<tr><td colspan="8" class="empty">बिजनेस लोड हो रहे हैं...</td></tr>';
+ tableMessage.textContent = "";
+
+ const { data, error } = await db
+  .from("businesses")
+  .select("*")
+  .order("id", { ascending: false });
+
+ if (error) {
+  rows.innerHTML = '<tr><td colspan="8" class="empty">डेटा लोड नहीं हुआ।</td></tr>';
+  tableMessage.textContent = "Error: " + error.message;
+  return;
+ }
+
+ allBusinesses = data || [];
+
+ document.getElementById("totalCount").textContent = allBusinesses.length;
+ document.getElementById("pendingCount").textContent =
+  allBusinesses.filter(b => !b.is_approved).length;
+ document.getElementById("approvedCount").textContent =
+  allBusinesses.filter(b => b.is_approved).length;
+
+ renderBusinesses();
+}
+
+function makeCell(value) {
+ const td = document.createElement("td");
+ td.textContent = value == null || value === "" ? "—" : String(value);
+ return td;
+}
+
+function renderBusinesses() {
+ const rows = document.getElementById("businessRows");
+ const search = document.getElementById("searchInput").value.trim().toLowerCase();
+
+ const filtered = allBusinesses.filter(b => {
+  const text = [
+   b.business_name, b.owner_name, b.category, b.city,
+   b.pincode, b.phone
+  ].join(" ").toLowerCase();
+  return text.includes(search);
+ });
+
+ rows.innerHTML = "";
+
+ if (!filtered.length) {
+  rows.innerHTML = '<tr><td colspan="8" class="empty">कोई बिजनेस नहीं मिला।</td></tr>';
+  return;
+ }
+
+ filtered.forEach(b => {
+  const tr = document.createElement("tr");
+
+  const businessCell = document.createElement("td");
+  const businessName = document.createElement("strong");
+  businessName.textContent = b.business_name || "बिना नाम";
+  businessCell.appendChild(businessName);
+
+  const statusCell = document.createElement("td");
+  const status = document.createElement("span");
+  status.className = "pill " + (b.is_approved ? "approved" : "pending");
+  status.textContent = b.is_approved ? "Approved" : "Pending";
+  statusCell.appendChild(status);
+
+  const consentCell = document.createElement("td");
+  consentCell.textContent = b.whatsapp_public ? "हाँ" : "नहीं";
+
+  const actionCell = document.createElement("td");
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const approve = document.createElement("button");
+  approve.className = "btn green";
+  approve.textContent = b.is_approved ? "Unapprove" : "Approve";
+  approve.addEventListener("click", () => updateApproval(b.id, !b.is_approved));
+
+  const remove = document.createElement("button");
+  remove.className = "btn red";
+  remove.textContent = "Delete";
+  remove.addEventListener("click", () => deleteBusiness(b.id, b.business_name));
+
+  actions.append(approve, remove);
+  actionCell.appendChild(actions);
+
+  tr.append(
+   businessCell,
+   makeCell(b.owner_name),
+   makeCell(b.category),
+   makeCell((b.city || "") + " / " + (b.pincode || "")),
+   makeCell(b.phone),
+   consentCell,
+   statusCell,
+   actionCell
+  );
+
+  rows.appendChild(tr);
+ });
+}
+
+async function updateApproval(id, approved) {
+ const action = approved ? "Approve" : "Unapprove";
+ if (!confirm("क्या आप इस बिजनेस को " + action + " करना चाहते हैं?")) return;
+
+ const { error } = await db
+  .from("businesses")
+  .update({ is_approved: approved })
+  .eq("id", id);
+
+ if (error) {
+  alert("Update नहीं हुआ: " + error.message);
+  return;
+ }
+
+ await loadBusinesses();
+}
+
+async function deleteBusiness(id, name) {
+ if (!confirm("क्या आप '" + name + "' को हमेशा के लिए Delete करना चाहते हैं?")) return;
+
+ const { error } = await db
+  .from("businesses")
+  .delete()
+  .eq("id", id);
+
+ if (error) {
+  alert("Delete नहीं हुआ: " + error.message);
+  return;
+ }
+
+ alert("बिजनेस Delete हो गया।");
+ await loadBusinesses();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+ e.preventDefault();
+
+ const btn = document.getElementById("loginBtn");
+ btn.disabled = true;
+ btn.textContent = "Login हो रहा है...";
+ loginMessage.textContent = "";
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ const { error } = await db.auth.signInWithPassword({ email, password });
+
+ if (error) {
+  loginMessage.textContent = "Login नहीं हुआ: " + error.message;
+  btn.disabled = false;
+  btn.textContent = "Login करें →";
+  return;
+ }
+
+ const isAdmin = await verifyAdmin();
+
+ if (isAdmin) {
+  showDashboard();
+  await loadBusinesses();
+ }
+
+ btn.disabled = false;
+ btn.textContent = "Login करें →";
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+ await db.auth.signOut();
+ showLogin("आप Logout हो गए हैं।");
+});
+
+document.getElementById("refreshBtn").addEventListener("click", loadBusinesses);
+document.getElementById("searchInput").addEventListener("input", renderBusinesses);
+
+async function startApp() {
+ const { data: { session } } = await db.auth.getSession();
+
+ if (!session) {
+  showLogin();
+  return;
+ }
+
+ const isAdmin = await verifyAdmin();
+
+ if (isAdmin) {
+  showDashboard();
+  await loadBusinesses();
+ }
+}
+
+startApp();
+</script>
+</body>
+</html>
+
