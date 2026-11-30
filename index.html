@@ -10,91 +10,277 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--blue:#155eef;--navy:#102c59;--cyan:#22c9ed;--ink:#12213b;--muted:#64748b;--bg:#f5f8ff}
+:root{
+ --blue:#155eef;
+ --navy:#102c59;
+ --cyan:#22c9ed;
+ --ink:#12213b;
+ --muted:#64748b;
+ --bg:#f5f8ff;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,'Hind Siliguri',sans-serif;color:var(--ink);background:white}
 a{text-decoration:none;color:inherit}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 18px #12213b0c}
+button,input,select,textarea{font-family:inherit}
+
+header{
+ height:76px;padding:0 7%;display:flex;align-items:center;
+ justify-content:space-between;background:white;position:sticky;
+ top:0;z-index:10;box-shadow:0 2px 18px #12213b0c
+}
 .brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800}
-.brand-icon{height:43px;width:43px;border-radius:14px;background:linear-gradient(135deg,#155eef,#22c9ed);color:white;display:grid;place-items:center;font-size:24px}
+.brand-icon{
+ height:43px;width:43px;border-radius:14px;
+ background:linear-gradient(135deg,#155eef,#22c9ed);
+ color:white;display:grid;place-items:center;font-size:24px
+}
 .brand span{color:var(--blue)}
 nav{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:600}
 nav a:hover{color:var(--blue)}
 .nav-btn{background:var(--blue);color:white;padding:12px 18px;border-radius:9px}
-.hero{background:linear-gradient(110deg,#091d40,#123f87 60%,#087fa8);padding:75px 7%;color:white}
+
+.hero{
+ background:linear-gradient(110deg,#091d40,#123f87 60%,#087fa8);
+ padding:75px 7%;color:white
+}
 .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
-.pill{display:inline-block;border:1px solid #ffffff50;background:#ffffff13;padding:9px 15px;border-radius:30px;font-size:12px;margin-bottom:23px}
+.pill{
+ display:inline-block;border:1px solid #ffffff50;background:#ffffff13;
+ padding:9px 15px;border-radius:30px;font-size:12px;margin-bottom:23px
+}
 .hero h1{font-size:clamp(36px,5vw,58px);line-height:1.2;margin-bottom:20px}
 .hero h1 span{color:#54dcff}
 .hero-copy{font-size:16px;line-height:1.9;color:#d0def2}
-.search{background:white;padding:8px;border-radius:13px;display:flex;gap:8px;margin-top:28px;max-width:620px}
+.search{
+ background:white;padding:8px;border-radius:13px;display:flex;
+ gap:8px;margin-top:28px;max-width:620px
+}
 .search input{border:0;outline:0;flex:1;min-width:0;padding:13px;font-size:14px}
-.search button{background:var(--blue);border:0;color:white;padding:12px 21px;border-radius:9px;font-weight:700;cursor:pointer}
+.search button{
+ background:var(--blue);border:0;color:white;padding:12px 21px;
+ border-radius:9px;font-weight:700;cursor:pointer
+}
 .trust{font-size:12px;color:#c3d8f5;margin-top:17px}
 .hero-photo{height:340px}
-.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:22px;border:5px solid #ffffff25}
+.hero-photo img{
+ width:100%;height:100%;object-fit:cover;border-radius:22px;
+ border:5px solid #ffffff25
+}
+
 .section{padding:65px 7%}
 .heading{text-align:center;margin-bottom:34px}
 .heading small{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}
 .heading h2{font-size:32px;margin:9px 0;color:#132544}
 .heading p{font-size:14px;color:var(--muted)}
+
 .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}
-.category{border:1px solid #e9eef7;background:white;padding:22px 10px;border-radius:15px;text-align:center;transition:.25s;cursor:pointer}
-.category:hover{transform:translateY(-5px);border-color:#a9c7ff;box-shadow:0 12px 30px #155eef15}
-.icon-box{height:58px;width:58px;border-radius:17px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;margin:0 auto 14px;font-size:27px}
+.category{
+ border:1px solid #e9eef7;background:white;padding:22px 10px;
+ border-radius:15px;text-align:center;transition:.25s;cursor:pointer
+}
+.category:hover{
+ transform:translateY(-5px);border-color:#a9c7ff;
+ box-shadow:0 12px 30px #155eef15
+}
+.icon-box{
+ height:58px;width:58px;border-radius:17px;background:#edf4ff;
+ color:var(--blue);display:grid;place-items:center;
+ margin:0 auto 14px;font-size:27px
+}
 .category h3{font-size:14px;margin-bottom:5px}
 .category p{font-size:11px;color:var(--muted)}
-.banner{margin:0 7% 65px;border-radius:20px;overflow:hidden;background:#eaf2ff;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+
+.banner{
+ margin:0 7% 65px;border-radius:20px;overflow:hidden;
+ background:#eaf2ff;display:grid;grid-template-columns:1fr 1fr;
+ align-items:center
+}
 .banner-text{padding:40px}
 .banner-text h2{font-size:29px;margin:12px 0;line-height:1.4}
 .banner-text p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
-.banner-text a{display:inline-block;background:var(--blue);color:white;padding:13px 20px;border-radius:9px;font-weight:700}
+.banner-text a{
+ display:inline-block;background:var(--blue);color:white;
+ padding:13px 20px;border-radius:9px;font-weight:700
+}
 .banner img{height:285px;width:100%;object-fit:cover}
+
 .popular{background:var(--bg)}
 .business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.business-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #e8edf6;box-shadow:0 5px 20px #102c5909;transition:.25s}
+.business-card{
+ background:white;border-radius:16px;overflow:hidden;
+ border:1px solid #e8edf6;box-shadow:0 5px 20px #102c5909;
+ transition:.25s
+}
 .business-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #155eef15}
-.business-top{height:105px;background:linear-gradient(135deg,#102c59,#155eef,#22c9ed);display:grid;place-items:center;color:white;font-size:42px}
+.business-top{
+ height:105px;background:linear-gradient(135deg,#102c59,#155eef,#22c9ed);
+ display:grid;place-items:center;color:white;font-size:42px
+}
 .business-info{padding:19px}
 .business-info h3{font-size:17px;margin-bottom:8px;overflow-wrap:anywhere}
 .business-info p{color:var(--muted);font-size:13px;line-height:1.7;overflow-wrap:anywhere}
-.business-info .business-tag{display:inline-block;background:#edf4ff;color:var(--blue);padding:6px 10px;border-radius:6px;font-size:11px;margin-top:12px;font-weight:700}
+.business-info .business-tag{
+ display:inline-block;background:#edf4ff;color:var(--blue);
+ padding:6px 10px;border-radius:6px;font-size:11px;
+ margin-top:12px;font-weight:700
+}
 .business-city{margin-top:10px!important;color:#334155!important}
-.status-message{grid-column:1/-1;text-align:center;padding:30px;background:white;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;line-height:1.8}
-.refresh-btn{display:block;margin:24px auto 0;border:0;background:#eaf2ff;color:var(--blue);padding:11px 20px;border-radius:9px;font-weight:700;cursor:pointer}
+.status-message{
+ grid-column:1/-1;text-align:center;padding:30px;background:white;
+ border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;line-height:1.8
+}
+.refresh-btn{
+ display:block;margin:24px auto 0;border:0;background:#eaf2ff;
+ color:var(--blue);padding:11px 20px;border-radius:9px;
+ font-weight:700;cursor:pointer
+}
+.details-btn{
+ display:block;width:100%;margin-top:16px;padding:12px;
+ border:0;border-radius:9px;
+ background:linear-gradient(100deg,#155eef,#087fa8);
+ color:white;font-size:14px;font-weight:800;cursor:pointer;transition:.2s
+}
+.details-btn:hover{transform:translateY(-2px);box-shadow:0 7px 18px #155eef35}
+
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .how-card{padding:25px;border:1px solid #e7edf7;border-radius:15px}
-.number{height:42px;width:42px;background:#eaf2ff;color:var(--blue);border-radius:12px;display:grid;place-items:center;font-weight:800;margin-bottom:17px}
+.number{
+ height:42px;width:42px;background:#eaf2ff;color:var(--blue);
+ border-radius:12px;display:grid;place-items:center;font-weight:800;margin-bottom:17px
+}
 .how-card p{font-size:13px;line-height:1.8;color:var(--muted);margin-top:8px}
-.register-section{background:linear-gradient(135deg,#edf4ff,#f7fbff);padding:70px 20px}
-.register-card{max-width:720px;margin:auto;background:white;padding:35px;border-radius:20px;box-shadow:0 15px 45px #102c5912}
+
+.register-section{
+ background:linear-gradient(135deg,#edf4ff,#f7fbff);padding:70px 20px
+}
+.register-card{
+ max-width:720px;margin:auto;background:white;padding:35px;
+ border-radius:20px;box-shadow:0 15px 45px #102c5912
+}
 .register-card h2{text-align:center;color:var(--navy);font-size:29px}
 .register-card>p{text-align:center;color:var(--muted);margin:10px 0 25px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.register-card input,.register-card select,.register-card textarea{width:100%;padding:14px;border:1px solid #dbe5f1;border-radius:9px;font-size:14px;font-family:inherit;outline:none;background:white}
-.register-card input:focus,.register-card select:focus,.register-card textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #155eef15}
+.register-card input,.register-card select,.register-card textarea{
+ width:100%;padding:14px;border:1px solid #dbe5f1;
+ border-radius:9px;font-size:14px;outline:none;background:white
+}
+.register-card input:focus,.register-card select:focus,
+.register-card textarea:focus{
+ border-color:var(--blue);box-shadow:0 0 0 3px #155eef15
+}
 .full{grid-column:1/-1}
 .register-card textarea{min-height:90px;resize:vertical}
-.register-card button{width:100%;padding:15px;background:linear-gradient(100deg,#155eef,#087fa8);border:0;border-radius:10px;color:white;font-size:16px;font-weight:800;cursor:pointer}
+.register-card button[type="submit"]{
+ width:100%;padding:15px;background:linear-gradient(100deg,#155eef,#087fa8);
+ border:0;border-radius:10px;color:white;font-size:16px;
+ font-weight:800;cursor:pointer
+}
 .register-card button:disabled{opacity:.6;cursor:wait}
 #registerMessage{text-align:center;margin-top:15px;font-size:14px;line-height:1.6}
-.cta{margin:0 7% 65px;background:linear-gradient(110deg,#102c59,#155eef);padding:43px;border-radius:20px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.cta{
+ margin:0 7% 65px;background:linear-gradient(110deg,#102c59,#155eef);
+ padding:43px;border-radius:20px;color:white;display:flex;
+ align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap
+}
 .cta h2{font-size:27px;margin-bottom:9px}
 .cta p{font-size:14px;color:#d2e1ff}
 .cta a{background:white;color:var(--blue);padding:13px 20px;border-radius:9px;font-weight:800}
+
 footer{background:#09172e;color:white;padding:45px 7% 20px}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:30px}
+.footer-grid{
+ display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:30px
+}
 footer h3{font-size:14px;margin-bottom:14px}
 footer p,footer a{font-size:12px;color:#aabbd4;line-height:2}
 footer a{display:block}
-.footer-bottom{border-top:1px solid #ffffff20;padding-top:18px;text-align:center;font-size:11px;color:#92a5c1}
-@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-photo{height:280px}.categories{grid-template-columns:repeat(3,1fr)}.business-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:550px){header{padding:0 5%;height:68px}.brand{font-size:21px}nav{gap:8px}nav a:not(.nav-btn){display:none}.nav-btn{padding:10px;font-size:12px}.hero{padding:50px 5%}.hero-photo{height:220px}.section{padding:48px 5%}.heading h2{font-size:25px}.categories{grid-template-columns:repeat(2,1fr)}.banner{margin:0 5% 48px;grid-template-columns:1fr}.banner img{height:200px}.banner-text{padding:27px}.business-grid,.how-grid{grid-template-columns:1fr}.register-card{padding:23px 17px}.register-card h2{font-size:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.cta{margin:0 5% 48px;padding:28px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
+.footer-bottom{
+ border-top:1px solid #ffffff20;padding-top:18px;
+ text-align:center;font-size:11px;color:#92a5c1
+}
+
+/* BUSINESS PROFILE POPUP */
+.profile-overlay{
+ position:fixed;inset:0;z-index:1000;background:#07152ddd;
+ display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.profile-overlay[hidden]{display:none}
+.profile-modal{
+ position:relative;width:100%;max-width:480px;background:white;
+ border-radius:22px;padding:30px;text-align:center;
+ box-shadow:0 25px 80px #0005;animation:profileOpen .25s ease;
+ max-height:90vh;overflow-y:auto
+}
+@keyframes profileOpen{
+ from{opacity:0;transform:translateY(20px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.profile-close{
+ position:absolute;top:12px;right:15px;width:36px;height:36px;
+ border:0;border-radius:50%;background:#edf4ff;color:#155eef;
+ font-size:25px;cursor:pointer
+}
+.profile-icon{
+ width:85px;height:85px;margin:5px auto 18px;border-radius:24px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#102c59,#155eef,#22c9ed);
+ color:white;font-size:42px
+}
+.profile-modal h2{font-size:24px;color:#102c59;overflow-wrap:anywhere}
+.profile-category{
+ display:inline-block;background:#edf4ff;color:#155eef;
+ padding:7px 14px;border-radius:20px;font-size:13px;
+ font-weight:700;margin:12px 0
+}
+.profile-location{color:#475569;font-size:14px;margin:8px 0 18px}
+.profile-description{
+ background:#f5f8ff;padding:17px;border-radius:12px;
+ color:#475569;font-size:14px;line-height:1.8;
+ text-align:left;overflow-wrap:anywhere
+}
+.profile-approved{
+ display:inline-block;margin-top:20px;color:#087b45;
+ background:#e8fff2;padding:8px 14px;border-radius:20px;
+ font-size:12px;font-weight:800
+}
+
+@media(max-width:850px){
+ .hero-inner{grid-template-columns:1fr}
+ .hero-photo{height:280px}
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .business-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ header{padding:0 5%;height:68px}
+ .brand{font-size:21px}
+ nav{gap:8px}
+ nav a:not(.nav-btn){display:none}
+ .nav-btn{padding:10px;font-size:12px}
+ .hero{padding:50px 5%}
+ .hero-photo{height:220px}
+ .section{padding:48px 5%}
+ .heading h2{font-size:25px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .banner{margin:0 5% 48px;grid-template-columns:1fr}
+ .banner img{height:200px}
+ .banner-text{padding:27px}
+ .business-grid,.how-grid{grid-template-columns:1fr}
+ .register-card{padding:23px 17px}
+ .register-card h2{font-size:24px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .cta{margin:0 5% 48px;padding:28px}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .footer-grid>div:first-child{grid-column:1/-1}
+ .profile-modal{padding:25px 18px}
+ .profile-modal h2{font-size:21px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <a href="#" class="brand"><div class="brand-icon">K</div>KAAM<span>SETU</span></a>
 <nav>
@@ -113,7 +299,7 @@ footer a{display:block}
 <p class="hero-copy">अपने आसपास की सेवाएँ खोजें, बेहतरीन प्रोफेशनल्स से जुड़ें और अपने बिजनेस को डिजिटल दुनिया में आगे बढ़ाएँ।</p>
 <div class="search">
 <input id="searchInput" placeholder="जैसे: इलेक्ट्रिशियन, प्लंबर, डिजाइनर..." aria-label="सेवा या बिजनेस खोजें">
-<button type="button" onclick="searchServices()">⌕ खोजें</button>
+<button type="button" id="searchButton">⌕ खोजें</button>
 </div>
 <p class="trust">✓ आसान खोज &nbsp; ✓ सभी सेवाएँ एक जगह &nbsp; ✓ बिजनेस नेटवर्क</p>
 </div>
@@ -124,7 +310,11 @@ footer a{display:block}
 </section>
 
 <section class="section" id="services">
-<div class="heading"><small>EXPLORE CATEGORIES</small><h2>आपको किस सेवा की जरूरत है?</h2><p>एक ही जगह पर अलग-अलग सेवाओं की खोज करें</p></div>
+<div class="heading">
+<small>EXPLORE CATEGORIES</small>
+<h2>आपको किस सेवा की जरूरत है?</h2>
+<p>एक ही जगह पर अलग-अलग सेवाओं की खोज करें</p>
+</div>
 <div class="categories" id="categoryList">
 <div class="category"><div class="icon-box">🔧</div><h3>इलेक्ट्रिशियन</h3><p>बिजली और वायरिंग</p></div>
 <div class="category"><div class="icon-box">🚰</div><h3>प्लंबर</h3><p>पाइप और मरम्मत</p></div>
@@ -140,7 +330,12 @@ footer a{display:block}
 </section>
 
 <section class="banner" id="business">
-<div class="banner-text"><small>FOR LOCAL BUSINESSES</small><h2>आपका बिजनेस,<br>अब डिजिटल दुनिया में!</h2><p>अपने बिजनेस को ऑनलाइन पहचान दें और ज्यादा ग्राहकों तक पहुँचने का अवसर पाएँ।</p><a href="#register">बिजनेस से जुड़ें ↗</a></div>
+<div class="banner-text">
+<small>FOR LOCAL BUSINESSES</small>
+<h2>आपका बिजनेस,<br>अब डिजिटल दुनिया में!</h2>
+<p>अपने बिजनेस को ऑनलाइन पहचान दें और ज्यादा ग्राहकों तक पहुँचने का अवसर पाएँ।</p>
+<a href="#register">बिजनेस से जुड़ें ↗</a>
+</div>
 <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&auto=format&fit=crop&q=85" alt="Business team">
 </section>
 
@@ -153,11 +348,15 @@ footer a{display:block}
 <div class="business-grid" id="businessGrid">
 <div class="status-message">⏳ बिजनेस लोड हो रहे हैं...</div>
 </div>
-<button class="refresh-btn" type="button" onclick="loadBusinesses()">↻ बिजनेस रिफ्रेश करें</button>
+<button class="refresh-btn" type="button" id="refreshButton">↻ बिजनेस रिफ्रेश करें</button>
 </section>
 
 <section class="section" id="how">
-<div class="heading"><small>SIMPLE PROCESS</small><h2>KAAMSETU के साथ शुरुआत आसान</h2><p>आपकी जरूरत और सही सेवा के बीच एक डिजिटल पुल</p></div>
+<div class="heading">
+<small>SIMPLE PROCESS</small>
+<h2>KAAMSETU के साथ शुरुआत आसान</h2>
+<p>आपकी जरूरत और सही सेवा के बीच एक डिजिटल पुल</p>
+</div>
 <div class="how-grid">
 <div class="how-card"><div class="number">01</div><h3>अपनी जरूरत चुनें</h3><p>सेवा या बिजनेस को सर्च करें और अपनी जरूरत पहचानें।</p></div>
 <div class="how-card"><div class="number">02</div><h3>जानकारी देखें</h3><p>उपलब्ध प्रोफेशनल्स और बिजनेस की जानकारी देखें।</p></div>
@@ -173,12 +372,20 @@ footer a{display:block}
 <div class="form-grid">
 <input name="business_name" placeholder="दुकान / बिजनेस का नाम" required>
 <input name="owner_name" placeholder="मालिक का नाम" required>
+
 <select name="category" required>
 <option value="">बिजनेस कैटेगरी चुनें</option>
-<option>इलेक्ट्रिशियन</option><option>प्लंबर</option><option>कंप्यूटर सर्विस</option>
-<option>मोबाइल रिपेयर</option><option>किराना दुकान</option><option>कपड़ों की दुकान</option>
-<option>ट्यूशन</option><option>ग्राफिक डिजाइन</option><option>अन्य</option>
+<option>इलेक्ट्रिशियन</option>
+<option>प्लंबर</option>
+<option>कंप्यूटर सर्विस</option>
+<option>मोबाइल रिपेयर</option>
+<option>किराना दुकान</option>
+<option>कपड़ों की दुकान</option>
+<option>ट्यूशन</option>
+<option>ग्राफिक डिजाइन</option>
+<option>अन्य</option>
 </select>
+
 <input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required>
 <input name="city" placeholder="शहर / गाँव" required>
 <input name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 अंकों का पिनकोड" required>
@@ -192,18 +399,45 @@ footer a{display:block}
 </section>
 
 <section class="cta">
-<div><h2>क्या आप अपना बिजनेस बढ़ाना चाहते हैं?</h2><p>KAAMSETU नेटवर्क से जुड़ने की शुरुआत करें।</p></div>
+<div>
+<h2>क्या आप अपना बिजनेस बढ़ाना चाहते हैं?</h2>
+<p>KAAMSETU नेटवर्क से जुड़ने की शुरुआत करें।</p>
+</div>
 <a href="#register">अभी रजिस्टर करें ↗</a>
 </section>
 
 <footer>
 <div class="footer-grid">
-<div><div class="brand" style="color:white"><div class="brand-icon">K</div>KAAM<span>SETU</span></div><p>हर काम का डिजिटल साथी।<br>भारत के लिए एक नया डिजिटल सर्विस नेटवर्क।</p></div>
-<div><h3>EXPLORE</h3><a href="#services">सभी सेवाएँ</a><a href="#business">बिजनेस नेटवर्क</a><a href="#how">कैसे काम करता है</a></div>
-<div><h3>JOIN US</h3><a href="#register">बिजनेस रजिस्ट्रेशन</a></div>
+<div>
+<div class="brand" style="color:white"><div class="brand-icon">K</div>KAAM<span>SETU</span></div>
+<p>हर काम का डिजिटल साथी।<br>भारत के लिए एक नया डिजिटल सर्विस नेटवर्क।</p>
+</div>
+<div>
+<h3>EXPLORE</h3>
+<a href="#services">सभी सेवाएँ</a>
+<a href="#business">बिजनेस नेटवर्क</a>
+<a href="#how">कैसे काम करता है</a>
+</div>
+<div>
+<h3>JOIN US</h3>
+<a href="#register">बिजनेस रजिस्ट्रेशन</a>
+</div>
 </div>
 <div class="footer-bottom">© 2026 KAAMSETU. All rights reserved.</div>
 </footer>
+
+<!-- BUSINESS PROFILE POPUP -->
+<div class="profile-overlay" id="profileModal" hidden>
+<div class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+<button type="button" class="profile-close" id="closeProfile" aria-label="बंद करें">×</button>
+<div class="profile-icon" id="profileIcon">🏢</div>
+<h2 id="profileTitle">Business Name</h2>
+<div class="profile-category" id="profileCategory"></div>
+<p class="profile-location" id="profileLocation"></p>
+<div class="profile-description" id="profileDescription"></div>
+<div class="profile-approved">✓ APPROVED BUSINESS</div>
+</div>
+</div>
 
 <script>
 // SUPABASE CONFIGURATION
@@ -225,28 +459,28 @@ const categoryIcons = {
  "अन्य":"🏢"
 };
 
-// Safe text rendering: database text is never inserted as HTML.
-function makeTextElement(tag, className, value){
+// Safe text rendering for database content.
+function makeTextElement(tag,className,value){
  const element = document.createElement(tag);
  if(className) element.className = className;
  element.textContent = value || "";
  return element;
 }
 
+// RENDER BUSINESS CARDS
 function renderBusinesses(list){
  businessGrid.replaceChildren();
 
  if(!list.length){
-  const empty = makeTextElement(
+  businessGrid.appendChild(makeTextElement(
    "div",
    "status-message",
    "अभी कोई approved बिजनेस उपलब्ध नहीं है। जैसे ही किसी बिजनेस को मंजूरी मिलेगी, वह यहाँ दिखाई देगा।"
-  );
-  businessGrid.appendChild(empty);
+  ));
   return;
  }
 
- list.forEach(business => {
+ list.forEach(business=>{
   const card = document.createElement("article");
   card.className = "business-card";
 
@@ -261,24 +495,51 @@ function renderBusinesses(list){
 
   const name = makeTextElement("h3","",business.business_name);
   const category = makeTextElement("span","business-tag",business.category || "अन्य");
-  const city = makeTextElement("p","business-city","📍 " + (business.city || "") + (business.pincode ? " - " + business.pincode : ""));
-  const description = makeTextElement("p","",business.description || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।");
 
-  info.append(name, category, city, description);
-  card.append(top, info);
+  const city = makeTextElement(
+   "p",
+   "business-city",
+   "📍 " + (business.city || "") +
+   (business.pincode ? " - " + business.pincode : "")
+  );
+
+  const description = makeTextElement(
+   "p",
+   "",
+   business.description || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।"
+  );
+
+  const detailsButton = makeTextElement(
+   "button",
+   "details-btn",
+   "View Details ↗"
+  );
+
+  detailsButton.type = "button";
+  detailsButton.addEventListener("click",()=>{
+   openBusinessProfile(business.id);
+  });
+
+  info.append(name,category,city,description,detailsButton);
+  card.append(top,info);
   businessGrid.appendChild(card);
  });
 }
 
-// Load only approved and public-safe fields from Supabase view.
+// LOAD APPROVED BUSINESSES FROM PUBLIC VIEW
 async function loadBusinesses(){
- businessGrid.innerHTML = "";
- const loading = makeTextElement("div","status-message","⏳ बिजनेस लोड हो रहे हैं...");
- businessGrid.appendChild(loading);
+ businessGrid.replaceChildren();
+
+ businessGrid.appendChild(makeTextElement(
+  "div",
+  "status-message",
+  "⏳ बिजनेस लोड हो रहे हैं..."
+ ));
 
  try{
   const response = await fetch(
-   SUPABASE_URL + "/rest/v1/approved_businesses?select=id,business_name,category,city,pincode,description&order=id.desc",
+   SUPABASE_URL +
+   "/rest/v1/approved_businesses?select=id,business_name,category,city,pincode,description&order=id.desc",
    {
     method:"GET",
     headers:{
@@ -289,8 +550,7 @@ async function loadBusinesses(){
   );
 
   if(!response.ok){
-   const errorText = await response.text();
-   throw new Error(errorText);
+   throw new Error(await response.text());
   }
 
   approvedBusinesses = await response.json();
@@ -300,29 +560,28 @@ async function loadBusinesses(){
   console.error("KAAMSETU business loading error:",error);
   businessGrid.replaceChildren();
 
-  const errorBox = makeTextElement(
+  businessGrid.appendChild(makeTextElement(
    "div",
    "status-message",
    "बिजनेस लोड नहीं हो पाए। कृपया इंटरनेट कनेक्शन चेक करें और थोड़ी देर बाद रिफ्रेश करें।"
-  );
-  businessGrid.appendChild(errorBox);
+  ));
  }
 }
 
-// Search categories and approved businesses.
+// SEARCH CATEGORIES AND BUSINESSES
 function searchServices(){
  const q = document.getElementById("searchInput").value.trim().toLowerCase();
 
  const categories = document.querySelectorAll(".category");
  let categoryCount = 0;
 
- categories.forEach(card => {
+ categories.forEach(card=>{
   const match = card.innerText.toLowerCase().includes(q);
   card.style.display = (!q || match) ? "" : "none";
   if(!q || match) categoryCount++;
  });
 
- const matchingBusinesses = approvedBusinesses.filter(business => {
+ const matchingBusinesses = approvedBusinesses.filter(business=>{
   const searchable = [
    business.business_name,
    business.category,
@@ -337,23 +596,96 @@ function searchServices(){
  renderBusinesses(matchingBusinesses);
 
  if(q && categoryCount === 0 && matchingBusinesses.length === 0){
-  const msg = makeTextElement(
+  businessGrid.appendChild(makeTextElement(
    "div",
    "status-message",
    "इस नाम से कोई सेवा या approved बिजनेस नहीं मिला। दूसरी चीज खोजकर देखें।"
-  );
-  businessGrid.appendChild(msg);
+  ));
  }
 
  document.getElementById("approved").scrollIntoView({behavior:"smooth"});
 }
+
+// BUSINESS PROFILE SYSTEM
+function openBusinessProfile(id){
+ const business = approvedBusinesses.find(
+  item => String(item.id) === String(id)
+ );
+
+ if(!business) return;
+
+ document.getElementById("profileIcon").textContent =
+  categoryIcons[business.category] || "🏢";
+
+ document.getElementById("profileTitle").textContent =
+  business.business_name || "Business";
+
+ document.getElementById("profileCategory").textContent =
+  business.category || "अन्य";
+
+ document.getElementById("profileLocation").textContent =
+  "📍 " + (business.city || "") +
+  (business.pincode ? " - " + business.pincode : "");
+
+ document.getElementById("profileDescription").textContent =
+  business.description || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।";
+
+ document.getElementById("profileModal").hidden = false;
+ document.body.style.overflow = "hidden";
+ document.getElementById("closeProfile").focus();
+}
+
+function closeBusinessProfile(){
+ document.getElementById("profileModal").hidden = true;
+ document.body.style.overflow = "";
+}
+
+document.getElementById("closeProfile").addEventListener(
+ "click",
+ closeBusinessProfile
+);
+
+document.getElementById("profileModal").addEventListener(
+ "click",
+ function(event){
+  if(event.target === this){
+   closeBusinessProfile();
+  }
+ }
+);
+
+document.addEventListener("keydown",function(event){
+ if(event.key === "Escape"){
+  closeBusinessProfile();
+ }
+});
+
+// SEARCH AND REFRESH BUTTONS
+document.getElementById("searchButton").addEventListener(
+ "click",
+ searchServices
+);
+
+document.getElementById("refreshButton").addEventListener(
+ "click",
+ loadBusinesses
+);
+
+document.getElementById("searchInput").addEventListener(
+ "keydown",
+ function(event){
+  if(event.key === "Enter"){
+   searchServices();
+  }
+ }
+);
 
 // BUSINESS REGISTRATION
 const form = document.getElementById("businessForm");
 const message = document.getElementById("registerMessage");
 const btn = document.getElementById("registerBtn");
 
-form.addEventListener("submit", async function(e){
+form.addEventListener("submit",async function(e){
  e.preventDefault();
 
  message.style.color = "#64748b";
@@ -361,7 +693,7 @@ form.addEventListener("submit", async function(e){
 
  const data = Object.fromEntries(new FormData(form).entries());
 
- Object.keys(data).forEach(key => {
+ Object.keys(data).forEach(key=>{
   data[key] = data[key].trim();
  });
 
@@ -388,15 +720,18 @@ form.addEventListener("submit", async function(e){
  message.textContent = "कृपया इंतजार करें...";
 
  try{
-  const response = await fetch(SUPABASE_URL + "/rest/v1/businesses",{
-   method:"POST",
-   headers:{
-    "apikey":SUPABASE_KEY,
-    "Content-Type":"application/json",
-    "Prefer":"return=minimal"
-   },
-   body:JSON.stringify(data)
-  });
+  const response = await fetch(
+   SUPABASE_URL + "/rest/v1/businesses",
+   {
+    method:"POST",
+    headers:{
+     "apikey":SUPABASE_KEY,
+     "Content-Type":"application/json",
+     "Prefer":"return=minimal"
+    },
+    body:JSON.stringify(data)
+   }
+  );
 
   if(!response.ok){
    const errorText = await response.text();
@@ -404,7 +739,10 @@ form.addEventListener("submit", async function(e){
 
    try{
     const errorJson = JSON.parse(errorText);
-    if(errorJson.message) friendlyError = errorJson.message;
+
+    if(errorJson.message){
+     friendlyError = errorJson.message;
+    }
 
     if(errorJson.code === "42501"){
      friendlyError = "डेटाबेस अनुमति नहीं दे रहा। Supabase की INSERT RLS Policy चेक करें।";
@@ -419,20 +757,23 @@ form.addEventListener("submit", async function(e){
   }
 
   message.style.color = "green";
-  message.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। Admin approval के बाद यह वेबसाइट पर दिखाई देगा।";
+  message.textContent =
+   "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। Admin approval के बाद यह वेबसाइट पर दिखाई देगा।";
+
   form.reset();
 
  }catch(error){
   console.error("KAAMSETU registration error:",error);
   message.style.color = "red";
   message.textContent = "रजिस्ट्रेशन नहीं हुआ: " + error.message;
+
  }finally{
   btn.disabled = false;
   btn.textContent = "बिजनेस रजिस्टर करें";
  }
 });
 
-// Load approved businesses when page opens.
+// LOAD BUSINESSES WHEN PAGE OPENS
 loadBusinesses();
 </script>
 </body>
