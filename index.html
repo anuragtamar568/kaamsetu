@@ -4,175 +4,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAAMSETU | हर काम का डिजिटल साथी</title>
+<title>KAAMSETU | India's Service Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--navy:#09152b;--blue:#2563eb;--cyan:#22d3ee;--light:#f4f7fc;--muted:#64748b}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Hind Siliguri',sans-serif;background:var(--light);color:#14213d}
-header{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;box-shadow:0 3px 20px #0b1c3510;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;gap:10px;font-family:Inter,sans-serif;font-size:25px;font-weight:800;color:var(--navy)}
-.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#22d3ee);display:grid;place-items:center;color:white;font-size:23px}
-.logo span{color:#2563eb}
-nav{display:flex;align-items:center;gap:27px}
-nav a{text-decoration:none;color:#334155;font-weight:600}
-nav a:hover{color:#2563eb}
-.nav-btn,.primary{background:#2563eb;color:#fff!important;padding:11px 20px;border-radius:10px;text-decoration:none;border:0;font-weight:700;cursor:pointer}
-.hero{background:radial-gradient(circle at 85% 20%,#164e9b 0,transparent 35%),linear-gradient(120deg,#08152e,#102c57);padding:85px 7% 95px;color:#fff;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:370px;height:370px;border:1px solid #ffffff16;border-radius:50%;right:5%;top:10%;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
-.hero-content{max-width:760px;position:relative;z-index:1}
-.tag{display:inline-block;border:1px solid #ffffff38;color:#b9e9ff;padding:8px 15px;border-radius:30px;margin-bottom:24px;font-size:14px}
-.hero h1{font-size:clamp(36px,5vw,61px);line-height:1.2;font-weight:800;margin-bottom:20px}
-.hero h1 span{color:#55d8ff}
-.hero p{font-size:19px;color:#cbd9ed;line-height:1.8;max-width:620px}
-.search-box{display:flex;gap:10px;background:#fff;padding:9px;border-radius:14px;max-width:690px;margin-top:32px;box-shadow:0 15px 45px #0003}
-.search-box input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:16px;color:#14213d;font-family:inherit}
-.search-box button{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:13px 25px;font-size:16px;font-weight:700;cursor:pointer}
-.hero-note{margin-top:17px;font-size:14px!important;color:#a8bfdc!important}
+:root{--blue:#155eef;--navy:#102c59;--cyan:#22c9ed;--ink:#12213b;--muted:#64748b;--bg:#f5f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'Hind Siliguri',sans-serif;color:var(--ink);background:white}
+a{text-decoration:none;color:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 18px #12213b0c}
+.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800;letter-spacing:-1px}
+.brand-icon{height:43px;width:43px;border-radius:14px;background:linear-gradient(135deg,#155eef,#22c9ed);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 15px #155eef40}
+.brand span{color:var(--blue)}
+nav{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:600;color:#45546b}
+nav a:hover{color:var(--blue)}
+.nav-btn{background:var(--blue);color:white;padding:12px 19px;border-radius:9px}
+.hero{background:linear-gradient(110deg,#091d40 0%,#123f87 60%,#087fa8 100%);padding:75px 7% 80px;color:white;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;border:1px solid #ffffff25;right:-100px;top:-180px;box-shadow:0 0 0 55px #ffffff09,0 0 0 110px #ffffff06}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff50;background:#ffffff13;padding:9px 15px;border-radius:30px;font-size:12px;color:#d5f5ff;margin-bottom:23px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.18;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 span{color:#54dcff}
+.hero-copy{font-size:16px;line-height:1.9;color:#d0def2;max-width:570px}
+.search{background:white;padding:8px;border-radius:13px;display:flex;gap:8px;margin-top:29px;max-width:620px;box-shadow:0 12px 35px #00102c45}
+.search input{border:0;outline:0;flex:1;min-width:0;padding:13px;font-size:14px;color:var(--ink)}
+.search button{background:var(--blue);border:0;color:white;padding:12px 21px;border-radius:9px;font-weight:700;cursor:pointer}
+.trust{font-size:12px;color:#c3d8f5;margin-top:17px}
+.hero-photo{height:350px;position:relative}
+.hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:22px;border:5px solid #ffffff25;box-shadow:0 20px 55px #0005}
+.photo-label{position:absolute;bottom:17px;left:-18px;background:white;color:var(--ink);border-radius:12px;padding:13px 17px;box-shadow:0 8px 25px #0003;font-size:12px}
+.photo-label strong{display:block;color:var(--blue);font-size:16px}
 .section{padding:65px 7%}
-.section-head{text-align:center;margin-bottom:35px}
-.section-head small{color:#2563eb;font-weight:700;letter-spacing:1px}
-.section-head h2{font-size:34px;margin:8px 0;color:#10213e}
-.section-head p{color:var(--muted);font-size:16px}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:18px}
-.service{background:white;border:1px solid #e8edf5;border-radius:17px;padding:25px 15px;text-align:center;transition:.25s;cursor:pointer}
-.service:hover{transform:translateY(-6px);box-shadow:0 15px 30px #102b5015;border-color:#b9d4ff}
-.service-icon{width:65px;height:65px;margin:0 auto 15px;border-radius:19px;background:#eaf2ff;display:grid;place-items:center;font-size:32px}
-.service h3{font-size:18px;margin-bottom:5px}
-.service p{font-size:13px;color:var(--muted)}
-.empty{grid-column:1/-1;text-align:center;color:#64748b;padding:25px}
-.business{margin:0 7% 65px;background:linear-gradient(110deg,#10264a,#174c86);color:white;border-radius:22px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
-.business h2{font-size:30px;margin-bottom:10px}
-.business p{color:#d1e2f7;line-height:1.7}
-.business a{display:inline-block;background:#fff;color:#174c86;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px;white-space:nowrap}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.step{background:white;border-radius:16px;padding:25px;border:1px solid #e8edf5}
-.step b{display:grid;place-items:center;background:#eaf2ff;color:#2563eb;width:43px;height:43px;border-radius:13px;font-size:20px;margin-bottom:17px}
-.step h3{margin-bottom:8px}
-.step p{color:var(--muted);font-size:14px;line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;text-align:center;margin-top:35px}
-.stat strong{font-size:27px;color:#2563eb;display:block}
-.stat span{font-size:14px;color:var(--muted)}
-footer{background:#08152d;color:white;padding:40px 7% 22px}
-.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:28px}
-footer p{color:#a9b8ce;margin-top:10px}
-footer a{color:#cbd9ed;text-decoration:none}
-.copyright{border-top:1px solid #ffffff20;padding-top:20px;text-align:center;color:#9aabc3;font-size:13px}
-@media(max-width:650px){
- header{padding:0 5%;height:68px}
- .logo{font-size:21px}
- nav{gap:12px}nav a:not(.nav-btn){display:none}
- .hero{padding:65px 6% 75px}
- .hero p{font-size:16px}
- .search-box{flex-wrap:wrap}
- .search-box input{width:100%;flex-basis:100%}
- .search-box button{width:100%}
- .section{padding:50px 5%}
- .section-head h2{font-size:28px}
- .business{margin:0 5% 50px;padding:30px 23px}
- .business h2{font-size:25px}
- .stats{grid-template-columns:1fr 1fr}
-}
+.heading{text-align:center;margin-bottom:34px}
+.heading small{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}
+.heading h2{font-size:32px;margin:9px 0;color:#132544}
+.heading p{font-size:14px;color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.category{border:1px solid #e9eef7;background:white;padding:22px 10px;border-radius:15px;text-align:center;transition:.25s;cursor:pointer}
+.category:hover{transform:translateY(-6px);border-color:#a9c7ff;box-shadow:0 12px 30px #155eef15}
+.icon-box{height:58px;width:58px;border-radius:17px;background:#edf4ff;color:var(--blue);display:grid;place-items:center;margin:0 auto 14px}
+.icon-box svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.category h3{font-size:14px;margin-bottom:5px}
+.category p{font-size:11px;color:var(--muted)}
+.banner{margin:0 7% 65px;border-radius:20px;overflow:hidden;background:#eaf2ff;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.banner-text{padding:40px}
+.banner-text small{color:var(--blue);font-weight:800;letter-spacing:1px}
+.banner-text h2{font-size:29px;margin:12px 0;line-height:1.4}
+.banner-text p{color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:20px}
+.banner-text a{display:inline-block;background:var(--blue);color:white;padding:13px 20px;border-radius:9px;font-weight:700;font-size:13px}
+.banner img{height:285px;width:100%;object-fit:cover}
+.popular{background:var(--bg)}
+.business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.business-card{background:white;border-radius:16px;overflow:hidden;border:1px solid #e8edf6;transition:.25s}
+.business-card:hover{transform:translateY(-5px);box-shadow:0 14px 35px #102c5915}
+.business-card img{width:100%;height:175px;object-fit:cover}
+.business-info{padding:18px}
+.business-info h3{font-size:17px;margin-bottom:7px}
+.business-info p{color:var(--muted);font-size:12px;line-height:1.7}
+.business-info span{display:inline-block;background:#edf4ff;color:var(--blue);padding:5px 9px;border-radius:5px;font-size:11px;margin-top:12px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.how-card{padding:25px;border:1px solid #e7edf7;border-radius:15px}
+.number{height:42px;width:42px;background:#eaf2ff;color:var(--blue);border-radius:12px;display:grid;place-items:center;font-weight:800;margin-bottom:17px}
+.how-card h3{font-size:17px;margin-bottom:8px}
+.how-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.cta{margin:0 7% 65px;background:linear-gradient(110deg,#102c59,#155eef);padding:43px;border-radius:20px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cta h2{font-size:28px;margin-bottom:9px}
+.cta p{font-size:14px;color:#d2e1ff}
+.cta a{background:white;color:var(--blue);padding:13px 20px;border-radius:9px;font-weight:800;font-size:13px}
+footer{background:#09172e;color:white;padding:45px 7% 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;padding-bottom:30px}
+footer h3{font-size:14px;margin-bottom:14px}
+footer p,footer a{font-size:12px;color:#aabbd4;line-height:2}
+footer a{display:block}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:18px;text-align:center;font-size:11px;color:#92a5c1}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero-photo{height:290px}.categories{grid-template-columns:repeat(3,1fr)}.business-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){header{padding:0 5%;height:68px}.brand{font-size:21px}nav{gap:12px}nav a:not(.nav-btn){display:none}.nav-btn{padding:10px;font-size:12px}.hero{padding:55px 5%}.hero h1{letter-spacing:-1px}.hero-photo{height:230px}.photo-label{left:8px}.section{padding:48px 5%}.heading h2{font-size:26px}.categories{grid-template-columns:repeat(2,1fr)}.banner{margin:0 5% 48px;grid-template-columns:1fr}.banner img{height:200px}.banner-text{padding:27px}.business-grid,.how-grid{grid-template-columns:1fr}.cta{margin:0 5% 48px;padding:28px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo"><div class="logo-mark">K</div>KAAM<span>SETU</span></div>
- <nav>
-  <a href="#services">सेवाएँ</a>
-  <a href="#how">कैसे काम करता है?</a>
-  <a class="nav-btn" href="#business">बिजनेस जोड़ें ↗</a>
- </nav>
+ <a href="#" class="brand"><div class="brand-icon">K</div>KAAM<span>SETU</span></a>
+ <nav><a href="#services">सेवाएँ</a><a href="#business">बिजनेस</a><a href="#how">कैसे काम करता है</a><a href="#join" class="nav-btn">बिजनेस जोड़ें ↗</a></nav>
 </header>
 
 <section class="hero">
- <div class="hero-content">
-  <div class="tag">✦ भारत का नया डिजिटल सर्विस नेटवर्क</div>
-  <h1>आपका काम, <span>अब होगा आसान!</span></h1>
-  <p>इलेक्ट्रिशियन से लेकर कंप्यूटर सर्विस तक, अपने आसपास की सेवाएँ खोजें और अपने बिजनेस को नई पहचान दें।</p>
-  <div class="search-box">
-   <input id="search" placeholder="आपको कौन सी सेवा चाहिए? जैसे प्लंबर, डिजाइनर..." onkeydown="if(event.key==='Enter')searchServices()">
-   <button onclick="searchServices()">🔍 खोजें</button>
+ <div class="hero-inner">
+  <div>
+   <div class="pill">✦ INDIA'S DIGITAL SERVICE NETWORK</div>
+   <h1>हर जरूरत के लिए<br><span>एक भरोसेमंद साथी।</span></h1>
+   <p class="hero-copy">अपने आसपास की सेवाएँ खोजें, बेहतरीन प्रोफेशनल्स से जुड़ें और अपने बिजनेस को डिजिटल दुनिया में आगे बढ़ाएँ।</p>
+   <div class="search"><input id="searchInput" placeholder="जैसे: इलेक्ट्रिशियन, प्लंबर, डिजाइनर..." onkeydown="if(event.key==='Enter')searchServices()"><button onclick="searchServices()">⌕ खोजें</button></div>
+   <p class="trust">✓ आसान खोज &nbsp;&nbsp; ✓ सभी सेवाएँ एक जगह &nbsp;&nbsp; ✓ बिजनेस नेटवर्क</p>
   </div>
-  <p class="hero-note">✓ आसान खोज &nbsp; ✓ स्थानीय सेवाएँ &nbsp; ✓ बिजनेस के लिए नया प्लेटफॉर्म</p>
+  <div class="hero-photo">
+   <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=900&auto=format&fit=crop&q=85" alt="Professional electrician at work">
+   <div class="photo-label"><strong>KAAMSETU</strong>हर काम का डिजिटल साथी</div>
+  </div>
  </div>
 </section>
 
 <section class="section" id="services">
- <div class="section-head">
-  <small>EXPLORE SERVICES</small>
-  <h2>आपको किस काम में मदद चाहिए?</h2>
-  <p>अपनी जरूरत के अनुसार सेवा चुनें</p>
- </div>
- <div class="services" id="serviceList">
-  <div class="service"><div class="service-icon">🔧</div><h3>इलेक्ट्रिशियन</h3><p>बिजली और वायरिंग</p></div>
-  <div class="service"><div class="service-icon">🚰</div><h3>प्लंबर</h3><p>पानी और पाइप की मरम्मत</p></div>
-  <div class="service"><div class="service-icon">💻</div><h3>कंप्यूटर सर्विस</h3><p>कंप्यूटर और ऑनलाइन काम</p></div>
-  <div class="service"><div class="service-icon">🎨</div><h3>ग्राफिक डिजाइन</h3><p>पोस्टर और लोगो डिजाइन</p></div>
-  <div class="service"><div class="service-icon">📚</div><h3>ट्यूशन</h3><p>पढ़ाई और कोचिंग</p></div>
-  <div class="service"><div class="service-icon">🛵</div><h3>डिलीवरी</h3><p>स्थानीय डिलीवरी सेवाएँ</p></div>
-  <div class="service"><div class="service-icon">📸</div><h3>फोटोग्राफी</h3><p>फोटो और वीडियो</p></div>
-  <div class="service"><div class="service-icon">🧹</div><h3>हाउस क्लीनिंग</h3><p>घर की सफाई</p></div>
-  <div class="service"><div class="service-icon">🚗</div><h3>कार सर्विस</h3><p>वाहन मरम्मत और देखभाल</p></div>
-  <div class="service"><div class="service-icon">💇</div><h3>ब्यूटी सर्विस</h3><p>सैलून और ब्यूटी केयर</p></div>
-  <div class="service"><div class="service-icon">🏠</div><h3>होम सर्विस</h3><p>घर से जुड़ी सेवाएँ</p></div>
-  <div class="service"><div class="service-icon">➕</div><h3>अन्य सेवाएँ</h3><p>और भी कई तरह के काम</p></div>
+ <div class="heading"><small>EXPLORE CATEGORIES</small><h2>आपको किस सेवा की जरूरत है?</h2><p>एक ही जगह पर अलग-अलग सेवाओं की खोज करें</p></div>
+ <div class="categories" id="categoryList">
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M4 20l10-10M7 5l4-2 5 5-2 4-4-1z"/></svg></div><h3>इलेक्ट्रिशियन</h3><p>बिजली और वायरिंग</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M5 3v6a4 4 0 0 0 8 0V3M9 13v3a5 5 0 0 0 10 0v-2m-2 0h4m-2-2v4"/></svg></div><h3>प्लंबर</h3><p>पाइप और मरम्मत</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><h3>कंप्यूटर सर्विस</h3><p>टेक्नोलॉजी और डिजिटल</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div><h3>ग्राफिक डिजाइन</h3><p>लोगो और पोस्टर</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 19V7l7-4 7 4v12M9 19v-6h6v6"/></svg></div><h3>होम सर्विस</h3><p>घर से जुड़ी सेवाएँ</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 7h13v11H3zM16 11h3l3 3v4h-6M7 18a2 2 0 1 0 4 0m7 0a2 2 0 1 0 4 0"/></svg></div><h3>डिलीवरी</h3><p>लोकल डिलीवरी</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>ट्यूशन</h3><p>पढ़ाई और कोचिंग</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 8h18l-2 12H5L3 8zm4 0V5a5 5 0 0 1 10 0v3"/></svg></div><h3>शॉपिंग</h3><p>लोकल दुकानें</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 18l2-9h14l2 9zM7 9l5-6 5 6M8 18v3m8-3v3"/></svg></div><h3>कार सर्विस</h3><p>वाहन मरम्मत</p></div>
+ <div class="category"><div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/></svg></div><h3>अन्य सेवाएँ</h3><p>और भी बहुत कुछ</p></div>
  </div>
 </section>
 
-<section class="business" id="business">
- <div>
-  <h2>आपका अपना बिजनेस है?</h2>
-  <p>KAAMSETU पर अपने बिजनेस और सेवाओं को डिजिटल पहचान देने की शुरुआत करें।<br>नए ग्राहकों तक पहुँचने का एक नया रास्ता।</p>
+<section class="banner" id="business">
+ <div class="banner-text"><small>FOR LOCAL BUSINESSES</small><h2>आपका बिजनेस,<br>अब डिजिटल दुनिया में!</h2><p>अपने बिजनेस को ऑनलाइन पहचान दें और ज्यादा ग्राहकों तक पहुँचने का अवसर पाएँ।</p><a href="#join">बिजनेस से जुड़ें ↗</a></div>
+ <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&auto=format&fit=crop&q=85" alt="Business team working together">
+</section>
+
+<section class="section popular">
+ <div class="heading"><small>BUSINESS NETWORK</small><h2>लोकल बिजनेस को मिलेगा नया मंच</h2><p>दुकानदारों, प्रोफेशनल्स और सेवा प्रदाताओं के लिए</p></div>
+ <div class="business-grid">
+ <div class="business-card"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&auto=format&fit=crop&q=80" alt="Retail store"><div class="business-info"><h3>लोकल दुकानें</h3><p>अपने आसपास के स्टोर और दुकानों की खोज करें।</p><span>BUSINESS</span></div></div>
+ <div class="business-card"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=700&auto=format&fit=crop&q=80" alt="Technician working"><div class="business-info"><h3>प्रोफेशनल सेवाएँ</h3><p>अपने काम के लिए सही प्रोफेशनल तक पहुँचें।</p><span>SERVICES</span></div></div>
+ <div class="business-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&auto=format&fit=crop&q=80" alt="Team working"><div class="business-info"><h3>छोटे बिजनेस</h3><p>अपने व्यवसाय को ऑनलाइन पहचान दिलाएँ।</p><span>GROW YOUR BUSINESS</span></div></div>
  </div>
- <a href="mailto:hello@kaamsetu.in?subject=Business%20Registration">बिजनेस जोड़ने में रुचि ↗</a>
 </section>
 
 <section class="section" id="how">
- <div class="section-head">
-  <small>HOW IT WORKS</small>
-  <h2>KAAMSETU कैसे काम करेगा?</h2>
-  <p>आपके काम को आसान बनाने के लिए तीन सरल कदम</p>
- </div>
- <div class="steps">
-  <div class="step"><b>01</b><h3>अपनी सेवा खोजें</h3><p>जिस काम की जरूरत है, उसे सर्च करें या कैटेगरी चुनें।</p></div>
-  <div class="step"><b>02</b><h3>सही सेवा चुनें</h3><p>उपलब्ध सेवा प्रदाताओं और बिजनेस की जानकारी देखें।</p></div>
-  <div class="step"><b>03</b><h3>संपर्क करें</h3><p>अपनी जरूरत के अनुसार सेवा प्रदाता से संपर्क करें।</p></div>
- </div>
- <div class="stats">
-  <div class="stat"><strong>एक</strong><span>डिजिटल प्लेटफॉर्म</span></div>
-  <div class="stat"><strong>कई</strong><span>सेवाओं की संभावनाएँ</span></div>
-  <div class="stat"><strong>भारत</strong><span>हमारा लक्ष्य</span></div>
+ <div class="heading"><small>SIMPLE PROCESS</small><h2>KAAMSETU के साथ शुरुआत आसान</h2><p>आपकी जरूरत और सही सेवा के बीच एक डिजिटल पुल</p></div>
+ <div class="how-grid">
+ <div class="how-card"><div class="number">01</div><h3>अपनी जरूरत चुनें</h3><p>सेवा या बिजनेस को सर्च करें और अपनी जरूरत पहचानें।</p></div>
+ <div class="how-card"><div class="number">02</div><h3>जानकारी देखें</h3><p>उपलब्ध प्रोफेशनल्स और बिजनेस की जानकारी देखें।</p></div>
+ <div class="how-card"><div class="number">03</div><h3>संपर्क करें</h3><p>अपनी जरूरत के अनुसार सेवा प्रदाता से संपर्क करें।</p></div>
  </div>
 </section>
 
-<footer>
- <div class="footer-top">
-  <div><div class="logo" style="color:white"><div class="logo-mark">K</div>KAAM<span>SETU</span></div><p>हर काम का डिजिटल साथी।</p></div>
-  <div><h3>हमारे बारे में</h3><p><a href="#services">सेवाएँ</a></p><p><a href="#business">बिजनेस</a></p><p><a href="#how">कैसे काम करता है</a></p></div>
-  <div><h3>संपर्क</h3><p>जल्द ही और जानकारी उपलब्ध होगी।</p></div>
- </div>
- <div class="copyright">© 2026 KAAMSETU. All rights reserved.</div>
-</footer>
+<section class="cta" id="join"><div><h2>क्या आप अपना बिजनेस बढ़ाना चाहते हैं?</h2><p>KAAMSETU नेटवर्क से जुड़ने की शुरुआत करें।</p></div><a href="mailto:hello@kaamsetu.in?subject=KAAMSETU%20Business%20Enquiry">हमसे संपर्क करें ↗</a></section>
 
+<footer>
+ <div class="footer-grid">
+ <div><div class="brand" style="color:white"><div class="brand-icon">K</div>KAAM<span>SETU</span></div><p>हर काम का डिजिटल साथी।<br>भारत के लिए एक नया डिजिटल सर्विस नेटवर्क।</p></div>
+ <div><h3>EXPLORE</h3><a href="#services">सभी सेवाएँ</a><a href="#business">बिजनेस नेटवर्क</a><a href="#how">कैसे काम करता है</a></div>
+ <div><h3>CONTACT</h3><a href="mailto:hello@kaamsetu.in">ईमेल से संपर्क करें</a><a href="#join">बिजनेस से जुड़ें</a></div>
+ </div>
+ <div class="footer-bottom">© 2026 KAAMSETU. All rights reserved.</div>
+</footer>
 <script>
 function searchServices(){
- const q=document.getElementById('search').value.trim().toLowerCase();
- const cards=document.querySelectorAll('.service');
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const cards=document.querySelectorAll('.category');
  let count=0;
  cards.forEach(card=>{
-  const match=card.innerText.toLowerCase().includes(q);
-  card.style.display=(!q||match)?'block':'none';
-  if(!q||match)count++;
+ const match=card.innerText.toLowerCase().includes(q);
+ card.style.display=(!q||match)?'block':'none';
+ if(!q||match)count++;
  });
- let old=document.getElementById('noResults');
+ let old=document.getElementById('noResult');
  if(old)old.remove();
  if(q&&count===0){
-  const msg=document.createElement('div');
-  msg.id='noResults';msg.className='empty';
-  msg.textContent='इस नाम की सेवा अभी सूची में नहीं है। दूसरी सेवा खोजकर देखें।';
-  document.getElementById('serviceList').appendChild(msg);
+ const msg=document.createElement('p');
+ msg.id='noResult';msg.style.cssText='grid-column:1/-1;text-align:center;padding:25px;color:#64748b';
+ msg.innerText='यह सेवा अभी सूची में नहीं है। दूसरी सेवा खोजकर देखें।';
+ document.getElementById('categoryList').appendChild(msg);
  }
  document.getElementById('services').scrollIntoView({behavior:'smooth'});
 }
