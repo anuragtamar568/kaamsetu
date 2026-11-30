@@ -4,8 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c59">
 <title>KAAMSETU | हर काम का डिजिटल साथी</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23155eef'/%3E%3Ctext x='50' y='69' font-size='65' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--blue:#155eef;--navy:#102c59;--cyan:#22c9ed;--ink:#12213b;--muted:#64748b;--bg:#f5f8ff}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -86,8 +89,8 @@ footer a{display:block}
 @media(max-width:550px){header{padding:0 5%;height:68px}.brand{font-size:21px}nav{gap:8px}nav a:not(.nav-btn){display:none}.nav-btn{padding:10px;font-size:12px}.hero{padding:50px 5%}.hero-photo{height:220px}.section{padding:48px 5%}.heading h2{font-size:25px}.categories{grid-template-columns:repeat(2,1fr)}.banner{margin:0 5% 48px;grid-template-columns:1fr}.banner img{height:200px}.banner-text{padding:27px}.business-grid,.how-grid{grid-template-columns:1fr}.register-card{padding:23px 17px}.register-card h2{font-size:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.cta{margin:0 5% 48px;padding:28px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <a href="#" class="brand"><div class="brand-icon">K</div>KAAM<span>SETU</span></a>
 <nav>
@@ -105,8 +108,8 @@ footer a{display:block}
 <h1>हर जरूरत के लिए<br><span>एक भरोसेमंद साथी।</span></h1>
 <p class="hero-copy">अपने आसपास की सेवाएँ खोजें, बेहतरीन प्रोफेशनल्स से जुड़ें और अपने बिजनेस को डिजिटल दुनिया में आगे बढ़ाएँ।</p>
 <div class="search">
-<input id="searchInput" placeholder="जैसे: इलेक्ट्रिशियन, प्लंबर, डिजाइनर...">
-<button onclick="searchServices()">⌕ खोजें</button>
+<input id="searchInput" placeholder="जैसे: इलेक्ट्रिशियन, प्लंबर, डिजाइनर..." aria-label="सेवा खोजें">
+<button type="button" onclick="searchServices()">⌕ खोजें</button>
 </div>
 <p class="trust">✓ आसान खोज &nbsp; ✓ सभी सेवाएँ एक जगह &nbsp; ✓ बिजनेस नेटवर्क</p>
 </div>
@@ -217,66 +220,91 @@ function searchServices(){
  document.getElementById('services').scrollIntoView({behavior:'smooth'});
 }
 
-// Supabase connection
+// SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
 
-document.getElementById("businessForm").addEventListener("submit", async function(e){
+const form = document.getElementById("businessForm");
+const message = document.getElementById("registerMessage");
+const btn = document.getElementById("registerBtn");
+
+form.addEventListener("submit", async function(e){
  e.preventDefault();
 
- const form=e.target;
- const data=Object.fromEntries(new FormData(form).entries());
- const message=document.getElementById("registerMessage");
- const btn=document.getElementById("registerBtn");
+ message.style.color = "#64748b";
+ message.textContent = "";
+
+ const data = Object.fromEntries(new FormData(form).entries());
+ data.business_name = data.business_name.trim();
+ data.owner_name = data.owner_name.trim();
+ data.phone = data.phone.trim();
+ data.city = data.city.trim();
+ data.pincode = data.pincode.trim();
+ data.address = data.address.trim();
+ data.description = data.description.trim();
 
  if(!/^[0-9]{10}$/.test(data.phone)){
-  message.style.color="red";
-  message.textContent="कृपया सही 10 अंकों का मोबाइल नंबर डालें।";
-  return;
- }
- if(!/^[0-9]{6}$/.test(data.pincode)){
-  message.style.color="red";
-  message.textContent="कृपया सही 6 अंकों का पिनकोड डालें।";
-  return;
- }
- if(SUPABASE_KEY==="YAHAN_APNI_SB_PUBLISHABLE_KEY_DALO"){
-  message.style.color="red";
-  message.textContent="Supabase Publishable Key अभी कोड में डालनी बाकी है।";
+  message.style.color = "red";
+  message.textContent = "कृपया सही 10 अंकों का मोबाइल नंबर डालें।";
   return;
  }
 
- btn.disabled=true;
- btn.textContent="रजिस्ट्रेशन हो रहा है...";
- message.style.color="#64748b";
- message.textContent="कृपया इंतजार करें...";
+ if(!/^[0-9]{6}$/.test(data.pincode)){
+  message.style.color = "red";
+  message.textContent = "कृपया सही 6 अंकों का पिनकोड डालें।";
+  return;
+ }
+
+ if(!SUPABASE_KEY || !SUPABASE_KEY.startsWith("sb_publishable_")){
+  message.style.color = "red";
+  message.textContent = "Supabase Publishable Key सही तरीके से सेट नहीं है।";
+  return;
+ }
+
+ btn.disabled = true;
+ btn.textContent = "रजिस्ट्रेशन हो रहा है...";
+ message.textContent = "कृपया इंतजार करें...";
 
  try{
-  const apiEndpoint = SUPABASE_URL + "/rest/v1/businesses";
-  const response=await fetch(apiEndpoint,{
-   method:"POST",
-   headers:{
-    "apikey":SUPABASE_KEY,
-    "Content-Type":"application/json",
-    "Prefer":"return=minimal"
+  const response = await fetch(SUPABASE_URL + "/rest/v1/businesses", {
+   method: "POST",
+   headers: {
+    "apikey": SUPABASE_KEY,
+    "Content-Type": "application/json",
+    "Prefer": "return=minimal"
    },
-   body:JSON.stringify(data)
+   body: JSON.stringify(data)
   });
 
   if(!response.ok){
-   const errorText=await response.text();
-   throw new Error("HTTP "+response.status+": "+errorText);
+   const errorText = await response.text();
+   let friendlyError = errorText;
+
+   try{
+    const errorJson = JSON.parse(errorText);
+    if(errorJson.message) friendlyError = errorJson.message;
+    if(errorJson.code === "42501"){
+     friendlyError = "डेटाबेस अनुमति नहीं दे रहा। Supabase की INSERT RLS Policy चेक करें।";
+    }
+    if(errorJson.code === "PGRST204"){
+     friendlyError = "डेटाबेस में फॉर्म का कोई कॉलम मौजूद नहीं है: " + errorJson.message;
+    }
+   }catch(parseError){}
+
+   throw new Error(friendlyError);
   }
 
-  message.style.color="green";
-  message.textContent="बधाई हो! आपका बिजनेस रजिस्टर हो गया है।";
+  message.style.color = "green";
+  message.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है।";
   form.reset();
+
  }catch(error){
-  console.error("KAAMSETU registration error:",error);
-  message.style.color="red";
-  message.textContent="रजिस्ट्रेशन नहीं हुआ: "+error.message;
+  console.error("KAAMSETU registration error:", error);
+  message.style.color = "red";
+  message.textContent = "रजिस्ट्रेशन नहीं हुआ: " + error.message;
  }finally{
-  btn.disabled=false;
-  btn.textContent="बिजनेस रजिस्टर करें";
+  btn.disabled = false;
+  btn.textContent = "बिजनेस रजिस्टर करें";
  }
 });
 </script>
