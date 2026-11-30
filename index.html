@@ -1,1 +1,108 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAAMSETU - हर काम का डिजिटल साथी</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f5f7fb; color: #172033; }
+    header {
+      background: #102b50; color: white; padding: 18px 7%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 15px;
+    }
+    .logo { font-size: 27px; font-weight: bold; color: #ffd166; }
+    nav a { color: white; text-decoration: none; margin-left: 18px; }
+    .hero {
+      text-align: center; padding: 75px 20px;
+      background: linear-gradient(135deg,#102b50,#176b87); color: white;
+    }
+    .hero h1 { font-size: 42px; margin-bottom: 15px; }
+    .hero p { font-size: 19px; margin-bottom: 28px; }
+    .search {
+      background: white; max-width: 650px; margin: auto;
+      padding: 8px; border-radius: 10px; display: flex; gap: 8px;
+    }
+    .search input { flex: 1; min-width: 0; border: 0; padding: 13px; font-size: 16px; outline: none; }
+    button { background: #ffb703; border: 0; padding: 13px 22px; border-radius: 7px; cursor: pointer; font-weight: bold; }
+    .section { padding: 45px 7%; }
+    .section h2 { text-align: center; margin-bottom: 28px; font-size: 29px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 18px; }
+    .card { background: white; padding: 25px 15px; text-align: center; border-radius: 12px; box-shadow: 0 3px 15px #0000000c; }
+    .card .emoji { font-size: 35px; margin-bottom: 12px; }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: #667085; font-size: 14px; }
+    .join { background: #e8f1f7; text-align: center; padding: 45px 20px; }
+    footer { background: #102b50; color: white; padding: 22px; text-align: center; }
+    @media(max-width:600px) { .hero h1 { font-size: 30px; } nav a { margin-left: 8px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">KAAMSETU</div>
+    <nav>
+      <a href="#services">सेवाएँ</a>
+      <a href="#business">बिजनेस</a>
+      <a href="#join">जुड़ें</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>हर काम का डिजिटल साथी</h1>
+    <p>अपने शहर में सेवाएँ खोजें और अपने बिजनेस को आगे बढ़ाएँ।</p>
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="कौन सी सेवा खोज रहे हैं?">
+      <button onclick="searchService()">खोजें</button>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2>लोकप्रिय सेवाएँ</h2>
+    <div class="cards" id="serviceCards">
+      <div class="card"><div class="emoji">🔧</div><h3>इलेक्ट्रिशियन</h3><p>बिजली से जुड़ा काम</p></div>
+      <div class="card"><div class="emoji">🚰</div><h3>प्लंबर</h3><p>पानी और पाइप की सेवाएँ</p></div>
+      <div class="card"><div class="emoji">💻</div><h3>कंप्यूटर सेवाएँ</h3><p>ऑनलाइन और डिजिटल काम</p></div>
+      <div class="card"><div class="emoji">📚</div><h3>ट्यूशन</h3><p>पढ़ाई और कोचिंग</p></div>
+      <div class="card"><div class="emoji">🎨</div><h3>डिजाइनर</h3><p>पोस्टर और ग्राफिक डिजाइन</p></div>
+      <div class="card"><div class="emoji">🛵</div><h3>डिलीवरी</h3><p>स्थानीय डिलीवरी सेवाएँ</p></div>
+    </div>
+  </section>
+
+  <section class="join" id="business">
+    <h2>अपना बिजनेस आगे बढ़ाएँ</h2>
+    <p>अपने काम और सेवाओं को KAAMSETU पर दिखाने की तैयारी करें।</p>
+  </section>
+
+  <section class="section" id="join">
+    <h2>KAAMSETU से जुड़ें</h2>
+    <div class="cards">
+      <div class="card"><div class="emoji">👨‍💼</div><h3>ग्राहक</h3><p>अपनी जरूरत की सेवा खोजें।</p></div>
+      <div class="card"><div class="emoji">🏪</div><h3>व्यापारी</h3><p>अपने बिजनेस को आगे बढ़ाएँ।</p></div>
+      <div class="card"><div class="emoji">🧑‍🔧</div><h3>सेवा प्रदाता</h3><p>नए ग्राहक पाने की शुरुआत करें।</p></div>
+    </div>
+  </section>
+
+  <footer>© 2026 KAAMSETU | हर काम का डिजिटल साथी</footer>
+
+  <script>
+    function searchService() {
+      const query = document.getElementById("searchInput").value.trim();
+      if (!query) {
+        alert("कृपया कोई सेवा लिखें।");
+        return;
+      }
+      const cards = [...document.querySelectorAll("#serviceCards .card")];
+      let found = false;
+      cards.forEach(card => {
+        const match = card.innerText.toLowerCase().includes(query.toLowerCase());
+        card.style.display = match ? "block" : "none";
+        if (match) found = true;
+      });
+      if (!found) alert("यह सेवा अभी उपलब्ध नहीं है। जल्द ही जोड़ी जाएगी।");
+    }
+  </script>
+</body>
+</html>
+
