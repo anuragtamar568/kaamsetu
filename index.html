@@ -8,6 +8,7 @@
 <title>KAAMSETU | हर काम का डिजिटल साथी</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
@@ -20,7 +21,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Hind,sans-
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .container{width:min(1160px,92%);margin:auto}
-
 header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;color:var(--navy);text-decoration:none}
@@ -31,7 +31,6 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .primary{background:var(--blue);color:white}
 .primary:hover{background:#0e50ae}
 .secondary{background:#edf3ff;color:var(--blue)}
-
 .hero{background:linear-gradient(120deg,#102c59,#1765d1);color:#fff;padding:76px 0 85px;overflow:hidden;position:relative}
 .hero:after{content:"";position:absolute;width:400px;height:400px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-170px;box-shadow:0 0 0 55px #ffffff09,0 0 0 110px #ffffff08}
 .hero-content{position:relative;z-index:1;max-width:720px}
@@ -41,7 +40,6 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .primary{background:#fff;color:var(--navy)}
 .hero .secondary{background:#ffffff18;color:#fff;border:1px solid #ffffff40}
-
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:-32px;position:relative;z-index:2}
 .stat{background:#fff;padding:20px;border-radius:16px;box-shadow:0 8px 30px #142b5010;text-align:center}
 .stat strong{display:block;font-size:25px;color:var(--blue)}
@@ -50,13 +48,11 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .section-head{text-align:center;margin-bottom:30px}
 .section-head h2{font-size:30px;margin:0 0 8px;color:var(--navy)}
 .section-head p{margin:0;color:var(--muted)}
-
 .category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .category{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 10px;text-align:center;transition:.2s;cursor:pointer}
 .category:hover,.category.active{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 8px 22px #1765d119}
 .category .emoji{font-size:28px;display:block;margin-bottom:9px}
 .category strong{font-size:13px}
-
 .search-panel{background:#fff;padding:20px;border-radius:18px;box-shadow:0 8px 25px #142b500b;margin-bottom:24px}
 .search-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .search-heading strong{color:var(--navy);font-size:17px}
@@ -66,7 +62,6 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .filter-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .result-count{font-size:13px;color:var(--muted)}
 .reset-btn{border:0;background:#edf3ff;color:var(--blue);border-radius:9px;padding:10px 15px;font-weight:700}
-
 .business-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .business-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;transition:.2s}
 .business-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #142b5012}
@@ -76,12 +71,12 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .business-card .category-name{font-size:12px;color:var(--blue);font-weight:700}
 .business-meta{color:var(--muted);font-size:13px;line-height:1.8}
 .business-desc{font-size:13px;color:#53627a;line-height:1.7;min-height:40px}
+.card-rating{font-size:13px;color:#b77908;font-weight:700;margin-top:9px}
 .card-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
 .card-actions button,.card-actions a{flex:1;text-align:center;text-decoration:none;font-size:12px;padding:11px 9px;border-radius:9px;font-weight:700;border:0}
 .details-btn{background:#edf3ff;color:var(--blue)}
 .whatsapp-btn{background:#e7f8ee;color:#087d43}
 .empty{text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:15px;padding:35px;color:var(--muted);grid-column:1/-1}
-
 .register-section{background:#fff}
 .register-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:start}
 .register-info{background:linear-gradient(145deg,#102c59,#1765d1);border-radius:20px;color:#fff;padding:30px;position:sticky;top:100px}
@@ -100,28 +95,40 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 .consent input{margin-top:4px;accent-color:var(--green)}
 .notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
 .status{margin-top:15px;font-size:14px;font-weight:600;line-height:1.6}
-
 .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .how-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
 .how-card .emoji{font-size:30px}
 .how-card h3{font-size:17px}
 .how-card p{font-size:13px;color:var(--muted);line-height:1.7}
-
 footer{background:#0d2040;color:#d9e4f6;padding:40px 0 22px}
 .footer-row{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
 footer .logo{color:white}
 footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 .footer-bottom{border-top:1px solid #ffffff20;margin-top:25px;padding-top:18px;font-size:12px;color:#aebed8}
 .footer-row a{color:#d9e4f6}
-
 .modal{display:none;position:fixed;inset:0;background:#08172dcc;z-index:50;padding:18px;align-items:center;justify-content:center}
 .modal.show{display:flex}
-.modal-box{background:#fff;width:min(480px,100%);border-radius:19px;padding:26px;position:relative;max-height:90vh;overflow:auto}
+.modal-box{background:#fff;width:min(560px,100%);border-radius:19px;padding:26px;position:relative;max-height:90vh;overflow:auto}
 .modal-close{position:absolute;right:17px;top:13px;border:0;background:#edf1f7;width:34px;height:34px;border-radius:50%;font-size:20px}
 .modal-box h2{padding-right:35px;margin-top:5px}
 .modal-box p{color:var(--muted);font-size:14px;line-height:1.8}
 .modal-whatsapp{display:block;text-decoration:none;text-align:center;background:#e7f8ee;color:#087d43;padding:13px;border-radius:10px;font-weight:800;margin-top:15px}
-
+.review-area{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.review-area h3{margin:0 0 12px;color:var(--navy)}
+.review-summary{font-size:14px;color:#9a6700;font-weight:700;margin-bottom:15px}
+.star-picker{display:flex;gap:7px;margin:10px 0 14px}
+.star-picker button{border:0;background:#f1f5f9;border-radius:9px;font-size:25px;padding:5px 9px;color:#cbd5e1}
+.star-picker button.selected{background:#fff5d8;color:#e5a000}
+.review-input{width:100%;min-height:85px;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+.review-submit{margin-top:10px;width:100%}
+.review-login{background:#edf3ff;padding:14px;border-radius:10px;font-size:13px;line-height:1.7}
+.review-login a{color:var(--blue);font-weight:700}
+.review-list{display:grid;gap:12px;margin-top:15px}
+.review-item{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:13px}
+.review-item .stars{color:#e5a000;font-size:16px}
+.review-item p{margin:7px 0 0;color:#43516a;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-date{font-size:11px;color:#8793a5;margin-top:7px}
+.review-status{font-size:13px;margin-top:10px;line-height:1.6}
 @media(max-width:850px){
  .category-grid{grid-template-columns:repeat(3,1fr)}
  .business-grid{grid-template-columns:repeat(2,1fr)}
@@ -153,17 +160,15 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
  .form-card{padding:19px}
  .how-grid{grid-template-columns:1fr}
  .hero p{font-size:15px}
+ .modal-box{padding:20px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <div class="container nav">
-<a class="logo" href="#">
-<span class="logo-icon">⚡</span> KAAMSETU
-</a>
+<a class="logo" href="#"><span class="logo-icon">⚡</span> KAAMSETU</a>
 <nav class="nav-links">
 <a href="#categories">श्रेणियाँ</a>
 <a href="#businesses">बिजनेस खोजें</a>
@@ -200,7 +205,6 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <h2>अपनी जरूरत की सर्विस चुनें</h2>
 <p>एक क्लिक में अपनी पसंद की कैटेगरी के बिजनेस खोजें।</p>
 </div>
-
 <div class="category-grid" id="categoryGrid">
 <div class="category active" data-category="सभी" onclick="filterCategory('सभी')"><span class="emoji">🌐</span><strong>सभी</strong></div>
 <div class="category" data-category="मोबाइल रिपेयर" onclick="filterCategory('मोबाइल रिपेयर')"><span class="emoji">📱</span><strong>मोबाइल रिपेयर</strong></div>
@@ -222,35 +226,22 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <h2>लोकप्रिय बिजनेस</h2>
 <p>नाम, कैटेगरी, शहर या पिनकोड से अपनी जरूरत का बिजनेस खोजें।</p>
 </div>
-
 <div class="search-panel">
 <div class="search-heading">
 <strong>🔎 बिजनेस खोजें और Filter करें</strong>
 <span class="result-count" id="resultCount">बिजनेस लोड हो रहे हैं...</span>
 </div>
-
 <div class="filter-grid">
 <input id="searchInput" type="search" placeholder="🔍 बिजनेस का नाम खोजें..." oninput="renderBusinesses()">
-
 <select id="categoryFilter" onchange="renderBusinesses()">
 <option value="">सभी कैटेगरी</option>
-<option>मोबाइल रिपेयर</option>
-<option>इलेक्ट्रिशियन</option>
-<option>प्लंबर</option>
-<option>ब्यूटी पार्लर</option>
-<option>कंप्यूटर</option>
-<option>शिक्षा</option>
-<option>फोटोग्राफी</option>
-<option>ऑटो सर्विस</option>
-<option>किराना स्टोर</option>
-<option>अन्य</option>
+<option>मोबाइल रिपेयर</option><option>इलेक्ट्रिशियन</option><option>प्लंबर</option>
+<option>ब्यूटी पार्लर</option><option>कंप्यूटर</option><option>शिक्षा</option>
+<option>फोटोग्राफी</option><option>ऑटो सर्विस</option><option>किराना स्टोर</option><option>अन्य</option>
 </select>
-
 <input id="cityFilter" type="search" placeholder="📍 शहर लिखें..." oninput="renderBusinesses()">
-
 <input id="pincodeFilter" type="search" inputmode="numeric" maxlength="6" placeholder="📮 पिनकोड लिखें..." oninput="renderBusinesses()">
 </div>
-
 <div class="filter-actions">
 <span class="result-count">आपकी खोज के अनुसार बिजनेस दिखाई देंगे।</span>
 <div style="display:flex;gap:9px;flex-wrap:wrap">
@@ -259,10 +250,7 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 </div>
 </div>
 </div>
-
-<div class="business-grid" id="businessGrid">
-<div class="empty">बिजनेस लोड हो रहे हैं...</div>
-</div>
+<div class="business-grid" id="businessGrid"><div class="empty">बिजनेस लोड हो रहे हैं...</div></div>
 </div>
 </section>
 
@@ -278,72 +266,24 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <li>✓ अनुमति देने पर WhatsApp संपर्क</li>
 </ul>
 </div>
-
 <div class="form-card">
 <h3>बिजनेस रजिस्ट्रेशन फॉर्म</h3>
 <form id="businessForm">
 <div class="form-grid">
-
-<div class="field">
-<label>बिजनेस का नाम *</label>
-<input name="business_name" required maxlength="120" placeholder="जैसे: Choudhary E Seva Kendra">
-</div>
-
-<div class="field">
-<label>मालिक का नाम *</label>
-<input name="owner_name" required maxlength="100" placeholder="आपका नाम">
-</div>
-
-<div class="field">
-<label>कैटेगरी *</label>
+<div class="field"><label>बिजनेस का नाम *</label><input name="business_name" required maxlength="120" placeholder="जैसे: Choudhary E Seva Kendra"></div>
+<div class="field"><label>मालिक का नाम *</label><input name="owner_name" required maxlength="100" placeholder="आपका नाम"></div>
+<div class="field"><label>कैटेगरी *</label>
 <select name="category" required>
-<option value="">कैटेगरी चुनें</option>
-<option>मोबाइल रिपेयर</option>
-<option>इलेक्ट्रिशियन</option>
-<option>प्लंबर</option>
-<option>ब्यूटी पार्लर</option>
-<option>कंप्यूटर</option>
-<option>शिक्षा</option>
-<option>फोटोग्राफी</option>
-<option>ऑटो सर्विस</option>
-<option>किराना स्टोर</option>
-<option>अन्य</option>
-</select>
+<option value="">कैटेगरी चुनें</option><option>मोबाइल रिपेयर</option><option>इलेक्ट्रिशियन</option><option>प्लंबर</option><option>ब्यूटी पार्लर</option><option>कंप्यूटर</option><option>शिक्षा</option><option>फोटोग्राफी</option><option>ऑटो सर्विस</option><option>किराना स्टोर</option><option>अन्य</option>
+</select></div>
+<div class="field"><label>मोबाइल नंबर *</label><input name="phone" type="tel" required maxlength="15" placeholder="मोबाइल नंबर"></div>
+<div class="field"><label>शहर *</label><input name="city" required maxlength="100" placeholder="जैसे: Noida"></div>
+<div class="field"><label>पिनकोड *</label><input name="pincode" required maxlength="6" pattern="[0-9]{6}" placeholder="6 अंकों का पिनकोड"></div>
+<div class="field full"><label>पूरा पता</label><input name="address" maxlength="250" placeholder="दुकान या ऑफिस का पता"></div>
+<div class="field full"><label>बिजनेस की जानकारी</label><textarea name="description" maxlength="1000" placeholder="आप कौन-कौन सी सर्विस देते हैं?"></textarea></div>
 </div>
-
-<div class="field">
-<label>मोबाइल नंबर *</label>
-<input name="phone" type="tel" required maxlength="15" placeholder="मोबाइल नंबर">
-</div>
-
-<div class="field">
-<label>शहर *</label>
-<input name="city" required maxlength="100" placeholder="जैसे: Noida">
-</div>
-
-<div class="field">
-<label>पिनकोड *</label>
-<input name="pincode" required maxlength="6" pattern="[0-9]{6}" placeholder="6 अंकों का पिनकोड">
-</div>
-
-<div class="field full">
-<label>पूरा पता</label>
-<input name="address" maxlength="250" placeholder="दुकान या ऑफिस का पता">
-</div>
-
-<div class="field full">
-<label>बिजनेस की जानकारी</label>
-<textarea name="description" maxlength="1000" placeholder="आप कौन-कौन सी सर्विस देते हैं?"></textarea>
-</div>
-</div>
-
-<label class="consent">
-<input type="checkbox" name="whatsapp_public" value="yes">
-<span>मैं सहमत हूँ कि मेरा दिया गया मोबाइल नंबर KAAMSETU पर सार्वजनिक WhatsApp संपर्क के रूप में दिखाया जा सकता है।</span>
-</label>
-
+<label class="consent"><input type="checkbox" name="whatsapp_public" value="yes"><span>मैं सहमत हूँ कि मेरा दिया गया मोबाइल नंबर KAAMSETU पर सार्वजनिक WhatsApp संपर्क के रूप में दिखाया जा सकता है।</span></label>
 <p class="notice">यह विकल्प वैकल्पिक है। इसे नहीं चुनने पर आपका नंबर सार्वजनिक नहीं दिखेगा। आपका बिजनेस जाँच और स्वीकृति के बाद ही वेबसाइट पर दिखाई देगा।</p>
-
 <button class="primary" id="submitBtn" type="submit" style="width:100%;margin-top:12px">बिजनेस रजिस्टर करें →</button>
 <div class="status" id="formStatus" role="status"></div>
 </form>
@@ -353,10 +293,7 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 
 <section class="section" id="how">
 <div class="container">
-<div class="section-head">
-<h2>KAAMSETU कैसे काम करता है?</h2>
-<p>तीन आसान स्टेप में अपना काम पूरा करें।</p>
-</div>
+<div class="section-head"><h2>KAAMSETU कैसे काम करता है?</h2><p>तीन आसान स्टेप में अपना काम पूरा करें।</p></div>
 <div class="how-grid">
 <div class="how-card"><div class="emoji">🔎</div><h3>1. खोजें</h3><p>अपनी जरूरत और शहर के अनुसार बिजनेस खोजें।</p></div>
 <div class="how-card"><div class="emoji">📋</div><h3>2. जानकारी देखें</h3><p>बिजनेस की प्रोफाइल और उपलब्ध जानकारी पढ़ें।</p></div>
@@ -369,19 +306,8 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <footer>
 <div class="container">
 <div class="footer-row">
-<div>
-<a class="logo" href="#"><span class="logo-icon">⚡</span> KAAMSETU</a>
-<p>हर काम का डिजिटल साथी।<br>लोकल बिजनेस को डिजिटल पहचान देने की एक पहल।</p>
-</div>
-<div>
-<strong>महत्वपूर्ण लिंक</strong>
-<p>
-<a href="#businesses">बिजनेस खोजें</a><br>
-<a href="#register">बिजनेस रजिस्टर करें</a><br>
-<a href="./account.html">User Login</a><br>
-<a href="./my-business.html">My Business Dashboard</a>
-</p>
-</div>
+<div><a class="logo" href="#"><span class="logo-icon">⚡</span> KAAMSETU</a><p>हर काम का डिजिटल साथी।<br>लोकल बिजनेस को डिजिटल पहचान देने की एक पहल।</p></div>
+<div><strong>महत्वपूर्ण लिंक</strong><p><a href="#businesses">बिजनेस खोजें</a><br><a href="#register">बिजनेस रजिस्टर करें</a><br><a href="./account.html">User Login</a><br><a href="./my-business.html">My Business Dashboard</a></p></div>
 </div>
 <div class="footer-bottom">© 2026 KAAMSETU. All rights reserved.</div>
 </div>
@@ -396,6 +322,13 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <p id="modalCity"></p>
 <p id="modalDescription"></p>
 <a id="modalWhatsapp" class="modal-whatsapp" href="#" target="_blank" rel="noopener" style="display:none">💬 WhatsApp पर संपर्क करें</a>
+
+<div class="review-area">
+<h3>⭐ ग्राहक Reviews & Ratings</h3>
+<div id="reviewSummary" class="review-summary">Reviews लोड हो रहे हैं...</div>
+<div id="reviewFormArea"></div>
+<div id="reviewList" class="review-list"></div>
+</div>
 </div>
 </div>
 
@@ -403,8 +336,13 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
 
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let businesses = [];
 let activeCategory = "सभी";
+let currentBusiness = null;
+let currentUser = null;
+let selectedRating = 5;
 
 const headers = {
   "apikey": SUPABASE_KEY,
@@ -424,17 +362,46 @@ function whatsappLink(number){
 
 function getBusinessIcon(category){
   const icons = {
-    "मोबाइल रिपेयर":"📱",
-    "इलेक्ट्रिशियन":"💡",
-    "प्लंबर":"🔧",
-    "ब्यूटी पार्लर":"💇",
-    "कंप्यूटर":"💻",
-    "शिक्षा":"📚",
-    "फोटोग्राफी":"📸",
-    "ऑटो सर्विस":"🚗",
-    "किराना स्टोर":"🛍️"
+    "मोबाइल रिपेयर":"📱","इलेक्ट्रिशियन":"💡","प्लंबर":"🔧",
+    "ब्यूटी पार्लर":"💇","कंप्यूटर":"💻","शिक्षा":"📚",
+    "फोटोग्राफी":"📸","ऑटो सर्विस":"🚗","किराना स्टोर":"🛍️"
   };
   return icons[category] || "🏪";
+}
+
+async function refreshUser(){
+  const {data,error} = await supabaseClient.auth.getSession();
+  if(error) console.error("Session error:",error);
+  currentUser = data?.session?.user || null;
+}
+
+async function loadReviewSummaries(){
+  try{
+    const {data,error} = await supabaseClient
+      .from("business_reviews")
+      .select("business_id,rating");
+    if(error) throw error;
+
+    const summaries = {};
+    (data || []).forEach(review=>{
+      const id = review.business_id;
+      if(!summaries[id]) summaries[id] = {sum:0,count:0};
+      summaries[id].sum += Number(review.rating);
+      summaries[id].count++;
+    });
+
+    businesses.forEach(b=>{
+      const s = summaries[b.id];
+      b.review_count = s ? s.count : 0;
+      b.review_average = s ? (s.sum / s.count) : 0;
+    });
+  }catch(error){
+    console.error("Review summary error:",error);
+    businesses.forEach(b=>{
+      b.review_count = 0;
+      b.review_average = 0;
+    });
+  }
 }
 
 async function loadBusinesses(){
@@ -447,12 +414,12 @@ async function loadBusinesses(){
       {headers}
     );
 
-    if(!response.ok){
-      throw new Error(await response.text());
-    }
+    if(!response.ok) throw new Error(await response.text());
 
     businesses = await response.json();
     document.getElementById("businessCount").textContent = businesses.length;
+
+    await loadReviewSummaries();
     renderBusinesses();
 
   }catch(error){
@@ -486,11 +453,8 @@ function renderBusinesses(){
     const matchesCategoryFilter =
       !categoryFilter || category === categoryFilter;
 
-    const matchesCity =
-      !cityFilter || city.includes(cityFilter);
-
-    const matchesPincode =
-      !pincodeFilter || pincode.includes(pincodeFilter);
+    const matchesCity = !cityFilter || city.includes(cityFilter);
+    const matchesPincode = !pincodeFilter || pincode.includes(pincodeFilter);
 
     return matchesSearch && matchesActiveCategory &&
       matchesCategoryFilter && matchesCity && matchesPincode;
@@ -518,7 +482,6 @@ function renderBusinesses(){
     icon.textContent = getBusinessIcon(b.category);
 
     const heading = document.createElement("div");
-
     const name = document.createElement("h3");
     name.textContent = safeText(b.business_name);
 
@@ -539,6 +502,12 @@ function renderBusinesses(){
     desc.textContent = safeText(b.description) ||
       "इस बिजनेस की अधिक जानकारी के लिए View Details देखें।";
 
+    const rating = document.createElement("div");
+    rating.className = "card-rating";
+    rating.textContent = b.review_count
+      ? "⭐ " + b.review_average.toFixed(1) + " / 5 (" + b.review_count + " Reviews)"
+      : "☆ अभी कोई Rating नहीं";
+
     const actions = document.createElement("div");
     actions.className = "card-actions";
 
@@ -549,7 +518,6 @@ function renderBusinesses(){
     actions.append(details);
 
     const link = whatsappLink(b.whatsapp_phone);
-
     if(link){
       const wa = document.createElement("a");
       wa.className = "whatsapp-btn";
@@ -560,21 +528,18 @@ function renderBusinesses(){
       actions.append(wa);
     }
 
-    card.append(top,meta,desc,actions);
+    card.append(top,meta,desc,rating,actions);
     grid.append(card);
   });
 }
 
 function filterCategory(category){
   activeCategory = category;
-
   document.querySelectorAll(".category").forEach(el=>{
     el.classList.toggle("active",el.dataset.category === category);
   });
-
   document.getElementById("categoryFilter").value = "";
   renderBusinesses();
-
   document.getElementById("businesses").scrollIntoView({behavior:"smooth"});
 }
 
@@ -583,17 +548,17 @@ function resetFilters(){
   document.getElementById("categoryFilter").value = "";
   document.getElementById("cityFilter").value = "";
   document.getElementById("pincodeFilter").value = "";
-
   activeCategory = "सभी";
-
   document.querySelectorAll(".category").forEach(el=>{
     el.classList.toggle("active",el.dataset.category === "सभी");
   });
-
   renderBusinesses();
 }
 
-function openBusiness(b){
+async function openBusiness(b){
+  currentBusiness = b;
+  selectedRating = 5;
+
   document.getElementById("modalName").textContent = safeText(b.business_name);
   document.getElementById("modalCategory").textContent = "कैटेगरी: " + safeText(b.category);
   document.getElementById("modalCity").textContent =
@@ -603,7 +568,6 @@ function openBusiness(b){
 
   const wa = document.getElementById("modalWhatsapp");
   const link = whatsappLink(b.whatsapp_phone);
-
   if(link){
     wa.href = link;
     wa.style.display = "block";
@@ -613,10 +577,204 @@ function openBusiness(b){
   }
 
   document.getElementById("businessModal").classList.add("show");
+  document.getElementById("reviewSummary").textContent = "Reviews लोड हो रहे हैं...";
+  document.getElementById("reviewList").innerHTML = "";
+  document.getElementById("reviewFormArea").innerHTML = "";
+
+  await refreshUser();
+  await loadReviews(b.id);
+}
+
+async function loadReviews(businessId){
+  const summary = document.getElementById("reviewSummary");
+  const list = document.getElementById("reviewList");
+  const formArea = document.getElementById("reviewFormArea");
+
+  try{
+    const {data:reviews,error} = await supabaseClient
+      .from("business_reviews")
+      .select("id,business_id,user_id,rating,review_text,created_at")
+      .eq("business_id",businessId)
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    const all = reviews || [];
+    const count = all.length;
+    const average = count
+      ? all.reduce((sum,r)=>sum + Number(r.rating),0) / count
+      : 0;
+
+    summary.textContent = count
+      ? "⭐ " + average.toFixed(1) + " / 5  •  " + count + " Reviews"
+      : "अभी तक किसी ग्राहक ने Review नहीं दिया है।";
+
+    list.innerHTML = "";
+
+    if(!count){
+      const empty = document.createElement("div");
+      empty.className = "review-item";
+      empty.textContent = "इस बिजनेस का पहला Review आप दे सकते हैं।";
+      list.append(empty);
+    }else{
+      all.forEach(review=>{
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+        stars.textContent = "★".repeat(Number(review.rating)) +
+          "☆".repeat(5-Number(review.rating));
+
+        const text = document.createElement("p");
+        text.textContent = safeText(review.review_text);
+
+        const date = document.createElement("div");
+        date.className = "review-date";
+        date.textContent = new Date(review.created_at).toLocaleDateString("hi-IN");
+
+        item.append(stars,text,date);
+        list.append(item);
+      });
+    }
+
+    const ownReview = currentUser
+      ? all.find(r=>r.user_id === currentUser.id)
+      : null;
+
+    renderReviewForm(ownReview);
+
+  }catch(error){
+    console.error("Load reviews error:",error);
+    summary.textContent = "Reviews लोड नहीं हो पाए।";
+    formArea.textContent = "कृपया कुछ देर बाद फिर कोशिश करें।";
+  }
+}
+
+function renderReviewForm(ownReview){
+  const area = document.getElementById("reviewFormArea");
+  area.innerHTML = "";
+
+  if(!currentUser){
+    const box = document.createElement("div");
+    box.className = "review-login";
+    box.innerHTML = '⭐ अपना Review देने के लिए पहले <a href="./account.html">Login / Signup</a> करें।';
+    area.append(box);
+    return;
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = ownReview ? "अपना Review अपडेट करें" : "अपना Review दें";
+
+  const help = document.createElement("div");
+  help.style.cssText = "font-size:13px;color:#64748b";
+  help.textContent = "अपनी रेटिंग चुनें और अपना अनुभव लिखें।";
+
+  const stars = document.createElement("div");
+  stars.className = "star-picker";
+  stars.id = "starPicker";
+
+  selectedRating = ownReview ? Number(ownReview.rating) : 5;
+
+  for(let i=1;i<=5;i++){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "★";
+    btn.classList.toggle("selected",i<=selectedRating);
+    btn.setAttribute("aria-label",i+" स्टार");
+    btn.addEventListener("click",()=>selectRating(i));
+    stars.append(btn);
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.id = "reviewText";
+  textarea.className = "review-input";
+  textarea.maxLength = 1000;
+  textarea.placeholder = "इस बिजनेस के बारे में अपना अनुभव लिखें...";
+  textarea.value = ownReview ? safeText(ownReview.review_text) : "";
+
+  const button = document.createElement("button");
+  button.className = "primary review-submit";
+  button.id = "reviewSubmit";
+  button.textContent = ownReview ? "Review अपडेट करें" : "Review सबमिट करें";
+  button.addEventListener("click",submitReview);
+
+  const status = document.createElement("div");
+  status.id = "reviewStatus";
+  status.className = "review-status";
+
+  area.append(title,help,stars,textarea,button,status);
+}
+
+function selectRating(value){
+  selectedRating = value;
+  document.querySelectorAll("#starPicker button").forEach((btn,index)=>{
+    btn.classList.toggle("selected",index < value);
+  });
+}
+
+async function submitReview(){
+  const button = document.getElementById("reviewSubmit");
+  const status = document.getElementById("reviewStatus");
+  const reviewText = document.getElementById("reviewText").value.trim();
+
+  if(!currentUser){
+    status.style.color = "#dc2626";
+    status.textContent = "Review देने के लिए पहले Login करें।";
+    return;
+  }
+
+  if(reviewText.length < 3){
+    status.style.color = "#dc2626";
+    status.textContent = "कम से कम 3 अक्षरों का Review लिखें।";
+    return;
+  }
+
+  if(reviewText.length > 1000){
+    status.style.color = "#dc2626";
+    status.textContent = "Review 1000 अक्षरों से छोटा रखें।";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "सबमिट हो रहा है...";
+  status.textContent = "";
+
+  try{
+    const {error} = await supabaseClient
+      .from("business_reviews")
+      .upsert({
+        business_id:currentBusiness.id,
+        user_id:currentUser.id,
+        rating:selectedRating,
+        review_text:reviewText
+      },{onConflict:"business_id,user_id"});
+
+    if(error) throw error;
+
+    status.style.color = "#087d43";
+    status.textContent = "धन्यवाद! आपका Review सफलतापूर्वक सेव हो गया।";
+
+    await loadReviews(currentBusiness.id);
+    await loadReviewSummaries();
+    renderBusinesses();
+
+  }catch(error){
+    console.error("Submit review error:",error);
+    status.style.color = "#dc2626";
+    status.textContent = "Review सेव नहीं हो पाया: " + (error.message || "कृपया दोबारा कोशिश करें।");
+  }finally{
+    const currentButton = document.getElementById("reviewSubmit");
+    if(currentButton){
+      currentButton.disabled = false;
+      currentButton.textContent = "Review अपडेट करें";
+    }
+  }
 }
 
 function closeModal(){
   document.getElementById("businessModal").classList.remove("show");
+  currentBusiness = null;
 }
 
 document.addEventListener("keydown",e=>{
@@ -630,7 +788,6 @@ document.getElementById("businessForm").addEventListener("submit",async function
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("formStatus");
   const data = new FormData(form);
-
   const phone = safeText(data.get("phone")).replace(/\D/g,"");
 
   if(phone.length < 10 || phone.length > 15){
@@ -640,7 +797,6 @@ document.getElementById("businessForm").addEventListener("submit",async function
   }
 
   const pincode = safeText(data.get("pincode")).trim();
-
   if(!/^\d{6}$/.test(pincode)){
     status.style.color = "#dc2626";
     status.textContent = "कृपया 6 अंकों का सही पिनकोड दर्ज करें।";
@@ -648,15 +804,15 @@ document.getElementById("businessForm").addEventListener("submit",async function
   }
 
   const business = {
-    business_name: safeText(data.get("business_name")).trim(),
-    owner_name: safeText(data.get("owner_name")).trim(),
-    category: safeText(data.get("category")).trim(),
-    phone: phone,
-    city: safeText(data.get("city")).trim(),
-    pincode: pincode,
-    address: safeText(data.get("address")).trim(),
-    description: safeText(data.get("description")).trim(),
-    whatsapp_public: data.get("whatsapp_public") === "yes"
+    business_name:safeText(data.get("business_name")).trim(),
+    owner_name:safeText(data.get("owner_name")).trim(),
+    category:safeText(data.get("category")).trim(),
+    phone:phone,
+    city:safeText(data.get("city")).trim(),
+    pincode:pincode,
+    address:safeText(data.get("address")).trim(),
+    description:safeText(data.get("description")).trim(),
+    whatsapp_public:data.get("whatsapp_public") === "yes"
   };
 
   btn.disabled = true;
@@ -674,26 +830,23 @@ document.getElementById("businessForm").addEventListener("submit",async function
       body:JSON.stringify(business)
     });
 
-    if(!response.ok){
-      throw new Error(await response.text());
-    }
+    if(!response.ok) throw new Error(await response.text());
 
     form.reset();
     status.style.color = "#087d43";
-    status.textContent =
-      "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
+    status.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
 
   }catch(error){
     console.error(error);
     status.style.color = "#dc2626";
     status.textContent = "रजिस्ट्रेशन नहीं हो पाया। कृपया दोबारा कोशिश करें।";
-
   }finally{
     btn.disabled = false;
     btn.textContent = "बिजनेस रजिस्टर करें →";
   }
 });
 
+refreshUser();
 loadBusinesses();
 </script>
 </body>
