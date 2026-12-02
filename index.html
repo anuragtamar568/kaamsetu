@@ -322,3 +322,554 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 </div>
 </div>
 </div>
+ <script>
+const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let businesses = [];
+let activeCategory = "सभी";
+let currentBusiness = null;
+let currentUser = null;
+let selectedRating = 5;
+
+const headers = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY
+};
+
+function safeText(value){
+  return value == null ? "" : String(value);
+}
+
+function whatsappLink(number){
+  let digits = safeText(number).replace(/\D/g,"");
+  if(digits.length === 10) digits = "91" + digits;
+  if(digits.length < 10) return "";
+  return "https://wa.me/" + digits;
+}
+
+/* BUSINESS LIVE TRACKING */
+async function trackBusinessEvent(businessId,eventType){
+  try{
+    const {error} = await supabaseClient.rpc("track_business_event",{
+      p_business_id:businessId,
+      p_event_type:eventType
+    });
+    if(error) console.warn("Business tracking error:",error.message);
+  }catch(error){
+    console.warn("Business tracking error:",error);
+  }
+}
+
+function getBusinessIcon(category){
+  const icons = {
+    "मोबाइल रिपेयर":"smartphone",
+    "इलेक्ट्रिशियन":"lightbulb",
+    "प्लंबर":"wrench",
+    "ब्यूटी पार्लर":"scissors",
+    "कंप्यूटर":"monitor",
+    "शिक्षा":"book-open",
+    "फोटोग्राफी":"camera",
+    "ऑटो सर्विस":"car-front",
+    "किराना स्टोर":"shopping-bag"
+  };
+  return icons[category] || "store";
+}
+
+async function refreshUser(){
+  const {data,error} = await supabaseClient.auth.getSession();
+  if(error) console.error("Session error:",error);
+  currentUser = data?.session?.user || null;
+}
+
+async function loadReviewSummaries(){
+  try{
+    const {data,error} = await supabaseClient
+      .from("business_reviews")
+      .select("business_id,rating");
+    if(error) throw error;
+
+    const summaries = {};
+    (data || []).forEach(review=>{
+      const id = review.business_id;
+      if(!summaries[id]) summaries[id] = {sum:0,count:0};
+      summaries[id].sum += Number(review.rating);
+      summaries[id].count++;
+    });
+
+    businesses.forEach(b=>{
+      const s = summaries[b.id];
+      b.review_count = s ? s.count : 0;
+      b.review_average = s ? (s.sum / s.count) : 0;
+    });
+  }catch(error){
+    console.error("Review summary error:",error);
+    businesses.forEach(b=>{
+      b.review_count = 0;
+      b.review_average = 0;
+    });
+  }
+}
+
+async function loadBusinesses(){
+  const grid = document.getElementById("businessGrid");
+  grid.innerHTML = '<div class="empty">बिजनेस लोड हो रहे हैं...</div>';
+
+  try{
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/approved_businesses?select=id,business_name,category,city,pincode,description,whatsapp_phone&order=id.desc",
+      {headers}
+    );
+
+    if(!response.ok) throw new Error(await response.text());
+
+    businesses = await response.json();
+    document.getElementById("businessCount").textContent = businesses.length;
+
+    await loadReviewSummaries();
+    renderBusinesses();
+
+  }catch(error){
+    console.error(error);
+    grid.innerHTML = '<div class="empty">बिजनेस लोड नहीं हो पाए। कृपया पेज Refresh करें।</div>';
+    document.getElementById("resultCount").textContent = "लोड करने में समस्या";
+  }
+}
+
+function renderBusinesses(){
+  const grid = document.getElementById("businessGrid");
+
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  const categoryFilter = document.getElementById("categoryFilter").value.trim().toLowerCase();
+  const cityFilter = document.getElementById("cityFilter").value.trim().toLowerCase();
+  const pincodeFilter = document.getElementById("pincodeFilter").value.trim();
+
+  const filtered = businesses.filter(b=>{
+    const name = safeText(b.business_name).toLowerCase();
+    const category = safeText(b.category).toLowerCase();
+    const city = safeText(b.city).toLowerCase();
+    const pincode = safeText(b.pincode);
+    const description = safeText(b.description).toLowerCase();
+
+    const matchesSearch = !search ||
+      [name,category,city,pincode,description].some(value=>value.includes(search));
+
+    const matchesActiveCategory =
+      activeCategory === "सभी" || category === activeCategory.toLowerCase();
+
+    const matchesCategoryFilter =
+      !categoryFilter || category === categoryFilter;
+
+    const matchesCity = !cityFilter || city.includes(cityFilter);
+    const matchesPincode = !pincodeFilter || pincode.includes(pincodeFilter);
+
+    return matchesSearch && matchesActiveCategory &&
+      matchesCategoryFilter && matchesCity && matchesPincode;
+  });
+
+  document.getElementById("resultCount").textContent =
+    "कुल " + filtered.length + " बिजनेस मिले";
+
+  if(!filtered.length){
+    grid.innerHTML = '<div class="empty">😕 इस खोज में कोई स्वीकृत बिजनेस नहीं मिला।<br>दूसरा नाम, शहर या पिनकोड आजमाएँ।</div>';
+    return;
+  }
+
+  grid.innerHTML = "";
+
+  filtered.forEach(b=>{
+    const card = document.createElement("article");
+    card.className = "business-card";
+
+    const top = document.createElement("div");
+    top.className = "business-top";
+
+    const icon = document.createElement("div");
+    icon.className = "business-icon";
+    icon.innerHTML = '<i data-lucide="' + getBusinessIcon(b.category) + '"></i>';
+
+    const heading = document.createElement("div");
+    const name = document.createElement("h3");
+    name.textContent = safeText(b.business_name);
+
+    const category = document.createElement("div");
+    category.className = "category-name";
+    category.textContent = safeText(b.category);
+
+    heading.append(name,category);
+    top.append(icon,heading);
+
+    const meta = document.createElement("div");
+    meta.className = "business-meta";
+    meta.textContent = "📍 " + safeText(b.city) +
+      (b.pincode ? " - " + safeText(b.pincode) : "");
+
+    const desc = document.createElement("p");
+    desc.className = "business-desc";
+    desc.textContent = safeText(b.description) ||
+      "इस बिजनेस की अधिक जानकारी के लिए View Details देखें।";
+
+    const rating = document.createElement("div");
+    rating.className = "card-rating";
+    rating.textContent = b.review_count
+      ? "⭐ " + b.review_average.toFixed(1) + " / 5 (" + b.review_count + " Reviews)"
+      : "☆ अभी कोई Rating नहीं";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const details = document.createElement("button");
+    details.className = "details-btn";
+    details.textContent = "View Details ↗";
+    details.addEventListener("click",()=>openBusiness(b));
+    actions.append(details);
+
+    const link = whatsappLink(b.whatsapp_phone);
+    if(link){
+      const wa = document.createElement("a");
+      wa.className = "whatsapp-btn";
+      wa.href = link;
+      wa.target = "_blank";
+      wa.rel = "noopener";
+      wa.textContent = "💬 WhatsApp";
+      wa.addEventListener("click",()=>trackBusinessEvent(b.id,"whatsapp_click"));
+      actions.append(wa);
+    }
+
+    card.append(top,meta,desc,rating,actions);
+    grid.append(card);
+  });
+
+  if(window.lucide) lucide.createIcons();
+}
+
+function filterCategory(category){
+  activeCategory = category;
+  document.querySelectorAll(".category").forEach(el=>{
+    el.classList.toggle("active",el.dataset.category === category);
+  });
+  document.getElementById("categoryFilter").value = "";
+  renderBusinesses();
+  document.getElementById("businesses").scrollIntoView({behavior:"smooth"});
+}
+
+function resetFilters(){
+  document.getElementById("searchInput").value = "";
+  document.getElementById("categoryFilter").value = "";
+  document.getElementById("cityFilter").value = "";
+  document.getElementById("pincodeFilter").value = "";
+  activeCategory = "सभी";
+  document.querySelectorAll(".category").forEach(el=>{
+    el.classList.toggle("active",el.dataset.category === "सभी");
+  });
+  renderBusinesses();
+}
+
+async function openBusiness(b){
+  currentBusiness = b;
+  selectedRating = 5;
+
+  // Record one view whenever details are opened
+  trackBusinessEvent(b.id,"view");
+
+  document.getElementById("modalName").textContent = safeText(b.business_name);
+  document.getElementById("modalCategory").textContent = "कैटेगरी: " + safeText(b.category);
+  document.getElementById("modalCity").textContent =
+    "📍 " + safeText(b.city) + (b.pincode ? " - " + safeText(b.pincode) : "");
+  document.getElementById("modalDescription").textContent =
+    safeText(b.description) || "इस बिजनेस की अतिरिक्त जानकारी उपलब्ध नहीं है।";
+
+  const wa = document.getElementById("modalWhatsapp");
+  const link = whatsappLink(b.whatsapp_phone);
+
+  if(link){
+    wa.href = link;
+    wa.onclick = ()=>trackBusinessEvent(b.id,"whatsapp_click");
+    wa.style.display = "block";
+  }else{
+    wa.onclick = null;
+    wa.removeAttribute("href");
+    wa.style.display = "none";
+  }
+
+  document.getElementById("businessModal").classList.add("show");
+  document.getElementById("reviewSummary").textContent = "Reviews लोड हो रहे हैं...";
+  document.getElementById("reviewList").innerHTML = "";
+  document.getElementById("reviewFormArea").innerHTML = "";
+
+  await refreshUser();
+  await loadReviews(b.id);
+}
+  async function loadReviews(businessId){
+  const summary = document.getElementById("reviewSummary");
+  const list = document.getElementById("reviewList");
+  const formArea = document.getElementById("reviewFormArea");
+
+  try{
+    const {data:reviews,error} = await supabaseClient
+      .from("business_reviews")
+      .select("id,business_id,user_id,rating,review_text,created_at")
+      .eq("business_id",businessId)
+      .order("created_at",{ascending:false});
+
+    if(error) throw error;
+
+    const all = reviews || [];
+    const count = all.length;
+    const average = count
+      ? all.reduce((sum,r)=>sum + Number(r.rating),0) / count
+      : 0;
+
+    summary.textContent = count
+      ? "⭐ " + average.toFixed(1) + " / 5  •  " + count + " Reviews"
+      : "अभी तक किसी ग्राहक ने Review नहीं दिया है।";
+
+    list.innerHTML = "";
+
+    if(!count){
+      const empty = document.createElement("div");
+      empty.className = "review-item";
+      empty.textContent = "इस बिजनेस का पहला Review आप दे सकते हैं।";
+      list.append(empty);
+    }else{
+      all.forEach(review=>{
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const stars = document.createElement("div");
+        stars.className = "stars";
+        stars.textContent = "★".repeat(Number(review.rating)) +
+          "☆".repeat(5-Number(review.rating));
+
+        const text = document.createElement("p");
+        text.textContent = safeText(review.review_text);
+
+        const date = document.createElement("div");
+        date.className = "review-date";
+        date.textContent = new Date(review.created_at).toLocaleDateString("hi-IN");
+
+        item.append(stars,text,date);
+        list.append(item);
+      });
+    }
+
+    const ownReview = currentUser
+      ? all.find(r=>r.user_id === currentUser.id)
+      : null;
+
+    renderReviewForm(ownReview);
+
+  }catch(error){
+    console.error("Load reviews error:",error);
+    summary.textContent = "Reviews लोड नहीं हो पाए।";
+    formArea.textContent = "कृपया कुछ देर बाद फिर कोशिश करें।";
+  }
+}
+
+function renderReviewForm(ownReview){
+  const area = document.getElementById("reviewFormArea");
+  area.innerHTML = "";
+
+  if(!currentUser){
+    const box = document.createElement("div");
+    box.className = "review-login";
+    box.innerHTML = '⭐ अपना Review देने के लिए पहले <a href="./account.html">Login / Signup</a> करें।';
+    area.append(box);
+    return;
+  }
+
+  const title = document.createElement("h3");
+  title.textContent = ownReview ? "अपना Review अपडेट करें" : "अपना Review दें";
+
+  const help = document.createElement("div");
+  help.style.cssText = "font-size:13px;color:#64748b";
+  help.textContent = "अपनी रेटिंग चुनें और अपना अनुभव लिखें।";
+
+  const stars = document.createElement("div");
+  stars.className = "star-picker";
+  stars.id = "starPicker";
+
+  selectedRating = ownReview ? Number(ownReview.rating) : 5;
+
+  for(let i=1;i<=5;i++){
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "★";
+    btn.classList.toggle("selected",i<=selectedRating);
+    btn.setAttribute("aria-label",i+" स्टार");
+    btn.addEventListener("click",()=>selectRating(i));
+    stars.append(btn);
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.id = "reviewText";
+  textarea.className = "review-input";
+  textarea.maxLength = 1000;
+  textarea.placeholder = "इस बिजनेस के बारे में अपना अनुभव लिखें...";
+  textarea.value = ownReview ? safeText(ownReview.review_text) : "";
+
+  const button = document.createElement("button");
+  button.className = "primary review-submit";
+  button.id = "reviewSubmit";
+  button.textContent = ownReview ? "Review अपडेट करें" : "Review सबमिट करें";
+  button.addEventListener("click",submitReview);
+
+  const status = document.createElement("div");
+  status.id = "reviewStatus";
+  status.className = "review-status";
+
+  area.append(title,help,stars,textarea,button,status);
+}
+
+function selectRating(value){
+  selectedRating = value;
+  document.querySelectorAll("#starPicker button").forEach((btn,index)=>{
+    btn.classList.toggle("selected",index < value);
+  });
+}
+
+async function submitReview(){
+  const button = document.getElementById("reviewSubmit");
+  const status = document.getElementById("reviewStatus");
+  const reviewText = document.getElementById("reviewText").value.trim();
+
+  if(!currentUser){
+    status.style.color = "#dc2626";
+    status.textContent = "Review देने के लिए पहले Login करें।";
+    return;
+  }
+
+  if(reviewText.length < 3){
+    status.style.color = "#dc2626";
+    status.textContent = "कम से कम 3 अक्षरों का Review लिखें।";
+    return;
+  }
+
+  if(reviewText.length > 1000){
+    status.style.color = "#dc2626";
+    status.textContent = "Review 1000 अक्षरों से छोटा रखें।";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "सबमिट हो रहा है...";
+  status.textContent = "";
+
+  try{
+    const {error} = await supabaseClient
+      .from("business_reviews")
+      .upsert({
+        business_id:currentBusiness.id,
+        user_id:currentUser.id,
+        rating:selectedRating,
+        review_text:reviewText
+      },{onConflict:"business_id,user_id"});
+
+    if(error) throw error;
+
+    status.style.color = "#087d43";
+    status.textContent = "धन्यवाद! आपका Review सफलतापूर्वक सेव हो गया।";
+
+    await loadReviews(currentBusiness.id);
+    await loadReviewSummaries();
+    renderBusinesses();
+
+  }catch(error){
+    console.error("Submit review error:",error);
+    status.style.color = "#dc2626";
+    status.textContent = "Review सेव नहीं हो पाया: " + (error.message || "कृपया दोबारा कोशिश करें।");
+  }finally{
+    const currentButton = document.getElementById("reviewSubmit");
+    if(currentButton){
+      currentButton.disabled = false;
+      currentButton.textContent = "Review अपडेट करें";
+    }
+  }
+}
+
+function closeModal(){
+  document.getElementById("businessModal").classList.remove("show");
+  currentBusiness = null;
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key === "Escape") closeModal();
+});
+
+document.getElementById("businessForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+
+  const form = e.target;
+  const btn = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+  const data = new FormData(form);
+  const phone = safeText(data.get("phone")).replace(/\D/g,"");
+
+  if(phone.length < 10 || phone.length > 15){
+    status.style.color = "#dc2626";
+    status.textContent = "कृपया सही मोबाइल नंबर दर्ज करें।";
+    return;
+  }
+
+  const pincode = safeText(data.get("pincode")).trim();
+  if(!/^\d{6}$/.test(pincode)){
+    status.style.color = "#dc2626";
+    status.textContent = "कृपया 6 अंकों का सही पिनकोड दर्ज करें।";
+    return;
+  }
+
+  const business = {
+    business_name:safeText(data.get("business_name")).trim(),
+    owner_name:safeText(data.get("owner_name")).trim(),
+    category:safeText(data.get("category")).trim(),
+    phone:phone,
+    city:safeText(data.get("city")).trim(),
+    pincode:pincode,
+    address:safeText(data.get("address")).trim(),
+    description:safeText(data.get("description")).trim(),
+    whatsapp_public:data.get("whatsapp_public") === "yes"
+  };
+
+  btn.disabled = true;
+  btn.textContent = "रजिस्टर हो रहा है...";
+  status.textContent = "";
+
+  try{
+    const response = await fetch(SUPABASE_URL + "/rest/v1/businesses",{
+      method:"POST",
+      headers:{
+        ...headers,
+        "Content-Type":"application/json",
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify(business)
+    });
+
+    if(!response.ok) throw new Error(await response.text());
+
+    form.reset();
+    status.style.color = "#087d43";
+    status.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
+
+  }catch(error){
+    console.error(error);
+    status.style.color = "#dc2626";
+    status.textContent = "रजिस्ट्रेशन नहीं हो पाया। कृपया दोबारा कोशिश करें।";
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "बिजनेस रजिस्टर करें →";
+  }
+});
+
+refreshUser();
+loadBusinesses();
+</script>
+<script>
+if (window.lucide) {
+  lucide.createIcons();
+}
+</script>
+</body>
+</html>
