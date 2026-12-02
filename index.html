@@ -174,7 +174,6 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <a href="#how">कैसे काम करता है</a>
 <a href="./account.html">Login</a>
 <a href="./my-business.html">My Business</a>
-<a href="./owner-dashboard.html">Owner Dashboard</a>
 <button class="primary" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">+ बिजनेस जोड़ें</button>
 </nav>
 </div>
@@ -300,7 +299,7 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 <div class="container">
 <div class="footer-row">
 <div><a class="logo" href="#"><span class="logo-icon"><i data-lucide="zap"></i></span> KAAMSETU</a><p>हर काम का डिजिटल साथी।<br>लोकल बिजनेस को डिजिटल पहचान देने की एक पहल।</p></div>
-<div><strong>महत्वपूर्ण लिंक</strong><p><a href="#businesses">बिजनेस खोजें</a><br><a href="#register">बिजनेस रजिस्टर करें</a><br><a href="./account.html">User Login</a><br><a href="./my-business.html">My Business Dashboard</a><br><a href="./owner-dashboard.html">Owner Dashboard</a></p></div>
+<div><strong>महत्वपूर्ण लिंक</strong><p><a href="#businesses">बिजनेस खोजें</a><br><a href="#register">बिजनेस रजिस्टर करें</a><br><a href="./account.html">User Login</a><br><a href="./my-business.html">My Business Dashboard</a></p></div>
 </div>
 <div class="footer-bottom">© 2026 KAAMSETU. All rights reserved.</div>
 </div>
@@ -322,10 +321,9 @@ footer p{font-size:13px;color:#b9c9e3;line-height:1.8}
 </div>
 </div>
 </div>
- <script>
+<script>
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
-
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let businesses = [];
@@ -350,7 +348,6 @@ function whatsappLink(number){
   return "https://wa.me/" + digits;
 }
 
-/* BUSINESS LIVE TRACKING */
 async function trackBusinessEvent(businessId,eventType){
   try{
     const {error} = await supabaseClient.rpc("track_business_event",{
@@ -570,8 +567,6 @@ function resetFilters(){
 async function openBusiness(b){
   currentBusiness = b;
   selectedRating = 5;
-
-  // Record one view whenever details are opened
   trackBusinessEvent(b.id,"view");
 
   document.getElementById("modalName").textContent = safeText(b.business_name);
@@ -583,7 +578,6 @@ async function openBusiness(b){
 
   const wa = document.getElementById("modalWhatsapp");
   const link = whatsappLink(b.whatsapp_phone);
-
   if(link){
     wa.href = link;
     wa.onclick = ()=>trackBusinessEvent(b.id,"whatsapp_click");
@@ -602,7 +596,7 @@ async function openBusiness(b){
   await refreshUser();
   await loadReviews(b.id);
 }
-  async function loadReviews(businessId){
+ async function loadReviews(businessId){
   const summary = document.getElementById("reviewSummary");
   const list = document.getElementById("reviewList");
   const formArea = document.getElementById("reviewFormArea");
@@ -804,8 +798,18 @@ document.getElementById("businessForm").addEventListener("submit",async function
   const form = e.target;
   const btn = document.getElementById("submitBtn");
   const status = document.getElementById("formStatus");
+
+  await refreshUser();
+
+  if(!currentUser){
+    status.style.color = "#dc2626";
+    status.innerHTML = 'बिजनेस रजिस्टर करने के लिए पहले <a href="./account.html">Login / Signup</a> करें।';
+    return;
+  }
+
   const data = new FormData(form);
   const phone = safeText(data.get("phone")).replace(/\D/g,"");
+  const pincode = safeText(data.get("pincode")).trim();
 
   if(phone.length < 10 || phone.length > 15){
     status.style.color = "#dc2626";
@@ -813,23 +817,22 @@ document.getElementById("businessForm").addEventListener("submit",async function
     return;
   }
 
-  const pincode = safeText(data.get("pincode")).trim();
   if(!/^\d{6}$/.test(pincode)){
     status.style.color = "#dc2626";
     status.textContent = "कृपया 6 अंकों का सही पिनकोड दर्ज करें।";
     return;
   }
 
-  const business = {
-    business_name:safeText(data.get("business_name")).trim(),
-    owner_name:safeText(data.get("owner_name")).trim(),
-    category:safeText(data.get("category")).trim(),
-    phone:phone,
-    city:safeText(data.get("city")).trim(),
-    pincode:pincode,
-    address:safeText(data.get("address")).trim(),
-    description:safeText(data.get("description")).trim(),
-    whatsapp_public:data.get("whatsapp_public") === "yes"
+  const params = {
+    p_business_name:safeText(data.get("business_name")).trim(),
+    p_owner_name:safeText(data.get("owner_name")).trim(),
+    p_category:safeText(data.get("category")).trim(),
+    p_phone:phone,
+    p_city:safeText(data.get("city")).trim(),
+    p_pincode:pincode,
+    p_address:safeText(data.get("address")).trim(),
+    p_description:safeText(data.get("description")).trim(),
+    p_whatsapp_public:data.get("whatsapp_public") === "yes"
   };
 
   btn.disabled = true;
@@ -837,26 +840,21 @@ document.getElementById("businessForm").addEventListener("submit",async function
   status.textContent = "";
 
   try{
-    const response = await fetch(SUPABASE_URL + "/rest/v1/businesses",{
-      method:"POST",
-      headers:{
-        ...headers,
-        "Content-Type":"application/json",
-        "Prefer":"return=minimal"
-      },
-      body:JSON.stringify(business)
-    });
+    const {data:businessId,error} = await supabaseClient.rpc(
+      "register_my_business",
+      params
+    );
 
-    if(!response.ok) throw new Error(await response.text());
+    if(error) throw error;
 
     form.reset();
     status.style.color = "#087d43";
-    status.textContent = "बधाई हो! आपका बिजनेस सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
+    status.textContent = "बधाई हो! आपका बिजनेस आपके अकाउंट से जुड़कर सफलतापूर्वक रजिस्टर हो गया है। जाँच के बाद वेबसाइट पर दिखाई देगा।";
 
   }catch(error){
-    console.error(error);
+    console.error("Registration error:",error);
     status.style.color = "#dc2626";
-    status.textContent = "रजिस्ट्रेशन नहीं हो पाया। कृपया दोबारा कोशिश करें।";
+    status.textContent = "रजिस्ट्रेशन नहीं हो पाया: " + (error.message || "कृपया दोबारा कोशिश करें।");
   }finally{
     btn.disabled = false;
     btn.textContent = "बिजनेस रजिस्टर करें →";
@@ -867,7 +865,7 @@ refreshUser();
 loadBusinesses();
 </script>
 <script>
-if (window.lucide) {
+if(window.lucide){
   lucide.createIcons();
 }
 </script>
