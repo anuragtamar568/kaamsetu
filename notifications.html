@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications | KAAMSETU</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif}
+header{background:#102c59;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h2{margin:0}
+a{color:inherit;text-decoration:none}
+.container{max-width:850px;margin:35px auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+button{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold}
+.primary{background:#1769e0;color:white}
+.danger{background:#fee2e2;color:#b91c1c}
+.card{background:white;border-radius:14px;padding:18px;margin-bottom:13px;box-shadow:0 3px 15px #152b4b0c;border:1px solid #e8edf5}
+.card.unread{border-left:5px solid #1769e0;background:#fafdff}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0 0 12px;color:#526078;line-height:1.5}
+.meta{font-size:12px;color:#8994a7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.small{font-size:12px;padding:8px 11px}
+.empty{text-align:center;padding:45px 15px;background:white;border-radius:14px;color:#69758a}
+#status{margin:15px 0;color:#526078}
+@media(max-width:500px){.top{align-items:flex-start}.card{padding:15px}}
+</style>
+</head>
+<body>
+
+<header>
+  <h2>🔔 KAAMSETU Notifications</h2>
+  <a href="index.html">← Home</a>
+</header>
+
+<main class="container">
+  <div class="top">
+    <div>
+      <h2 style="margin:0 0 6px">आपकी Notifications</h2>
+      <div id="count" class="meta">लोड हो रहा है...</div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="readAllBtn">सभी पढ़ें</button>
+      <button class="danger" id="refreshBtn">Refresh</button>
+    </div>
+  </div>
+
+  <div id="status">कृपया प्रतीक्षा करें...</div>
+  <div id="notificationList"></div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser = null;
+
+const list = document.getElementById("notificationList");
+const statusBox = document.getElementById("status");
+const countBox = document.getElementById("count");
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function showStatus(message){
+  statusBox.textContent = message;
+}
+
+async function loadNotifications(){
+  if(!currentUser) return;
+
+  showStatus("Notifications लोड हो रही हैं...");
+  list.innerHTML = "";
+
+  const {data,error} = await db
+    .from("notifications")
+    .select("id,title,message,notification_type,is_read,created_at")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    showStatus("Error: " + error.message);
+    return;
+  }
+
+  const notifications = data || [];
+  const unread = notifications.filter(n => !n.is_read).length;
+  countBox.textContent = `कुल ${notifications.length} | नई ${unread}`;
+
+  if(notifications.length === 0){
+    showStatus("");
+    list.innerHTML = '<div class="empty">🔔<h3>अभी कोई Notification नहीं है</h3><p>नई सूचना आने पर यहाँ दिखाई देगी।</p></div>';
+    return;
+  }
+
+  showStatus("");
+
+  list.innerHTML = notifications.map(n => `
+    <article class="card ${n.is_read ? "" : "unread"}">
+      <h3>${escapeHTML(n.title)}</h3>
+      <p>${escapeHTML(n.message)}</p>
+      <div class="meta">
+        ${escapeHTML(new Date(n.created_at).toLocaleString("hi-IN"))}
+        · ${n.is_read ? "पढ़ी गई" : "नई"}
+      </div>
+      <div class="actions">
+        ${n.is_read ? "" : `<button class="primary small" onclick="markRead(${Number(n.id)})">पढ़ लिया</button>`}
+        <button class="danger small" onclick="deleteNotification(${Number(n.id)})">Delete</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+async function markRead(id){
+  const {error} = await db.from("notifications")
+    .update({is_read:true})
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if(error){alert(error.message);return;}
+  loadNotifications();
+}
+
+async function deleteNotification(id){
+  if(!confirm("क्या आप यह Notification Delete करना चाहते हैं?")) return;
+
+  const {error} = await db.from("notifications")
+    .delete()
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if(error){alert(error.message);return;}
+  loadNotifications();
+}
+
+async function markAllRead(){
+  const {error} = await db.from("notifications")
+    .update({is_read:true})
+    .eq("user_id",currentUser.id)
+    .eq("is_read",false);
+
+  if(error){alert(error.message);return;}
+  loadNotifications();
+}
+
+document.getElementById("readAllBtn").addEventListener("click",markAllRead);
+document.getElementById("refreshBtn").addEventListener("click",loadNotifications);
+
+async function init(){
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+    showStatus(error.message);
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+
+  if(!currentUser){
+    showStatus("पहले KAAMSETU में Login करें।");
+    list.innerHTML = '<a href="account.html"><button class="primary">Login / Signup</button></a>';
+    return;
+  }
+
+  loadNotifications();
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+  currentUser = session?.user || null;
+  if(currentUser) loadNotifications();
+});
+
+init();
+</script>
+</body>
+</html>
