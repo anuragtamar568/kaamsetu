@@ -24,11 +24,12 @@ h1{font-size:29px;color:#102c59;margin:0}
 .card h3{margin:0 0 7px;color:#102c59;font-size:20px}
 .muted{color:#64748b;font-size:14px}
 .price{font-size:24px;font-weight:800;color:#087e91;margin:12px 0 3px}
-.btn{border:0;border-radius:10px;padding:11px 17px;font:700 15px 'Hind Siliguri';cursor:pointer}
+.btn{border:0;border-radius:10px;padding:11px 17px;font:700 15px 'Hind Siliguri';cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
 .btn:disabled{opacity:.6;cursor:wait}
 .primary{background:linear-gradient(90deg,#123d70,#087e91);color:#fff}
 .gray{background:#edf1f7;color:#34445e}
 .danger{background:#fff0f0;color:#b42323}
+.chat{background:#e9f2ff;color:#174f9c}
 .full{width:100%}
 label{display:block;font-weight:600;margin-bottom:6px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:10px;font:15px 'Hind Siliguri';outline:none;background:white}
@@ -47,6 +48,7 @@ textarea{min-height:75px;resize:vertical}
 .cancelled{background:#edf1f7;color:#64748b}
 .booking{border:1px solid #e5eaf2;border-radius:12px;padding:16px;margin-bottom:12px}
 .booking h3{margin:0 0 8px;color:#102c59}
+.booking-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
 .empty{text-align:center;color:#64748b;padding:30px}
 @media(max-width:650px){.services,.grid{grid-template-columns:1fr}.panel{padding:16px}h1{font-size:24px}}
 </style>
@@ -106,7 +108,7 @@ textarea{min-height:75px;resize:vertical}
 
  <section class="panel">
   <h2>📋 मेरी Bookings</h2>
-  <div class="muted" style="margin-bottom:15px">अपनी सभी Bookings और उनका Status यहाँ देखें। Pending Booking को Cancel भी कर सकते हैं।</div>
+  <div class="muted" style="margin-bottom:15px">अपनी सभी Bookings और उनका Status यहाँ देखें। Pending Booking को Cancel भी कर सकते हैं और Business से Chat भी कर सकते हैं।</div>
   <div id="myBookings">
    <div class="empty">Bookings लोड हो रही हैं...</div>
   </div>
@@ -289,7 +291,10 @@ async function loadMyBookings(){
    <p>🕒 समय: <b>${escapeText(String(booking.booking_time).slice(0,5))}</b></p>
    <p class="muted">Booking ID: #${escapeText(booking.id)}</p>
    ${booking.notes?'<p>जानकारी: '+escapeText(booking.notes)+'</p>':""}
-   ${cancelButton}
+   <div class="booking-actions">
+    <a class="btn chat" href="./booking-chat.html?booking_id=${encodeURIComponent(booking.id)}">💬 Business से Chat</a>
+    ${cancelButton}
+   </div>
   `;
 
   const cancelBtn=card.querySelector(".cancel-booking");
