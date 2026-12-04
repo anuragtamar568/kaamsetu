@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat Inbox | KAAMSETU</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif}
+header{background:#102c59;color:white;padding:19px 6%;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}
+main{max-width:850px;margin:30px auto;padding:0 15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:11px 16px;background:#1769e0;color:white;font-weight:bold;cursor:pointer}
+.chat{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;padding:17px;margin:12px 0;border-radius:14px;border:1px solid #e5eaf2;box-shadow:0 3px 12px #152b4b0b}
+.chat h3{margin:0 0 7px;font-size:16px}
+.chat p{margin:0 0 7px;color:#59677d;overflow-wrap:anywhere}
+.meta{font-size:12px;color:#8994a7}
+.unread{background:#e8f2ff;color:#1769e0;border-radius:20px;padding:5px 9px;font-weight:bold;white-space:nowrap}
+.open{background:#102c59;color:white;text-decoration:none;padding:10px 13px;border-radius:8px;white-space:nowrap;font-size:13px}
+.empty{text-align:center;padding:45px 15px;background:white;border-radius:14px;color:#69758a}
+#status{margin:15px 0;color:#526078}
+@media(max-width:500px){.chat{align-items:flex-start;flex-direction:column}.open{align-self:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<h2>💬 KAAMSETU Chat</h2>
+<a href="index.html">← Home</a>
+</header>
+
+<main>
+<div class="top">
+<div>
+<h2>आपकी सभी Chats</h2>
+<div class="meta" id="summary">लोड हो रहा है...</div>
+</div>
+<button onclick="loadInbox()">↻ Refresh</button>
+</div>
+<div id="status">कृपया प्रतीक्षा करें...</div>
+<div id="list"></div>
+</main>
+
+<script>
+const SUPABASE_URL="https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY="sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const list=document.getElementById("list");
+const statusBox=document.getElementById("status");
+const summary=document.getElementById("summary");
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
+}
+
+async function loadInbox(){
+ statusBox.textContent="Chats लोड हो रही हैं...";
+ list.innerHTML="";
+
+ const {data,error}=await db.rpc("get_my_chat_inbox");
+
+ if(error){
+  statusBox.textContent="Error: "+error.message;
+  return;
+ }
+
+ const chats=data||[];
+ const total=chats.reduce((sum,c)=>sum+Number(c.unread_count||0),0);
+ summary.textContent=`कुल ${chats.length} Chats | ${total} नए मैसेज`;
+
+ if(!chats.length){
+  statusBox.textContent="";
+  list.innerHTML='<div class="empty">💬<h3>अभी कोई Chat नहीं है</h3><p>Booking होने पर यहाँ बातचीत दिखाई देगी।</p></div>';
+  return;
+ }
+
+ statusBox.textContent="";
+
+ list.innerHTML=chats.map(c=>`
+ <article class="chat">
+  <div style="flex:1;min-width:0">
+   <h3>${esc(c.other_user_name)} · Booking #${Number(c.booking_id)}</h3>
+   <p>${esc(c.service_name)} · ${esc(c.business_name)}</p>
+   <p>${esc(c.last_message)}</p>
+   <div class="meta">स्थिति: ${esc(c.booking_status)}</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+   ${Number(c.unread_count)>0?`<span class="unread">${Number(c.unread_count)} नए</span>`:""}
+   <a class="open" href="./booking-chat.html?booking_id=${encodeURIComponent(c.booking_id)}">Chat खोलें</a>
+  </div>
+ </article>
+ `).join("");
+}
+
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error){statusBox.textContent=error.message;return}
+ if(!data.session){
+  statusBox.innerHTML='पहले Login करें। <a href="account.html">Login / Signup</a>';
+  return;
+ }
+ await loadInbox();
+
+ db.channel("chat-inbox-live")
+ .on("postgres_changes",{event:"*",schema:"public",table:"booking_messages"},()=>{
+  loadInbox();
+ })
+ .subscribe();
+
+ setInterval(loadInbox,15000);
+}
+
+init();
+</script>
+</body>
+</html>
