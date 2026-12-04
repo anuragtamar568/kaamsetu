@@ -32,6 +32,7 @@ input:focus{border-color:#1765d1}
 .green{background:#e5f8ed;color:#087d43}
 .red{background:#fff0f0;color:#c62828}
 .gray{background:#edf1f7;color:#34445e}
+.orange{background:#fff3df;color:#9a5b00}
 .full{width:100%;margin-top:20px}
 .message{font-size:13px;margin-top:14px;line-height:1.6}
 .dashboard{display:none}
@@ -53,10 +54,12 @@ td strong{color:#17243b}
 .pill{display:inline-block;padding:6px 9px;border-radius:30px;font-size:11px;font-weight:700}
 .pending{background:#fff4d8;color:#9a6500}
 .approved{background:#e3f8ec;color:#087d43}
+.blocked{background:#ffe6e6;color:#bd2424}
+.active-status{background:#e3f8ec;color:#087d43}
+.unknown{background:#edf1f7;color:#64748b}
 .actions{display:flex;gap:7px;flex-wrap:wrap}
 .actions .btn{padding:8px 10px;font-size:11px}
 .empty{text-align:center;color:#64748b;padding:35px}
-.hidden{display:none!important}
 .footer{text-align:center;color:#8491a5;font-size:12px;padding:30px}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
 .tab-btn{background:#e8eef8;color:#34445e;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
@@ -153,11 +156,12 @@ td strong{color:#17243b}
      <thead>
       <tr>
        <th>नाम</th><th>Email</th><th>मोबाइल</th>
-       <th>शहर</th><th>Registration Date</th><th>User ID</th>
+       <th>शहर</th><th>Registration Date</th>
+       <th>Account Status</th><th>Action</th>
       </tr>
      </thead>
      <tbody id="userRows">
-      <tr><td colspan="6" class="empty">Users लोड हो रहे हैं...</td></tr>
+      <tr><td colspan="7" class="empty">Users लोड हो रहे हैं...</td></tr>
      </tbody>
     </table>
    </div>
@@ -174,6 +178,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let allBusinesses = [];
 let allUsers = [];
+let userStatuses = {};
 
 const loginSection = document.getElementById("loginSection");
 const dashboard = document.getElementById("dashboard");
@@ -307,22 +312,72 @@ async function deleteBusiness(id, name) {
  await loadBusinesses();
 }
 
+async function callUserAccess(userId, action) {
+ const { data, error } = await db.functions.invoke("manage-user-access", {
+  body: { user_id: userId, action }
+ });
+
+ if (error) throw new Error(error.message || "Function call failed");
+ if (!data || !data.success) {
+  throw new Error(data?.error || "Request failed");
+ }
+ return data;
+}
+
 async function loadUsers() {
  const rows = document.getElementById("userRows");
- rows.innerHTML = '<tr><td colspan="6" class="empty">Users लोड हो रहे हैं...</td></tr>';
+ rows.innerHTML = '<tr><td colspan="7" class="empty">Users लोड हो रहे हैं...</td></tr>';
  userMessage.textContent = "";
 
  const { data, error } = await db.rpc("get_kaamsetu_admin_users");
 
  if (error) {
-  rows.innerHTML = '<tr><td colspan="6" class="empty">Users लोड नहीं हुए।</td></tr>';
+  rows.innerHTML = '<tr><td colspan="7" class="empty">Users लोड नहीं हुए।</td></tr>';
   userMessage.textContent = "Error: " + error.message;
   return;
  }
 
  allUsers = data || [];
  document.getElementById("userCount").textContent = allUsers.length;
+
+ userStatuses = {};
+ await Promise.all(allUsers.map(async user => {
+  try {
+   const status = await callUserAccess(user.user_id, "status");
+   userStatuses[user.user_id] = status.blocked ? "blocked" : "active";
+  } catch (err) {
+   userStatuses[user.user_id] = "unknown";
+   console.error("User status check:", err);
+  }
+ }));
+
  renderUsers();
+}
+
+async function toggleUserAccess(userId, email) {
+ const currentStatus = userStatuses[userId];
+
+ if (currentStatus === "unknown" || !currentStatus) {
+  alert("इस User का Status नहीं मिल पाया। Users Refresh करके दोबारा कोशिश करें।");
+  return;
+ }
+
+ const action = currentStatus === "blocked" ? "unblock" : "block";
+ const actionText = action === "block" ? "Block" : "Unblock";
+
+ if (!confirm("क्या आप " + email + " को " + actionText + " करना चाहते हैं?")) return;
+
+ userMessage.textContent = email + " का Account अपडेट हो रहा है...";
+
+ try {
+  const result = await callUserAccess(userId, action);
+  userStatuses[userId] = result.blocked ? "blocked" : "active";
+  userMessage.textContent = result.message;
+  renderUsers();
+ } catch (err) {
+  userMessage.textContent = "Error: " + err.message;
+  alert("Account अपडेट नहीं हुआ: " + err.message);
+ }
 }
 
 function renderUsers() {
@@ -337,7 +392,7 @@ function renderUsers() {
  rows.innerHTML = "";
 
  if (!filtered.length) {
-  rows.innerHTML = '<tr><td colspan="6" class="empty">कोई User नहीं मिला।</td></tr>';
+  rows.innerHTML = '<tr><td colspan="7" class="empty">कोई User नहीं मिला।</td></tr>';
   return;
  }
 
@@ -353,16 +408,34 @@ function renderUsers() {
    : "—";
   tr.appendChild(makeCell(date));
 
-  const idCell = document.createElement("td");
-  const idText = document.createElement("div");
-  idText.className = "user-id";
-  idText.textContent = u.user_id || "—";
-  idCell.appendChild(idText);
-  tr.appendChild(idCell);
+  const status = userStatuses[u.user_id] || "unknown";
+  const statusCell = document.createElement("td");
+  const pill = document.createElement("span");
+  pill.className = "pill " +
+   (status === "blocked" ? "blocked" : status === "active" ? "active-status" : "unknown");
+  pill.textContent =
+   status === "blocked" ? "Blocked" :
+   status === "active" ? "Active" : "Checking...";
+  statusCell.appendChild(pill);
+  tr.appendChild(statusCell);
+
+  const actionCell = document.createElement("td");
+  const button = document.createElement("button");
+  button.className = "btn " + (status === "blocked" ? "green" : "orange");
+  button.textContent =
+   status === "blocked" ? "Unblock" :
+   status === "active" ? "Block" : "Checking...";
+  button.disabled = status === "unknown" || u.user_id === currentUserId;
+  if (u.user_id === currentUserId) button.textContent = "Your Admin Account";
+  button.addEventListener("click", () => toggleUserAccess(u.user_id, u.email || "इस User"));
+  actionCell.appendChild(button);
+  tr.appendChild(actionCell);
 
   rows.appendChild(tr);
  });
 }
+
+let currentUserId = null;
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
  e.preventDefault();
@@ -375,7 +448,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
  const email = document.getElementById("email").value.trim();
  const password = document.getElementById("password").value;
 
- const { error } = await db.auth.signInWithPassword({ email, password });
+ const { data: loginData, error } = await db.auth.signInWithPassword({ email, password });
 
  if (error) {
   loginMessage.textContent = "Login नहीं हुआ: " + error.message;
@@ -384,6 +457,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
   return;
  }
 
+ currentUserId = loginData.user.id;
  const isAdmin = await verifyAdmin();
 
  if (isAdmin) {
@@ -397,6 +471,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
 document.getElementById("logoutBtn").addEventListener("click", async function() {
  await db.auth.signOut();
+ currentUserId = null;
  showLogin("आप Logout हो गए हैं।");
 });
 
@@ -421,7 +496,9 @@ async function startApp() {
   return;
  }
 
+ currentUserId = session.user.id;
  const isAdmin = await verifyAdmin();
+
  if (isAdmin) {
   showDashboard();
   await Promise.all([loadBusinesses(), loadUsers()]);
