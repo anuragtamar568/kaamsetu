@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Notifications | KAAMSETU</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fc;color:#17233d;font-family:Arial,sans-serif}
@@ -18,6 +17,7 @@ a{color:inherit;text-decoration:none}
 button{border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold}
 .primary{background:#1769e0;color:white}
 .danger{background:#fee2e2;color:#b91c1c}
+.chatbtn{background:#102c59;color:white}
 .card{background:white;border-radius:14px;padding:18px;margin-bottom:13px;box-shadow:0 3px 15px #152b4b0c;border:1px solid #e8edf5}
 .card.unread{border-left:5px solid #1769e0;background:#fafdff}
 .card h3{margin:0 0 8px;font-size:17px}
@@ -58,6 +58,7 @@ const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let currentUser = null;
 
 const list = document.getElementById("notificationList");
@@ -74,6 +75,24 @@ function showStatus(message){
   statusBox.textContent = message;
 }
 
+function getSafeActionUrl(value){
+  if(!value) return null;
+
+  try{
+    const url = new URL(value, window.location.origin);
+
+    if(
+      url.origin === "https://anuragtamar568.github.io" &&
+      url.pathname === "/kaamsetu/booking-chat.html" &&
+      url.searchParams.has("booking_id")
+    ){
+      return url.href;
+    }
+  }catch(e){}
+
+  return null;
+}
+
 async function loadNotifications(){
   if(!currentUser) return;
 
@@ -82,7 +101,7 @@ async function loadNotifications(){
 
   const {data,error} = await db
     .from("notifications")
-    .select("id,title,message,notification_type,is_read,created_at")
+    .select("id,title,message,notification_type,is_read,created_at,action_url")
     .eq("user_id",currentUser.id)
     .order("created_at",{ascending:false});
 
@@ -93,6 +112,7 @@ async function loadNotifications(){
 
   const notifications = data || [];
   const unread = notifications.filter(n => !n.is_read).length;
+
   countBox.textContent = `कुल ${notifications.length} | नई ${unread}`;
 
   if(notifications.length === 0){
@@ -103,20 +123,62 @@ async function loadNotifications(){
 
   showStatus("");
 
-  list.innerHTML = notifications.map(n => `
-    <article class="card ${n.is_read ? "" : "unread"}">
-      <h3>${escapeHTML(n.title)}</h3>
-      <p>${escapeHTML(n.message)}</p>
-      <div class="meta">
-        ${escapeHTML(new Date(n.created_at).toLocaleString("hi-IN"))}
-        · ${n.is_read ? "पढ़ी गई" : "नई"}
-      </div>
-      <div class="actions">
-        ${n.is_read ? "" : `<button class="primary small" onclick="markRead(${Number(n.id)})">पढ़ लिया</button>`}
-        <button class="danger small" onclick="deleteNotification(${Number(n.id)})">Delete</button>
-      </div>
-    </article>
-  `).join("");
+  list.innerHTML = notifications.map(n => {
+    const actionUrl = getSafeActionUrl(n.action_url);
+    const isChat = n.notification_type === "chat" && actionUrl;
+
+    return `
+      <article class="card ${n.is_read ? "" : "unread"}">
+        <h3>${escapeHTML(n.title)}</h3>
+        <p>${escapeHTML(n.message)}</p>
+
+        <div class="meta">
+          ${escapeHTML(new Date(n.created_at).toLocaleString("hi-IN"))}
+          · ${n.is_read ? "पढ़ी गई" : "नई"}
+        </div>
+
+        <div class="actions">
+          ${isChat ? `
+            <button class="chatbtn small"
+              onclick="openNotification(${Number(n.id)},${JSON.stringify(actionUrl)})">
+              💬 Chat खोलें
+            </button>
+          ` : ""}
+
+          ${n.is_read ? "" : `
+            <button class="primary small" onclick="markRead(${Number(n.id)})">
+              पढ़ लिया
+            </button>
+          `}
+
+          <button class="danger small" onclick="deleteNotification(${Number(n.id)})">
+            Delete
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function openNotification(id,url){
+  const safeUrl = getSafeActionUrl(url);
+
+  if(!safeUrl){
+    alert("यह Chat लिंक सही नहीं है।");
+    return;
+  }
+
+  const {error} = await db.from("notifications")
+    .update({is_read:true})
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    alert("Notification अपडेट नहीं हुई: " + error.message);
+    return;
+  }
+
+  window.location.href = safeUrl;
 }
 
 async function markRead(id){
@@ -125,7 +187,11 @@ async function markRead(id){
     .eq("id",id)
     .eq("user_id",currentUser.id);
 
-  if(error){alert(error.message);return;}
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   loadNotifications();
 }
 
@@ -137,7 +203,11 @@ async function deleteNotification(id){
     .eq("id",id)
     .eq("user_id",currentUser.id);
 
-  if(error){alert(error.message);return;}
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   loadNotifications();
 }
 
@@ -147,12 +217,19 @@ async function markAllRead(){
     .eq("user_id",currentUser.id)
     .eq("is_read",false);
 
-  if(error){alert(error.message);return;}
+  if(error){
+    alert(error.message);
+    return;
+  }
+
   loadNotifications();
 }
 
-document.getElementById("readAllBtn").addEventListener("click",markAllRead);
-document.getElementById("refreshBtn").addEventListener("click",loadNotifications);
+document.getElementById("readAllBtn")
+  .addEventListener("click",markAllRead);
+
+document.getElementById("refreshBtn")
+  .addEventListener("click",loadNotifications);
 
 async function init(){
   const {data,error} = await db.auth.getSession();
@@ -170,12 +247,15 @@ async function init(){
     return;
   }
 
-  loadNotifications();
+  await loadNotifications();
 }
 
 db.auth.onAuthStateChange((_event,session)=>{
   currentUser = session?.user || null;
-  if(currentUser) loadNotifications();
+
+  if(currentUser){
+    loadNotifications();
+  }
 });
 
 init();
