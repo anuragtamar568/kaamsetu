@@ -17,7 +17,7 @@ button{cursor:pointer}
 .brand{font-size:22px;font-weight:800}
 .brand span{color:#61d6a0}
 .topbar small{color:#c9d9f2}
-.container{width:min(1150px,92%);margin:35px auto}
+.container{width:min(1200px,92%);margin:35px auto}
 .login-wrap{min-height:80vh;display:grid;place-items:center;padding:25px}
 .login-card{background:#fff;width:min(420px,100%);padding:32px;border-radius:20px;box-shadow:0 15px 50px #102c5915}
 .login-icon{width:58px;height:58px;background:#eaf1ff;border-radius:17px;display:grid;place-items:center;font-size:27px}
@@ -37,14 +37,14 @@ input:focus{border-color:#1765d1}
 .dashboard{display:none}
 .welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
 .welcome h1{margin:0 0 5px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0}
 .stat{background:#fff;padding:22px;border-radius:15px;border:1px solid #e5eaf2}
 .stat span{font-size:13px;color:#64748b}
 .stat strong{display:block;font-size:30px;margin-top:8px;color:#102c59}
-.panel{background:#fff;padding:22px;border-radius:16px;border:1px solid #e5eaf2}
+.panel{background:#fff;padding:22px;border-radius:16px;border:1px solid #e5eaf2;margin-bottom:22px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .panel-head h2{font-size:19px;margin:0}
-.search{max-width:300px}
+.search{max-width:350px;margin-bottom:15px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:750px}
 th,td{text-align:left;padding:14px 11px;border-bottom:1px solid #edf0f5;font-size:13px}
@@ -58,11 +58,18 @@ td strong{color:#17243b}
 .empty{text-align:center;color:#64748b;padding:35px}
 .hidden{display:none!important}
 .footer{text-align:center;color:#8491a5;font-size:12px;padding:30px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tab-btn{background:#e8eef8;color:#34445e;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
+.tab-btn.active{background:#1765d1;color:#fff}
+.section{display:none}
+.section.active{display:block}
+.user-id{font-size:11px;color:#64748b;max-width:180px;overflow-wrap:anywhere}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){
- .stats{grid-template-columns:1fr}
- .container{margin:22px auto}
- .panel{padding:14px}
- .topbar{padding:15px 4%}
+.stats{grid-template-columns:1fr}
+.container{margin:22px auto}
+.panel{padding:14px}
+.topbar{padding:15px 4%}
 }
 </style>
 </head>
@@ -78,7 +85,6 @@ td strong{color:#17243b}
   <div class="login-icon">🔐</div>
   <h1>Admin Login</h1>
   <p class="muted">KAAMSETU के Admin Dashboard में आपका स्वागत है।</p>
-
   <form id="loginForm">
    <label>Email Address</label>
    <input id="email" type="email" placeholder="अपनी Admin Email डालें" required>
@@ -95,7 +101,7 @@ td strong{color:#17243b}
   <div class="welcome">
    <div>
     <h1>Admin Dashboard 👋</h1>
-    <div class="muted">KAAMSETU बिजनेस मैनेजमेंट</div>
+    <div class="muted">KAAMSETU Business और User Management</div>
    </div>
    <button class="btn red" id="logoutBtn">Logout ↗</button>
   </div>
@@ -104,9 +110,15 @@ td strong{color:#17243b}
    <div class="stat"><span>कुल बिजनेस</span><strong id="totalCount">0</strong></div>
    <div class="stat"><span>Pending Requests</span><strong id="pendingCount">0</strong></div>
    <div class="stat"><span>Approved Businesses</span><strong id="approvedCount">0</strong></div>
+   <div class="stat"><span>Registered Users</span><strong id="userCount">0</strong></div>
   </div>
 
-  <section class="panel">
+  <div class="tabs">
+   <button class="tab-btn active" data-tab="businessSection">🏢 Business Management</button>
+   <button class="tab-btn" data-tab="userSection">👥 User Management</button>
+  </div>
+
+  <section id="businessSection" class="section active panel">
    <div class="panel-head">
     <h2>📋 बिजनेस रजिस्ट्रेशन</h2>
     <button class="btn gray" id="refreshBtn">↻ Refresh</button>
@@ -117,14 +129,9 @@ td strong{color:#17243b}
     <table>
      <thead>
       <tr>
-       <th>बिजनेस</th>
-       <th>मालिक</th>
-       <th>कैटेगरी</th>
-       <th>शहर / पिनकोड</th>
-       <th>मोबाइल</th>
-       <th>WhatsApp अनुमति</th>
-       <th>Status</th>
-       <th>Action</th>
+       <th>बिजनेस</th><th>मालिक</th><th>कैटेगरी</th>
+       <th>शहर / पिनकोड</th><th>मोबाइल</th>
+       <th>WhatsApp अनुमति</th><th>Status</th><th>Action</th>
       </tr>
      </thead>
      <tbody id="businessRows">
@@ -133,6 +140,29 @@ td strong{color:#17243b}
     </table>
    </div>
   </section>
+
+  <section id="userSection" class="section panel">
+   <div class="panel-head">
+    <h2>👥 Registered Users</h2>
+    <button class="btn gray" id="refreshUsersBtn">↻ Users Refresh</button>
+   </div>
+   <input class="search" id="userSearchInput" placeholder="नाम, Email, मोबाइल या शहर खोजें...">
+   <div id="userMessage" class="message"></div>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>नाम</th><th>Email</th><th>मोबाइल</th>
+       <th>शहर</th><th>Registration Date</th><th>User ID</th>
+      </tr>
+     </thead>
+     <tbody id="userRows">
+      <tr><td colspan="6" class="empty">Users लोड हो रहे हैं...</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </section>
+
   <div class="footer">KAAMSETU Admin Panel · Secure Access</div>
  </div>
 </main>
@@ -140,15 +170,16 @@ td strong{color:#17243b}
 <script>
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let allBusinesses = [];
+let allUsers = [];
 
 const loginSection = document.getElementById("loginSection");
 const dashboard = document.getElementById("dashboard");
 const loginMessage = document.getElementById("loginMessage");
 const tableMessage = document.getElementById("tableMessage");
+const userMessage = document.getElementById("userMessage");
 
 function showLogin(message = "") {
  dashboard.style.display = "none";
@@ -163,13 +194,11 @@ function showDashboard() {
 
 async function verifyAdmin() {
  const { data, error } = await db.rpc("is_kaamsetu_admin");
-
  if (error || data !== true) {
   await db.auth.signOut();
   showLogin("यह अकाउंट Admin नहीं है या Admin अनुमति की जाँच नहीं हो पाई।");
   return false;
  }
-
  return true;
 }
 
@@ -178,10 +207,7 @@ async function loadBusinesses() {
  rows.innerHTML = '<tr><td colspan="8" class="empty">बिजनेस लोड हो रहे हैं...</td></tr>';
  tableMessage.textContent = "";
 
- const { data, error } = await db
-  .from("businesses")
-  .select("*")
-  .order("id", { ascending: false });
+ const { data, error } = await db.from("businesses").select("*").order("id", { ascending: false });
 
  if (error) {
   rows.innerHTML = '<tr><td colspan="8" class="empty">डेटा लोड नहीं हुआ।</td></tr>';
@@ -190,13 +216,9 @@ async function loadBusinesses() {
  }
 
  allBusinesses = data || [];
-
  document.getElementById("totalCount").textContent = allBusinesses.length;
- document.getElementById("pendingCount").textContent =
-  allBusinesses.filter(b => !b.is_approved).length;
- document.getElementById("approvedCount").textContent =
-  allBusinesses.filter(b => b.is_approved).length;
-
+ document.getElementById("pendingCount").textContent = allBusinesses.filter(b => !b.is_approved).length;
+ document.getElementById("approvedCount").textContent = allBusinesses.filter(b => b.is_approved).length;
  renderBusinesses();
 }
 
@@ -211,15 +233,11 @@ function renderBusinesses() {
  const search = document.getElementById("searchInput").value.trim().toLowerCase();
 
  const filtered = allBusinesses.filter(b => {
-  const text = [
-   b.business_name, b.owner_name, b.category, b.city,
-   b.pincode, b.phone
-  ].join(" ").toLowerCase();
+  const text = [b.business_name,b.owner_name,b.category,b.city,b.pincode,b.phone].join(" ").toLowerCase();
   return text.includes(search);
  });
 
  rows.innerHTML = "";
-
  if (!filtered.length) {
   rows.innerHTML = '<tr><td colspan="8" class="empty">कोई बिजनेस नहीं मिला।</td></tr>';
   return;
@@ -227,7 +245,6 @@ function renderBusinesses() {
 
  filtered.forEach(b => {
   const tr = document.createElement("tr");
-
   const businessCell = document.createElement("td");
   const businessName = document.createElement("strong");
   businessName.textContent = b.business_name || "बिना नाम";
@@ -259,17 +276,9 @@ function renderBusinesses() {
   actions.append(approve, remove);
   actionCell.appendChild(actions);
 
-  tr.append(
-   businessCell,
-   makeCell(b.owner_name),
-   makeCell(b.category),
+  tr.append(businessCell,makeCell(b.owner_name),makeCell(b.category),
    makeCell((b.city || "") + " / " + (b.pincode || "")),
-   makeCell(b.phone),
-   consentCell,
-   statusCell,
-   actionCell
-  );
-
+   makeCell(b.phone),consentCell,statusCell,actionCell);
   rows.appendChild(tr);
  });
 }
@@ -278,34 +287,81 @@ async function updateApproval(id, approved) {
  const action = approved ? "Approve" : "Unapprove";
  if (!confirm("क्या आप इस बिजनेस को " + action + " करना चाहते हैं?")) return;
 
- const { error } = await db
-  .from("businesses")
-  .update({ is_approved: approved })
-  .eq("id", id);
-
+ const { error } = await db.from("businesses").update({ is_approved: approved }).eq("id", id);
  if (error) {
   alert("Update नहीं हुआ: " + error.message);
   return;
  }
-
  await loadBusinesses();
 }
 
 async function deleteBusiness(id, name) {
  if (!confirm("क्या आप '" + name + "' को हमेशा के लिए Delete करना चाहते हैं?")) return;
 
- const { error } = await db
-  .from("businesses")
-  .delete()
-  .eq("id", id);
-
+ const { error } = await db.from("businesses").delete().eq("id", id);
  if (error) {
   alert("Delete नहीं हुआ: " + error.message);
   return;
  }
-
  alert("बिजनेस Delete हो गया।");
  await loadBusinesses();
+}
+
+async function loadUsers() {
+ const rows = document.getElementById("userRows");
+ rows.innerHTML = '<tr><td colspan="6" class="empty">Users लोड हो रहे हैं...</td></tr>';
+ userMessage.textContent = "";
+
+ const { data, error } = await db.rpc("get_kaamsetu_admin_users");
+
+ if (error) {
+  rows.innerHTML = '<tr><td colspan="6" class="empty">Users लोड नहीं हुए।</td></tr>';
+  userMessage.textContent = "Error: " + error.message;
+  return;
+ }
+
+ allUsers = data || [];
+ document.getElementById("userCount").textContent = allUsers.length;
+ renderUsers();
+}
+
+function renderUsers() {
+ const rows = document.getElementById("userRows");
+ const search = document.getElementById("userSearchInput").value.trim().toLowerCase();
+
+ const filtered = allUsers.filter(u => {
+  const text = [u.full_name,u.email,u.phone,u.city,u.user_id].join(" ").toLowerCase();
+  return text.includes(search);
+ });
+
+ rows.innerHTML = "";
+
+ if (!filtered.length) {
+  rows.innerHTML = '<tr><td colspan="6" class="empty">कोई User नहीं मिला।</td></tr>';
+  return;
+ }
+
+ filtered.forEach(u => {
+  const tr = document.createElement("tr");
+  tr.appendChild(makeCell(u.full_name || "नाम उपलब्ध नहीं"));
+  tr.appendChild(makeCell(u.email || "—"));
+  tr.appendChild(makeCell(u.phone || "—"));
+  tr.appendChild(makeCell(u.city || "—"));
+
+  const date = u.registered_at
+   ? new Date(u.registered_at).toLocaleString("en-IN")
+   : "—";
+  tr.appendChild(makeCell(date));
+
+  const idCell = document.createElement("td");
+  const idText = document.createElement("div");
+  idText.className = "user-id";
+  idText.textContent = u.user_id || "—";
+  idCell.appendChild(idText);
+  tr.appendChild(idCell);
+
+  rows.appendChild(tr);
+ });
 }
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
@@ -332,7 +388,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
  if (isAdmin) {
   showDashboard();
-  await loadBusinesses();
+  await Promise.all([loadBusinesses(), loadUsers()]);
  }
 
  btn.disabled = false;
@@ -345,21 +401,30 @@ document.getElementById("logoutBtn").addEventListener("click", async function() 
 });
 
 document.getElementById("refreshBtn").addEventListener("click", loadBusinesses);
+document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
 document.getElementById("searchInput").addEventListener("input", renderBusinesses);
+document.getElementById("userSearchInput").addEventListener("input", renderUsers);
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+ btn.addEventListener("click", () => {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.tab).classList.add("active");
+ });
+});
 
 async function startApp() {
  const { data: { session } } = await db.auth.getSession();
-
  if (!session) {
   showLogin();
   return;
  }
 
  const isAdmin = await verifyAdmin();
-
  if (isAdmin) {
   showDashboard();
-  await loadBusinesses();
+  await Promise.all([loadBusinesses(), loadUsers()]);
  }
 }
 
@@ -367,4 +432,3 @@ startApp();
 </script>
 </body>
 </html>
-
