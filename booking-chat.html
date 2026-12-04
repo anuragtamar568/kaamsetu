@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c59">
+<title>KAAMSETU | Booking Chat</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;font-family:'Hind Siliguri',sans-serif;color:#172b4d}
+header{background:#102c59;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
+header h2{margin:0;font-size:23px}
+header a{color:white;text-decoration:none;background:#ffffff20;padding:8px 15px;border-radius:9px}
+.container{max-width:850px;margin:25px auto;padding:0 14px}
+.chatbox{background:white;border-radius:17px;box-shadow:0 5px 25px #102c5912;overflow:hidden}
+.chathead{padding:18px 20px;background:#fff;border-bottom:1px solid #e8edf5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chathead h3{margin:0;font-size:20px}
+.chathead p{margin:3px 0 0;color:#718096;font-size:14px}
+#messages{height:430px;overflow-y:auto;padding:20px;background:#f7f9fd}
+.message{max-width:78%;padding:11px 14px;margin:10px 0;border-radius:14px;word-wrap:break-word;white-space:pre-wrap}
+.mine{background:#dceaff;margin-left:auto;border-bottom-right-radius:3px}
+.theirs{background:white;border:1px solid #e6ebf2;margin-right:auto;border-bottom-left-radius:3px}
+.msgtime{font-size:11px;color:#718096;margin-top:5px;text-align:right}
+.sender{font-size:12px;font-weight:700;color:#315b9a;margin-bottom:4px}
+.chatfoot{padding:15px;display:flex;gap:10px;border-top:1px solid #e8edf5}
+#messageInput{flex:1;min-width:0;padding:13px;border:1px solid #d9e1ee;border-radius:10px;font:inherit;outline:none}
+#messageInput:focus{border-color:#2864bd}
+button{border:0;background:#1557a6;color:white;padding:11px 19px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.refresh{background:#edf3fc;color:#174c91;padding:8px 13px}
+.info{text-align:center;color:#718096;padding:25px}
+.status{font-size:12px;color:#718096}
+.error{color:#c62828}
+@media(max-width:550px){
+ header{padding:14px}
+ header h2{font-size:20px}
+ #messages{height:65vh;padding:12px}
+ .message{max-width:90%}
+ .chatfoot{padding:10px}
+ .chatfoot button{padding:10px 13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+<h2>💬 KAAMSETU Chat</h2>
+<a href="./dashboard.html">← Dashboard</a>
+</header>
+
+<div class="container">
+<div class="chatbox">
+<div class="chathead">
+<div>
+<h3 id="chatTitle">Booking Chat</h3>
+<p id="chatSubtitle">चैट लोड हो रही है...</p>
+</div>
+<button class="refresh" onclick="loadMessages()">↻ Refresh</button>
+</div>
+
+<div id="messages">
+<div class="info">चैट लोड हो रही है...</div>
+</div>
+
+<div class="chatfoot">
+<input id="messageInput" maxlength="2000" placeholder="अपना मैसेज लिखें..." autocomplete="off">
+<button id="sendBtn" onclick="sendMessage()">भेजें ➤</button>
+</div>
+</div>
+<p id="status" class="status" style="text-align:center;margin-top:12px"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const params = new URLSearchParams(location.search);
+const bookingId = params.get("booking_id");
+
+let currentUser = null;
+let chatInfo = null;
+let loading = false;
+let lastMessageId = 0;
+
+const messagesBox = document.getElementById("messages");
+const input = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+const statusBox = document.getElementById("status");
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function showStatus(message,isError=false){
+ statusBox.textContent=message;
+ statusBox.className=isError?"status error":"status";
+}
+
+function formatDate(value){
+ return new Date(value).toLocaleString("hi-IN",{
+  day:"2-digit",month:"short",year:"numeric",
+  hour:"2-digit",minute:"2-digit"
+ });
+}
+
+async function initialize(){
+ try{
+  if(!bookingId || !/^\d+$/.test(bookingId)){
+   messagesBox.innerHTML='<div class="info">Booking ID नहीं मिला।</div>';
+   return;
+  }
+
+  const {data:{session},error:sessionError}=await db.auth.getSession();
+
+  if(sessionError) throw sessionError;
+
+  if(!session){
+   messagesBox.innerHTML='<div class="info">पहले Login करें। <br><br><a href="./account.html">Login / Signup</a></div>';
+   input.disabled=true;
+   sendBtn.disabled=true;
+   return;
+  }
+
+  currentUser=session.user;
+
+  const {data,error}=await db.rpc("get_booking_chat_info",{
+   p_booking_id:Number(bookingId)
+  });
+
+  if(error) throw error;
+
+  chatInfo=data;
+
+  document.getElementById("chatTitle").textContent=chatInfo.other_user_name || "Chat";
+  document.getElementById("chatSubtitle").textContent=
+   "📋 Booking #"+bookingId+" • "+(chatInfo.service_name || "")+
+   " • "+(chatInfo.business_name || "");
+
+  await loadMessages();
+  showStatus("चैट तैयार है। आप मैसेज भेज सकते हैं।");
+
+ }catch(error){
+  messagesBox.innerHTML='<div class="info error">'+escapeHTML(error.message)+'</div>';
+  showStatus(error.message,true);
+ }
+}
+
+async function loadMessages(){
+ if(!currentUser || !chatInfo || loading) return;
+
+ loading=true;
+
+ try{
+  const {data,error}=await db
+   .from("booking_messages")
+   .select("*")
+   .eq("booking_id",Number(bookingId))
+   .order("created_at",{ascending:true});
+
+  if(error) throw error;
+
+  const wasAtBottom=
+   messagesBox.scrollHeight-messagesBox.scrollTop-messagesBox.clientHeight<100;
+
+  if(!data.length){
+   messagesBox.innerHTML='<div class="info">अभी कोई मैसेज नहीं है।<br>बातचीत शुरू करें 👋</div>';
+  }else{
+   messagesBox.innerHTML=data.map(msg=>{
+    const mine=msg.sender_id===currentUser.id;
+    return `
+     <div class="message ${mine?"mine":"theirs"}">
+      ${mine?"":'<div class="sender">'+escapeHTML(chatInfo.other_user_name)+'</div>'}
+      <div>${escapeHTML(msg.message)}</div>
+      <div class="msgtime">${escapeHTML(formatDate(msg.created_at))}${mine?(msg.is_read?" · ✓✓":" · ✓"):""}</div>
+     </div>`;
+   }).join("");
+  }
+
+  if(wasAtBottom || data.length){
+   messagesBox.scrollTop=messagesBox.scrollHeight;
+  }
+
+  const {error:readError}=await db.rpc("mark_booking_messages_read",{
+   p_booking_id:Number(bookingId)
+  });
+
+  if(readError) console.warn("Read status:",readError.message);
+
+  if(data.length) lastMessageId=data[data.length-1].id;
+
+ }catch(error){
+  showStatus("मैसेज लोड नहीं हुए: "+error.message,true);
+ }finally{
+  loading=false;
+ }
+}
+
+async function sendMessage(){
+ const message=input.value.trim();
+
+ if(!message) return;
+ if(!currentUser || !chatInfo) return;
+
+ sendBtn.disabled=true;
+
+ try{
+  const {error}=await db.from("booking_messages").insert({
+   booking_id:Number(bookingId),
+   sender_id:currentUser.id,
+   receiver_id:chatInfo.other_user_id,
+   message:message
+  });
+
+  if(error) throw error;
+
+  input.value="";
+  await loadMessages();
+  showStatus("मैसेज भेज दिया गया ✓");
+
+ }catch(error){
+  showStatus("मैसेज नहीं भेजा गया: "+error.message,true);
+ }finally{
+  sendBtn.disabled=false;
+  input.focus();
+ }
+}
+
+input.addEventListener("keydown",function(event){
+ if(event.key==="Enter"){
+  event.preventDefault();
+  sendMessage();
+ }
+});
+
+initialize();
+
+setInterval(function(){
+ if(currentUser && chatInfo) loadMessages();
+},5000);
+</script>
+</body>
+</html>
