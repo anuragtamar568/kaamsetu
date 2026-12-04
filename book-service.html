@@ -28,6 +28,7 @@ h1{font-size:29px;color:#102c59;margin:0}
 .btn:disabled{opacity:.6;cursor:wait}
 .primary{background:linear-gradient(90deg,#123d70,#087e91);color:#fff}
 .gray{background:#edf1f7;color:#34445e}
+.danger{background:#fff0f0;color:#b42323}
 .full{width:100%}
 label{display:block;font-weight:600;margin-bottom:6px}
 input,select,textarea{width:100%;padding:12px;border:1px solid #d7dfeb;border-radius:10px;font:15px 'Hind Siliguri';outline:none;background:white}
@@ -53,7 +54,7 @@ textarea{min-height:75px;resize:vertical}
 <body>
 <header>
  <div class="logo">⚡ KAAM<span>SETU</span></div>
- <a href="./index.html">← मुख्य वेबसाइट</a>
+ <a href="./dashboard.html">← Dashboard</a>
 </header>
 
 <main class="container">
@@ -105,7 +106,7 @@ textarea{min-height:75px;resize:vertical}
 
  <section class="panel">
   <h2>📋 मेरी Bookings</h2>
-  <div class="muted" style="margin-bottom:15px">आपकी सभी Bookings और उनका Status यहाँ दिखाई देगा।</div>
+  <div class="muted" style="margin-bottom:15px">अपनी सभी Bookings और उनका Status यहाँ देखें। Pending Booking को Cancel भी कर सकते हैं।</div>
   <div id="myBookings">
    <div class="empty">Bookings लोड हो रही हैं...</div>
   </div>
@@ -134,14 +135,17 @@ function escapeText(value){
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  })[char]);
 }
+
 function showMessage(element,text,type){
  element.textContent=text;
  element.className="message "+type;
 }
+
 function hideMessage(element){
  element.textContent="";
  element.className="message";
 }
+
 function todayLocal(){
  const d=new Date();
  const offset=d.getTimezoneOffset()*60000;
@@ -180,7 +184,6 @@ async function loadAvailableServices(){
 
  businessesById={};
  (businesses||[]).forEach(b=>businessesById[b.id]=b);
-
  availableServices=serviceRows.filter(s=>businessesById[s.business_id]);
 
  if(!availableServices.length){
@@ -192,11 +195,10 @@ async function loadAvailableServices(){
 
  availableServices.forEach(service=>{
   const business=businessesById[service.business_id];
-  const option=new Option(
+  selectedService.add(new Option(
    service.service_name+" — "+business.business_name+" (₹"+service.price+")",
    service.id
-  );
-  selectedService.add(option);
+  ));
  });
 
  servicesList.innerHTML="";
@@ -249,6 +251,11 @@ async function loadMyBookings(){
   db.from("businesses").select("id,business_name").in("id",businessIds)
  ]);
 
+ if(serviceResult.error || businessResult.error){
+  box.innerHTML='<div class="empty">Booking की अतिरिक्त जानकारी लोड नहीं हुई।</div>';
+  return;
+ }
+
  const serviceMap={};
  (serviceResult.data||[]).forEach(s=>serviceMap[s.id]=s);
  const businessMap={};
@@ -267,6 +274,11 @@ async function loadMyBookings(){
   const status=booking.status||"pending";
   const card=document.createElement("article");
   card.className="booking";
+
+  const cancelButton=status==="pending"
+   ? `<button class="btn danger cancel-booking" data-id="${Number(booking.id)}">✕ Booking Cancel करें</button>`
+   : "";
+
   card.innerHTML=`
    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
     <h3>${escapeText(serviceMap[booking.service_id]?.service_name||"Service")}</h3>
@@ -277,9 +289,45 @@ async function loadMyBookings(){
    <p>🕒 समय: <b>${escapeText(String(booking.booking_time).slice(0,5))}</b></p>
    <p class="muted">Booking ID: #${escapeText(booking.id)}</p>
    ${booking.notes?'<p>जानकारी: '+escapeText(booking.notes)+'</p>':""}
+   ${cancelButton}
   `;
+
+  const cancelBtn=card.querySelector(".cancel-booking");
+  if(cancelBtn){
+   cancelBtn.addEventListener("click",()=>cancelBooking(booking.id,cancelBtn));
+  }
   box.appendChild(card);
  });
+}
+
+async function cancelBooking(id,button){
+ if(!confirm("क्या आप यह Booking Cancel करना चाहते हैं?"))return;
+
+ button.disabled=true;
+ button.textContent="Cancel हो रही है...";
+
+ const {data,error}=await db.from("service_bookings")
+  .update({status:"cancelled"})
+  .eq("id",id)
+  .eq("customer_id",currentUser.id)
+  .eq("status","pending")
+  .select("id");
+
+ if(error){
+  alert("Booking Cancel नहीं हुई: "+error.message);
+  button.disabled=false;
+  button.textContent="✕ Booking Cancel करें";
+  return;
+ }
+
+ if(!data || data.length===0){
+  alert("यह Booking अब Pending नहीं है या Cancel नहीं की जा सकती। Refresh करके दोबारा देखें।");
+  await loadMyBookings();
+  return;
+ }
+
+ alert("आपकी Booking सफलतापूर्वक Cancel हो गई है।");
+ await loadMyBookings();
 }
 
 document.getElementById("bookingDate").min=todayLocal();
@@ -311,6 +359,7 @@ document.getElementById("bookingForm").addEventListener("submit",async event=>{
   showMessage(bookingMessage,"कृपया 10 अंकों का सही मोबाइल नंबर लिखें।","error");
   return;
  }
+
  if(bookingDate<todayLocal()){
   showMessage(bookingMessage,"पुरानी तारीख की Booking नहीं हो सकती।","error");
   return;
@@ -342,6 +391,7 @@ document.getElementById("bookingForm").addEventListener("submit",async event=>{
   document.getElementById("bookingDate").min=todayLocal();
   await loadMyBookings();
  }
+
  submitBtn.disabled=false;
  submitBtn.textContent="Booking Confirm करें";
 });
@@ -350,6 +400,7 @@ document.getElementById("refreshBookings").addEventListener("click",loadMyBookin
 
 async function start(){
  const {data,error}=await db.auth.getSession();
+
  if(error||!data.session){
   document.body.innerHTML=`
    <div style="max-width:500px;margin:100px auto;padding:25px;text-align:center;font-family:sans-serif">
@@ -359,9 +410,11 @@ async function start(){
    </div>`;
   return;
  }
+
  currentUser=data.session.user;
  await Promise.all([loadAvailableServices(),loadMyBookings()]);
 }
+
 start();
 </script>
 </body>
