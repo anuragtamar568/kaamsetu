@@ -33,6 +33,7 @@ button{border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font-weight:b
 .confirm{background:#16834a;color:white}
 .reject{background:#d93636;color:white}
 .complete{background:#1769aa;color:white}
+.chat{background:#e7f0ff;color:#174f9c}
 .empty,.message{background:white;padding:25px;text-align:center;border-radius:12px}
 .small{color:#63738c;font-size:13px}
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.info{grid-template-columns:1fr}}
@@ -182,6 +183,12 @@ async function loadBookings(){
         <button class="reject" onclick="changeStatus(${Number(b.id)},'rejected')">Reject</button>`;
     }
 
+    const chatButton = `
+      <a class="chat" style="text-decoration:none;border-radius:8px;padding:10px 15px;font-weight:bold;display:inline-block"
+         href="./booking-chat.html?booking_id=${encodeURIComponent(b.id)}">
+         💬 ग्राहक से Chat
+      </a>`;
+
     return `
       <div class="booking">
         <h3>📋 Booking #${safe(b.id)}</h3>
@@ -195,7 +202,7 @@ async function loadBookings(){
           <div><b>समय:</b><br>${safe(time)}</div>
         </div>
         ${b.notes ? `<p><b>ग्राहक का मैसेज:</b> ${safe(b.notes)}</p>` : ""}
-        <div class="actions">${buttons}</div>
+        <div class="actions">${chatButton}${buttons}</div>
       </div>`;
   }).join("");
 }
