@@ -66,13 +66,40 @@ td strong{color:#17243b}
 .tab-btn.active{background:#1765d1;color:#fff}
 .section{display:none}
 .section.active{display:block}
-.user-id{font-size:11px;color:#64748b;max-width:180px;overflow-wrap:anywhere}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* User details modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:#10213bb8;z-index:1000;padding:20px;overflow-y:auto}
+.modal-overlay.show{display:flex;align-items:flex-start;justify-content:center}
+.modal-card{background:#fff;width:min(850px,100%);margin:auto;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0003}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #edf0f5;padding-bottom:15px}
+.modal-head h2{margin:0;font-size:21px}
+.close-btn{border:0;background:#f0f3f8;border-radius:9px;padding:9px 13px;font-size:18px}
+.detail-section{margin-top:22px}
+.detail-section h3{font-size:16px;margin:0 0 12px;color:#102c59}
+.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.detail-item{background:#f7f9fd;border:1px solid #e8edf5;padding:13px;border-radius:11px;min-width:0}
+.detail-item small{display:block;color:#64748b;margin-bottom:5px}
+.detail-item strong{font-size:13px;overflow-wrap:anywhere}
+.activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.activity-card{background:#edf4ff;padding:17px;border-radius:12px}
+.activity-card span{font-size:12px;color:#64748b}
+.activity-card strong{display:block;font-size:25px;color:#102c59;margin-top:6px}
+.detail-list{display:grid;gap:10px}
+.detail-row{border:1px solid #e8edf5;border-radius:11px;padding:13px;background:#fff}
+.detail-row strong{display:block;font-size:14px;margin-bottom:5px}
+.detail-row p{font-size:13px;color:#64748b;margin:4px 0;line-height:1.6;overflow-wrap:anywhere}
+.detail-empty{background:#f7f9fd;border-radius:10px;padding:18px;color:#64748b;font-size:13px}
+@media(max-width:800px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .activity-grid{grid-template-columns:1fr}
+}
 @media(max-width:650px){
-.stats{grid-template-columns:1fr}
-.container{margin:22px auto}
-.panel{padding:14px}
-.topbar{padding:15px 4%}
+ .stats{grid-template-columns:1fr}
+ .container{margin:22px auto}
+ .panel{padding:14px}
+ .topbar{padding:15px 4%}
+ .profile-grid{grid-template-columns:1fr}
+ .modal-card{padding:16px}
 }
 </style>
 </head>
@@ -171,6 +198,19 @@ td strong{color:#17243b}
  </div>
 </main>
 
+<!-- User Details Modal -->
+<div id="userDetailsModal" class="modal-overlay">
+ <div class="modal-card">
+  <div class="modal-head">
+   <h2>👤 User Details</h2>
+   <button class="close-btn" id="closeDetailsBtn" aria-label="Close">✕</button>
+  </div>
+  <div id="detailsContent">
+   <div class="detail-empty">User Details लोड हो रही हैं...</div>
+  </div>
+ </div>
+</div>
+
 <script>
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
@@ -179,6 +219,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let allBusinesses = [];
 let allUsers = [];
 let userStatuses = {};
+let currentUserId = null;
 
 const loginSection = document.getElementById("loginSection");
 const dashboard = document.getElementById("dashboard");
@@ -207,6 +248,12 @@ async function verifyAdmin() {
  return true;
 }
 
+function makeCell(value) {
+ const td = document.createElement("td");
+ td.textContent = value == null || value === "" ? "—" : String(value);
+ return td;
+}
+
 async function loadBusinesses() {
  const rows = document.getElementById("businessRows");
  rows.innerHTML = '<tr><td colspan="8" class="empty">बिजनेस लोड हो रहे हैं...</td></tr>';
@@ -225,12 +272,6 @@ async function loadBusinesses() {
  document.getElementById("pendingCount").textContent = allBusinesses.filter(b => !b.is_approved).length;
  document.getElementById("approvedCount").textContent = allBusinesses.filter(b => b.is_approved).length;
  renderBusinesses();
-}
-
-function makeCell(value) {
- const td = document.createElement("td");
- td.textContent = value == null || value === "" ? "—" : String(value);
- return td;
 }
 
 function renderBusinesses() {
@@ -380,6 +421,152 @@ async function toggleUserAccess(userId, email) {
  }
 }
 
+/* Safe text display helpers */
+function addDetailItem(parent, label, value) {
+ const box = document.createElement("div");
+ box.className = "detail-item";
+ const small = document.createElement("small");
+ small.textContent = label;
+ const strong = document.createElement("strong");
+ strong.textContent = value === null || value === undefined || value === "" ? "—" : String(value);
+ box.append(small, strong);
+ parent.appendChild(box);
+}
+
+function formatDate(value) {
+ if (!value) return "—";
+ const date = new Date(value);
+ return isNaN(date.getTime()) ? "—" : date.toLocaleString("en-IN");
+}
+
+function addSectionTitle(parent, title) {
+ const section = document.createElement("section");
+ section.className = "detail-section";
+ const heading = document.createElement("h3");
+ heading.textContent = title;
+ section.appendChild(heading);
+ parent.appendChild(section);
+ return section;
+}
+
+function addEmpty(parent, message) {
+ const empty = document.createElement("div");
+ empty.className = "detail-empty";
+ empty.textContent = message;
+ parent.appendChild(empty);
+}
+
+async function viewUserDetails(userId) {
+ const modal = document.getElementById("userDetailsModal");
+ const content = document.getElementById("detailsContent");
+
+ modal.classList.add("show");
+ document.body.style.overflow = "hidden";
+ content.innerHTML = '<div class="detail-empty">User Details लोड हो रही हैं...</div>';
+
+ const { data, error } = await db.rpc("get_kaamsetu_user_details", {
+  p_user_id: userId
+ });
+
+ if (error) {
+  content.innerHTML = "";
+  addEmpty(content, "Details लोड नहीं हुईं: " + error.message);
+  return;
+ }
+
+ if (!data || !data.user) {
+  content.innerHTML = "";
+  addEmpty(content, "इस User की जानकारी नहीं मिली।");
+  return;
+ }
+
+ const user = data.user;
+ content.innerHTML = "";
+
+ const profile = addSectionTitle(content, "👤 Profile Information");
+ const profileGrid = document.createElement("div");
+ profileGrid.className = "profile-grid";
+ addDetailItem(profileGrid, "नाम", user.name || "नाम उपलब्ध नहीं");
+ addDetailItem(profileGrid, "Email", user.email);
+ addDetailItem(profileGrid, "मोबाइल", user.phone);
+ addDetailItem(profileGrid, "शहर", user.city);
+ addDetailItem(profileGrid, "Registration Date", formatDate(user.registered_at));
+ addDetailItem(profileGrid, "Last Login", formatDate(user.last_login));
+ profile.appendChild(profileGrid);
+
+ const activity = data.activity || {};
+ const activitySection = addSectionTitle(content, "📊 User Activity");
+ const activityGrid = document.createElement("div");
+ activityGrid.className = "activity-grid";
+
+ [
+  ["Business Views", activity.business_views || 0],
+  ["WhatsApp Clicks", activity.whatsapp_clicks || 0],
+  ["Notifications", activity.notifications || 0]
+ ].forEach(([label, value]) => {
+  const card = document.createElement("div");
+  card.className = "activity-card";
+  const span = document.createElement("span");
+  span.textContent = label;
+  const strong = document.createElement("strong");
+  strong.textContent = value;
+  card.append(span, strong);
+  activityGrid.appendChild(card);
+ });
+ activitySection.appendChild(activityGrid);
+
+ const businessSection = addSectionTitle(content, "🏢 Registered Businesses");
+ const businesses = Array.isArray(data.businesses) ? data.businesses : [];
+
+ if (!businesses.length) {
+  addEmpty(businessSection, "इस User ने अभी कोई Business Register नहीं किया है।");
+ } else {
+  const list = document.createElement("div");
+  list.className = "detail-list";
+  businesses.forEach(b => {
+   const row = document.createElement("div");
+   row.className = "detail-row";
+   const title = document.createElement("strong");
+   title.textContent = b.name || "बिना नाम";
+   const p1 = document.createElement("p");
+   p1.textContent = "Category: " + (b.category || "—") + " | City: " + (b.city || "—");
+   const p2 = document.createElement("p");
+   p2.textContent = "Status: " + (b.approved ? "Approved" : "Pending");
+   row.append(title, p1, p2);
+   list.appendChild(row);
+  });
+  businessSection.appendChild(list);
+ }
+
+ const reviewSection = addSectionTitle(content, "⭐ User Reviews");
+ const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+
+ if (!reviews.length) {
+  addEmpty(reviewSection, "इस User ने अभी कोई Review नहीं दिया है।");
+ } else {
+  const list = document.createElement("div");
+  list.className = "detail-list";
+  reviews.forEach(r => {
+   const row = document.createElement("div");
+   row.className = "detail-row";
+   const title = document.createElement("strong");
+   title.textContent = (r.business || "Business") + " · " + (r.rating || 0) + " / 5 ⭐";
+   const review = document.createElement("p");
+   review.textContent = r.review || "";
+   const date = document.createElement("p");
+   date.textContent = "Date: " + formatDate(r.date);
+   row.append(title, review, date);
+   list.appendChild(row);
+  });
+  reviewSection.appendChild(list);
+ }
+}
+
+function closeUserDetails() {
+ document.getElementById("userDetailsModal").classList.remove("show");
+ document.body.style.overflow = "";
+}
+
 function renderUsers() {
  const rows = document.getElementById("userRows");
  const search = document.getElementById("userSearchInput").value.trim().toLowerCase();
@@ -420,22 +607,33 @@ function renderUsers() {
   tr.appendChild(statusCell);
 
   const actionCell = document.createElement("td");
-  const button = document.createElement("button");
-  button.className = "btn " + (status === "blocked" ? "green" : "orange");
-  button.textContent =
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const detailsButton = document.createElement("button");
+  detailsButton.className = "btn blue";
+  detailsButton.textContent = "View Details";
+  detailsButton.addEventListener("click", () => viewUserDetails(u.user_id));
+
+  const accessButton = document.createElement("button");
+  accessButton.className = "btn " + (status === "blocked" ? "green" : "orange");
+  accessButton.textContent =
    status === "blocked" ? "Unblock" :
    status === "active" ? "Block" : "Checking...";
-  button.disabled = status === "unknown" || u.user_id === currentUserId;
-  if (u.user_id === currentUserId) button.textContent = "Your Admin Account";
-  button.addEventListener("click", () => toggleUserAccess(u.user_id, u.email || "इस User"));
-  actionCell.appendChild(button);
-  tr.appendChild(actionCell);
+  accessButton.disabled = status === "unknown" || u.user_id === currentUserId;
 
+  if (u.user_id === currentUserId) {
+   accessButton.textContent = "Your Admin Account";
+  }
+
+  accessButton.addEventListener("click", () => toggleUserAccess(u.user_id, u.email || "इस User"));
+
+  actions.append(detailsButton, accessButton);
+  actionCell.appendChild(actions);
+  tr.appendChild(actionCell);
   rows.appendChild(tr);
  });
 }
-
-let currentUserId = null;
 
 document.getElementById("loginForm").addEventListener("submit", async function(e) {
  e.preventDefault();
@@ -472,6 +670,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 document.getElementById("logoutBtn").addEventListener("click", async function() {
  await db.auth.signOut();
  currentUserId = null;
+ closeUserDetails();
  showLogin("आप Logout हो गए हैं।");
 });
 
@@ -479,6 +678,15 @@ document.getElementById("refreshBtn").addEventListener("click", loadBusinesses);
 document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
 document.getElementById("searchInput").addEventListener("input", renderBusinesses);
 document.getElementById("userSearchInput").addEventListener("input", renderUsers);
+document.getElementById("closeDetailsBtn").addEventListener("click", closeUserDetails);
+
+document.getElementById("userDetailsModal").addEventListener("click", function(e) {
+ if (e.target === this) closeUserDetails();
+});
+
+document.addEventListener("keydown", function(e) {
+ if (e.key === "Escape") closeUserDetails();
+});
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
  btn.addEventListener("click", () => {
