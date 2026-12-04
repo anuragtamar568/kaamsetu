@@ -67,7 +67,7 @@ td strong{color:#17243b}
 .section{display:none}
 .section.active{display:block}
 
-/* User details modal */
+/* User Details Modal */
 .modal-overlay{display:none;position:fixed;inset:0;background:#10213bb8;z-index:1000;padding:20px;overflow-y:auto}
 .modal-overlay.show{display:flex;align-items:flex-start;justify-content:center}
 .modal-card{background:#fff;width:min(850px,100%);margin:auto;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0003}
@@ -456,6 +456,7 @@ function addEmpty(parent, message) {
  parent.appendChild(empty);
 }
 
+/* User Details + Activity Log */
 async function viewUserDetails(userId) {
  const modal = document.getElementById("userDetailsModal");
  const content = document.getElementById("detailsContent");
@@ -483,17 +484,21 @@ async function viewUserDetails(userId) {
  const user = data.user;
  content.innerHTML = "";
 
+ /* Profile */
  const profile = addSectionTitle(content, "👤 Profile Information");
  const profileGrid = document.createElement("div");
  profileGrid.className = "profile-grid";
+
  addDetailItem(profileGrid, "नाम", user.name || "नाम उपलब्ध नहीं");
  addDetailItem(profileGrid, "Email", user.email);
  addDetailItem(profileGrid, "मोबाइल", user.phone);
  addDetailItem(profileGrid, "शहर", user.city);
  addDetailItem(profileGrid, "Registration Date", formatDate(user.registered_at));
  addDetailItem(profileGrid, "Last Login", formatDate(user.last_login));
+
  profile.appendChild(profileGrid);
 
+ /* Existing activity summary */
  const activity = data.activity || {};
  const activitySection = addSectionTitle(content, "📊 User Activity");
  const activityGrid = document.createElement("div");
@@ -506,15 +511,62 @@ async function viewUserDetails(userId) {
  ].forEach(([label, value]) => {
   const card = document.createElement("div");
   card.className = "activity-card";
+
   const span = document.createElement("span");
   span.textContent = label;
+
   const strong = document.createElement("strong");
   strong.textContent = value;
+
   card.append(span, strong);
   activityGrid.appendChild(card);
  });
+
  activitySection.appendChild(activityGrid);
 
+ /* NEW: Activity Log */
+ const logSection = addSectionTitle(content, "🕒 User Activity Log");
+ addEmpty(logSection, "Activity Log लोड हो रही है...");
+
+ const { data: logs, error: logError } = await db.rpc(
+  "get_kaamsetu_user_activity",
+  { p_user_id: userId }
+ );
+
+ logSection.innerHTML = "";
+ const logHeading = document.createElement("h3");
+ logHeading.textContent = "🕒 User Activity Log";
+ logSection.appendChild(logHeading);
+
+ if (logError) {
+  addEmpty(logSection, "Activity Log लोड नहीं हुई: " + logError.message);
+ } else if (!Array.isArray(logs) || logs.length === 0) {
+  addEmpty(logSection, "अभी इस User की कोई Activity Log उपलब्ध नहीं है।");
+ } else {
+  const logList = document.createElement("div");
+  logList.className = "detail-list";
+
+  logs.forEach(log => {
+   const row = document.createElement("div");
+   row.className = "detail-row";
+
+   const title = document.createElement("strong");
+   title.textContent = log.activity_type || "Activity";
+
+   const detail = document.createElement("p");
+   detail.textContent = log.activity_details || "कोई अतिरिक्त जानकारी नहीं";
+
+   const date = document.createElement("p");
+   date.textContent = "Date: " + formatDate(log.created_at);
+
+   row.append(title, detail, date);
+   logList.appendChild(row);
+  });
+
+  logSection.appendChild(logList);
+ }
+
+ /* Registered Businesses */
  const businessSection = addSectionTitle(content, "🏢 Registered Businesses");
  const businesses = Array.isArray(data.businesses) ? data.businesses : [];
 
@@ -523,21 +575,28 @@ async function viewUserDetails(userId) {
  } else {
   const list = document.createElement("div");
   list.className = "detail-list";
+
   businesses.forEach(b => {
    const row = document.createElement("div");
    row.className = "detail-row";
+
    const title = document.createElement("strong");
    title.textContent = b.name || "बिना नाम";
+
    const p1 = document.createElement("p");
    p1.textContent = "Category: " + (b.category || "—") + " | City: " + (b.city || "—");
+
    const p2 = document.createElement("p");
    p2.textContent = "Status: " + (b.approved ? "Approved" : "Pending");
+
    row.append(title, p1, p2);
    list.appendChild(row);
   });
+
   businessSection.appendChild(list);
  }
 
+ /* User Reviews */
  const reviewSection = addSectionTitle(content, "⭐ User Reviews");
  const reviews = Array.isArray(data.reviews) ? data.reviews : [];
 
@@ -546,18 +605,24 @@ async function viewUserDetails(userId) {
  } else {
   const list = document.createElement("div");
   list.className = "detail-list";
+
   reviews.forEach(r => {
    const row = document.createElement("div");
    row.className = "detail-row";
+
    const title = document.createElement("strong");
    title.textContent = (r.business || "Business") + " · " + (r.rating || 0) + " / 5 ⭐";
+
    const review = document.createElement("p");
    review.textContent = r.review || "";
+
    const date = document.createElement("p");
    date.textContent = "Date: " + formatDate(r.date);
+
    row.append(title, review, date);
    list.appendChild(row);
   });
+
   reviewSection.appendChild(list);
  }
 }
