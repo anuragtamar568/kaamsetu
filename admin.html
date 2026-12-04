@@ -28,7 +28,6 @@ input{width:100%;padding:13px;border:1px solid #dce3ee;border-radius:10px;outlin
 input:focus{border-color:#1765d1}
 .btn{border:0;border-radius:10px;padding:12px 17px;font-weight:700}
 .blue{background:#1765d1;color:#fff}
-.blue:hover{background:#1052b3}
 .green{background:#e5f8ed;color:#087d43}
 .red{background:#fff0f0;color:#c62828}
 .gray{background:#edf1f7;color:#34445e}
@@ -50,7 +49,6 @@ input:focus{border-color:#1765d1}
 table{width:100%;border-collapse:collapse;min-width:750px}
 th,td{text-align:left;padding:14px 11px;border-bottom:1px solid #edf0f5;font-size:13px}
 th{color:#64748b;background:#f8faff}
-td strong{color:#17243b}
 .pill{display:inline-block;padding:6px 9px;border-radius:30px;font-size:11px;font-weight:700}
 .pending{background:#fff4d8;color:#9a6500}
 .approved{background:#e3f8ec;color:#087d43}
@@ -66,8 +64,6 @@ td strong{color:#17243b}
 .tab-btn.active{background:#1765d1;color:#fff}
 .section{display:none}
 .section.active{display:block}
-
-/* User Details Modal */
 .modal-overlay{display:none;position:fixed;inset:0;background:#10213bb8;z-index:1000;padding:20px;overflow-y:auto}
 .modal-overlay.show{display:flex;align-items:flex-start;justify-content:center}
 .modal-card{background:#fff;width:min(850px,100%);margin:auto;border-radius:18px;padding:24px;box-shadow:0 20px 70px #0003}
@@ -89,22 +85,11 @@ td strong{color:#17243b}
 .detail-row strong{display:block;font-size:14px;margin-bottom:5px}
 .detail-row p{font-size:13px;color:#64748b;margin:4px 0;line-height:1.6;overflow-wrap:anywhere}
 .detail-empty{background:#f7f9fd;border-radius:10px;padding:18px;color:#64748b;font-size:13px}
-@media(max-width:800px){
- .stats{grid-template-columns:repeat(2,1fr)}
- .activity-grid{grid-template-columns:1fr}
-}
-@media(max-width:650px){
- .stats{grid-template-columns:1fr}
- .container{margin:22px auto}
- .panel{padding:14px}
- .topbar{padding:15px 4%}
- .profile-grid{grid-template-columns:1fr}
- .modal-card{padding:16px}
-}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.activity-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.container{margin:22px auto}.panel{padding:14px}.topbar{padding:15px 4%}.profile-grid{grid-template-columns:1fr}.modal-card{padding:16px}}
 </style>
 </head>
 <body>
-
 <header class="topbar">
  <div class="brand">⚡ KAAM<span>SETU</span></div>
  <small>Admin Control Panel</small>
@@ -157,16 +142,11 @@ td strong{color:#17243b}
    <div id="tableMessage" class="message"></div>
    <div class="table-wrap">
     <table>
-     <thead>
-      <tr>
-       <th>बिजनेस</th><th>मालिक</th><th>कैटेगरी</th>
-       <th>शहर / पिनकोड</th><th>मोबाइल</th>
-       <th>WhatsApp अनुमति</th><th>Status</th><th>Action</th>
-      </tr>
-     </thead>
-     <tbody id="businessRows">
-      <tr><td colspan="8" class="empty">डेटा लोड हो रहा है...</td></tr>
-     </tbody>
+     <thead><tr>
+      <th>बिजनेस</th><th>मालिक</th><th>कैटेगरी</th><th>शहर / पिनकोड</th>
+      <th>मोबाइल</th><th>WhatsApp अनुमति</th><th>Status</th><th>Action</th>
+     </tr></thead>
+     <tbody id="businessRows"><tr><td colspan="8" class="empty">डेटा लोड हो रहा है...</td></tr></tbody>
     </table>
    </div>
   </section>
@@ -180,34 +160,25 @@ td strong{color:#17243b}
    <div id="userMessage" class="message"></div>
    <div class="table-wrap">
     <table>
-     <thead>
-      <tr>
-       <th>नाम</th><th>Email</th><th>मोबाइल</th>
-       <th>शहर</th><th>Registration Date</th>
-       <th>Account Status</th><th>Action</th>
-      </tr>
-     </thead>
-     <tbody id="userRows">
-      <tr><td colspan="7" class="empty">Users लोड हो रहे हैं...</td></tr>
-     </tbody>
+     <thead><tr>
+      <th>नाम</th><th>Email</th><th>मोबाइल</th><th>शहर</th>
+      <th>Registration Date</th><th>Account Status</th><th>Action</th>
+     </tr></thead>
+     <tbody id="userRows"><tr><td colspan="7" class="empty">Users लोड हो रहे हैं...</td></tr></tbody>
     </table>
    </div>
   </section>
-
   <div class="footer">KAAMSETU Admin Panel · Secure Access</div>
  </div>
 </main>
 
-<!-- User Details Modal -->
 <div id="userDetailsModal" class="modal-overlay">
  <div class="modal-card">
   <div class="modal-head">
    <h2>👤 User Details</h2>
-   <button class="close-btn" id="closeDetailsBtn" aria-label="Close">✕</button>
+   <button class="close-btn" id="closeDetailsBtn">✕</button>
   </div>
-  <div id="detailsContent">
-   <div class="detail-empty">User Details लोड हो रही हैं...</div>
-  </div>
+  <div id="detailsContent"><div class="detail-empty">User Details लोड हो रही हैं...</div></div>
  </div>
 </div>
 
@@ -232,12 +203,10 @@ function showLogin(message = "") {
  loginSection.style.display = "grid";
  loginMessage.textContent = message;
 }
-
 function showDashboard() {
  loginSection.style.display = "none";
  dashboard.style.display = "block";
 }
-
 async function verifyAdmin() {
  const { data, error } = await db.rpc("is_kaamsetu_admin");
  if (error || data !== true) {
@@ -247,48 +216,38 @@ async function verifyAdmin() {
  }
  return true;
 }
-
 function makeCell(value) {
  const td = document.createElement("td");
  td.textContent = value == null || value === "" ? "—" : String(value);
  return td;
 }
-
 async function loadBusinesses() {
  const rows = document.getElementById("businessRows");
  rows.innerHTML = '<tr><td colspan="8" class="empty">बिजनेस लोड हो रहे हैं...</td></tr>';
  tableMessage.textContent = "";
-
- const { data, error } = await db.from("businesses").select("*").order("id", { ascending: false });
-
+ const { data, error } = await db.from("businesses").select("*").order("id", {ascending:false});
  if (error) {
   rows.innerHTML = '<tr><td colspan="8" class="empty">डेटा लोड नहीं हुआ।</td></tr>';
   tableMessage.textContent = "Error: " + error.message;
   return;
  }
-
  allBusinesses = data || [];
  document.getElementById("totalCount").textContent = allBusinesses.length;
- document.getElementById("pendingCount").textContent = allBusinesses.filter(b => !b.is_approved).length;
- document.getElementById("approvedCount").textContent = allBusinesses.filter(b => b.is_approved).length;
+ document.getElementById("pendingCount").textContent = allBusinesses.filter(b=>!b.is_approved).length;
+ document.getElementById("approvedCount").textContent = allBusinesses.filter(b=>b.is_approved).length;
  renderBusinesses();
 }
-
 function renderBusinesses() {
  const rows = document.getElementById("businessRows");
  const search = document.getElementById("searchInput").value.trim().toLowerCase();
-
- const filtered = allBusinesses.filter(b => {
-  const text = [b.business_name,b.owner_name,b.category,b.city,b.pincode,b.phone].join(" ").toLowerCase();
-  return text.includes(search);
- });
-
+ const filtered = allBusinesses.filter(b =>
+  [b.business_name,b.owner_name,b.category,b.city,b.pincode,b.phone].join(" ").toLowerCase().includes(search)
+ );
  rows.innerHTML = "";
  if (!filtered.length) {
   rows.innerHTML = '<tr><td colspan="8" class="empty">कोई बिजनेस नहीं मिला।</td></tr>';
   return;
  }
-
  filtered.forEach(b => {
   const tr = document.createElement("tr");
   const businessCell = document.createElement("td");
@@ -302,9 +261,7 @@ function renderBusinesses() {
   status.textContent = b.is_approved ? "Approved" : "Pending";
   statusCell.appendChild(status);
 
-  const consentCell = document.createElement("td");
-  consentCell.textContent = b.whatsapp_public ? "हाँ" : "नहीं";
-
+  const consentCell = makeCell(b.whatsapp_public ? "हाँ" : "नहीं");
   const actionCell = document.createElement("td");
   const actions = document.createElement("div");
   actions.className = "actions";
@@ -312,472 +269,397 @@ function renderBusinesses() {
   const approve = document.createElement("button");
   approve.className = "btn green";
   approve.textContent = b.is_approved ? "Unapprove" : "Approve";
-  approve.addEventListener("click", () => updateApproval(b.id, !b.is_approved));
+  approve.addEventListener("click",()=>updateApproval(b.id,!b.is_approved));
 
   const remove = document.createElement("button");
   remove.className = "btn red";
   remove.textContent = "Delete";
-  remove.addEventListener("click", () => deleteBusiness(b.id, b.business_name));
+  remove.addEventListener("click",()=>deleteBusiness(b.id,b.business_name));
 
-  actions.append(approve, remove);
+  actions.append(approve,remove);
   actionCell.appendChild(actions);
-
   tr.append(businessCell,makeCell(b.owner_name),makeCell(b.category),
-   makeCell((b.city || "") + " / " + (b.pincode || "")),
-   makeCell(b.phone),consentCell,statusCell,actionCell);
+   makeCell((b.city||"")+" / "+(b.pincode||"")),makeCell(b.phone),
+   consentCell,statusCell,actionCell);
   rows.appendChild(tr);
  });
 }
-
-async function updateApproval(id, approved) {
- const action = approved ? "Approve" : "Unapprove";
- if (!confirm("क्या आप इस बिजनेस को " + action + " करना चाहते हैं?")) return;
-
- const { error } = await db.from("businesses").update({ is_approved: approved }).eq("id", id);
- if (error) {
-  alert("Update नहीं हुआ: " + error.message);
-  return;
- }
+async function updateApproval(id,approved) {
+ if (!confirm("क्या आप इस बिजनेस को "+(approved?"Approve":"Unapprove")+" करना चाहते हैं?")) return;
+ const {error}=await db.from("businesses").update({is_approved:approved}).eq("id",id);
+ if(error){alert("Update नहीं हुआ: "+error.message);return;}
  await loadBusinesses();
 }
-
-async function deleteBusiness(id, name) {
- if (!confirm("क्या आप '" + name + "' को हमेशा के लिए Delete करना चाहते हैं?")) return;
-
- const { error } = await db.from("businesses").delete().eq("id", id);
- if (error) {
-  alert("Delete नहीं हुआ: " + error.message);
-  return;
- }
+async function deleteBusiness(id,name) {
+ if(!confirm("क्या आप '"+name+"' को हमेशा के लिए Delete करना चाहते हैं?"))return;
+ const {error}=await db.from("businesses").delete().eq("id",id);
+ if(error){alert("Delete नहीं हुआ: "+error.message);return;}
  alert("बिजनेस Delete हो गया।");
  await loadBusinesses();
 }
-
-async function callUserAccess(userId, action) {
- const { data, error } = await db.functions.invoke("manage-user-access", {
-  body: { user_id: userId, action }
- });
-
- if (error) throw new Error(error.message || "Function call failed");
- if (!data || !data.success) {
-  throw new Error(data?.error || "Request failed");
- }
+async function callUserAccess(userId,action) {
+ const {data,error}=await db.functions.invoke("manage-user-access",{body:{user_id:userId,action}});
+ if(error)throw new Error(error.message||"Function call failed");
+ if(!data||!data.success)throw new Error(data?.error||"Request failed");
  return data;
 }
-
 async function loadUsers() {
- const rows = document.getElementById("userRows");
- rows.innerHTML = '<tr><td colspan="7" class="empty">Users लोड हो रहे हैं...</td></tr>';
- userMessage.textContent = "";
-
- const { data, error } = await db.rpc("get_kaamsetu_admin_users");
-
- if (error) {
-  rows.innerHTML = '<tr><td colspan="7" class="empty">Users लोड नहीं हुए।</td></tr>';
-  userMessage.textContent = "Error: " + error.message;
+ const rows=document.getElementById("userRows");
+ rows.innerHTML='<tr><td colspan="7" class="empty">Users लोड हो रहे हैं...</td></tr>';
+ userMessage.textContent="";
+ const {data,error}=await db.rpc("get_kaamsetu_admin_users");
+ if(error){
+  rows.innerHTML='<tr><td colspan="7" class="empty">Users लोड नहीं हुए।</td></tr>';
+  userMessage.textContent="Error: "+error.message;
   return;
  }
-
- allUsers = data || [];
- document.getElementById("userCount").textContent = allUsers.length;
-
- userStatuses = {};
- await Promise.all(allUsers.map(async user => {
-  try {
-   const status = await callUserAccess(user.user_id, "status");
-   userStatuses[user.user_id] = status.blocked ? "blocked" : "active";
-  } catch (err) {
-   userStatuses[user.user_id] = "unknown";
-   console.error("User status check:", err);
+ allUsers=data||[];
+ document.getElementById("userCount").textContent=allUsers.length;
+ userStatuses={};
+ await Promise.all(allUsers.map(async user=>{
+  try{
+   const status=await callUserAccess(user.user_id,"status");
+   userStatuses[user.user_id]=status.blocked?"blocked":"active";
+  }catch(err){
+   userStatuses[user.user_id]="unknown";
+   console.error("User status check:",err);
   }
  }));
-
  renderUsers();
 }
-
-async function toggleUserAccess(userId, email) {
- const currentStatus = userStatuses[userId];
-
- if (currentStatus === "unknown" || !currentStatus) {
+async function toggleUserAccess(userId,email) {
+ const currentStatus=userStatuses[userId];
+ if(currentStatus==="unknown"||!currentStatus){
   alert("इस User का Status नहीं मिल पाया। Users Refresh करके दोबारा कोशिश करें।");
   return;
  }
-
- const action = currentStatus === "blocked" ? "unblock" : "block";
- const actionText = action === "block" ? "Block" : "Unblock";
-
- if (!confirm("क्या आप " + email + " को " + actionText + " करना चाहते हैं?")) return;
-
- userMessage.textContent = email + " का Account अपडेट हो रहा है...";
-
- try {
-  const result = await callUserAccess(userId, action);
-  userStatuses[userId] = result.blocked ? "blocked" : "active";
-  userMessage.textContent = result.message;
+ const action=currentStatus==="blocked"?"unblock":"block";
+ if(!confirm("क्या आप "+email+" को "+(action==="block"?"Block":"Unblock")+" करना चाहते हैं?"))return;
+ userMessage.textContent=email+" का Account अपडेट हो रहा है...";
+ try{
+  const result=await callUserAccess(userId,action);
+  userStatuses[userId]=result.blocked?"blocked":"active";
+  userMessage.textContent=result.message;
   renderUsers();
- } catch (err) {
-  userMessage.textContent = "Error: " + err.message;
-  alert("Account अपडेट नहीं हुआ: " + err.message);
+ }catch(err){
+  userMessage.textContent="Error: "+err.message;
+  alert("Account अपडेट नहीं हुआ: "+err.message);
  }
 }
 
-/* Safe text display helpers */
-function addDetailItem(parent, label, value) {
- const box = document.createElement("div");
- box.className = "detail-item";
- const small = document.createElement("small");
- small.textContent = label;
- const strong = document.createElement("strong");
- strong.textContent = value === null || value === undefined || value === "" ? "—" : String(value);
- box.append(small, strong);
+function addDetailItem(parent,label,value) {
+ const box=document.createElement("div");
+ box.className="detail-item";
+ const small=document.createElement("small");
+ small.textContent=label;
+ const strong=document.createElement("strong");
+ strong.textContent=value===null||value===undefined||value===""?"—":String(value);
+ box.append(small,strong);
  parent.appendChild(box);
 }
-
 function formatDate(value) {
- if (!value) return "—";
- const date = new Date(value);
- return isNaN(date.getTime()) ? "—" : date.toLocaleString("en-IN");
+ if(!value)return "—";
+ const date=new Date(value);
+ return isNaN(date.getTime())?"—":date.toLocaleString("en-IN");
 }
-
-function addSectionTitle(parent, title) {
- const section = document.createElement("section");
- section.className = "detail-section";
- const heading = document.createElement("h3");
- heading.textContent = title;
+function addSectionTitle(parent,title) {
+ const section=document.createElement("section");
+ section.className="detail-section";
+ const heading=document.createElement("h3");
+ heading.textContent=title;
  section.appendChild(heading);
  parent.appendChild(section);
  return section;
 }
-
-function addEmpty(parent, message) {
- const empty = document.createElement("div");
- empty.className = "detail-empty";
- empty.textContent = message;
+function addEmpty(parent,message) {
+ const empty=document.createElement("div");
+ empty.className="detail-empty";
+ empty.textContent=message;
  parent.appendChild(empty);
 }
-
-/* User Details + Activity Log */
-async function viewUserDetails(userId) {
- const modal = document.getElementById("userDetailsModal");
- const content = document.getElementById("detailsContent");
-
- modal.classList.add("show");
- document.body.style.overflow = "hidden";
- content.innerHTML = '<div class="detail-empty">User Details लोड हो रही हैं...</div>';
-
- const { data, error } = await db.rpc("get_kaamsetu_user_details", {
-  p_user_id: userId
+function addActivityRows(parent,items,typeKey,detailKey,dateKey) {
+ const list=document.createElement("div");
+ list.className="detail-list";
+ items.forEach(item=>{
+  const row=document.createElement("div");
+  row.className="detail-row";
+  const title=document.createElement("strong");
+  title.textContent=item[typeKey]||"Activity";
+  const detail=document.createElement("p");
+  detail.textContent=item[detailKey]||"";
+  const date=document.createElement("p");
+  date.textContent="Date: "+formatDate(item[dateKey]);
+  row.append(title,detail,date);
+  list.appendChild(row);
  });
+ parent.appendChild(list);
+}
 
- if (error) {
-  content.innerHTML = "";
-  addEmpty(content, "Details लोड नहीं हुईं: " + error.message);
+async function viewUserDetails(userId) {
+ const modal=document.getElementById("userDetailsModal");
+ const content=document.getElementById("detailsContent");
+ modal.classList.add("show");
+ document.body.style.overflow="hidden";
+ content.innerHTML='<div class="detail-empty">User Details लोड हो रही हैं...</div>';
+
+ const {data,error}=await db.rpc("get_kaamsetu_user_details",{p_user_id:userId});
+ if(error){
+  content.innerHTML="";
+  addEmpty(content,"Details लोड नहीं हुईं: "+error.message);
+  return;
+ }
+ if(!data||!data.user){
+  content.innerHTML="";
+  addEmpty(content,"इस User की जानकारी नहीं मिली।");
   return;
  }
 
- if (!data || !data.user) {
-  content.innerHTML = "";
-  addEmpty(content, "इस User की जानकारी नहीं मिली।");
-  return;
- }
+ const user=data.user;
+ content.innerHTML="";
 
- const user = data.user;
- content.innerHTML = "";
-
- /* Profile */
- const profile = addSectionTitle(content, "👤 Profile Information");
- const profileGrid = document.createElement("div");
- profileGrid.className = "profile-grid";
-
- addDetailItem(profileGrid, "नाम", user.name || "नाम उपलब्ध नहीं");
- addDetailItem(profileGrid, "Email", user.email);
- addDetailItem(profileGrid, "मोबाइल", user.phone);
- addDetailItem(profileGrid, "शहर", user.city);
- addDetailItem(profileGrid, "Registration Date", formatDate(user.registered_at));
- addDetailItem(profileGrid, "Last Login", formatDate(user.last_login));
-
+ const profile=addSectionTitle(content,"👤 Profile Information");
+ const profileGrid=document.createElement("div");
+ profileGrid.className="profile-grid";
+ addDetailItem(profileGrid,"नाम",user.name||"नाम उपलब्ध नहीं");
+ addDetailItem(profileGrid,"Email",user.email);
+ addDetailItem(profileGrid,"मोबाइल",user.phone);
+ addDetailItem(profileGrid,"शहर",user.city);
+ addDetailItem(profileGrid,"Registration Date",formatDate(user.registered_at));
+ addDetailItem(profileGrid,"Last Login",formatDate(user.last_login));
  profile.appendChild(profileGrid);
 
- /* Existing activity summary */
- const activity = data.activity || {};
- const activitySection = addSectionTitle(content, "📊 User Activity");
- const activityGrid = document.createElement("div");
- activityGrid.className = "activity-grid";
-
+ const activity=data.activity||{};
+ const activitySection=addSectionTitle(content,"📊 User Activity");
+ const activityGrid=document.createElement("div");
+ activityGrid.className="activity-grid";
  [
-  ["Business Views", activity.business_views || 0],
-  ["WhatsApp Clicks", activity.whatsapp_clicks || 0],
-  ["Notifications", activity.notifications || 0]
- ].forEach(([label, value]) => {
-  const card = document.createElement("div");
-  card.className = "activity-card";
-
-  const span = document.createElement("span");
-  span.textContent = label;
-
-  const strong = document.createElement("strong");
-  strong.textContent = value;
-
-  card.append(span, strong);
+  ["Business Views",activity.business_views||0],
+  ["WhatsApp Clicks",activity.whatsapp_clicks||0],
+  ["Notifications",activity.notifications||0]
+ ].forEach(([label,value])=>{
+  const card=document.createElement("div");
+  card.className="activity-card";
+  const span=document.createElement("span");
+  span.textContent=label;
+  const strong=document.createElement("strong");
+  strong.textContent=value;
+  card.append(span,strong);
   activityGrid.appendChild(card);
  });
-
  activitySection.appendChild(activityGrid);
 
- /* NEW: Activity Log */
- const logSection = addSectionTitle(content, "🕒 User Activity Log");
- addEmpty(logSection, "Activity Log लोड हो रही है...");
-
- const { data: logs, error: logError } = await db.rpc(
-  "get_kaamsetu_user_activity",
-  { p_user_id: userId }
- );
-
- logSection.innerHTML = "";
- const logHeading = document.createElement("h3");
- logHeading.textContent = "🕒 User Activity Log";
- logSection.appendChild(logHeading);
-
- if (logError) {
-  addEmpty(logSection, "Activity Log लोड नहीं हुई: " + logError.message);
- } else if (!Array.isArray(logs) || logs.length === 0) {
-  addEmpty(logSection, "अभी इस User की कोई Activity Log उपलब्ध नहीं है।");
- } else {
-  const logList = document.createElement("div");
-  logList.className = "detail-list";
-
-  logs.forEach(log => {
-   const row = document.createElement("div");
-   row.className = "detail-row";
-
-   const title = document.createElement("strong");
-   title.textContent = log.activity_type || "Activity";
-
-   const detail = document.createElement("p");
-   detail.textContent = log.activity_details || "कोई अतिरिक्त जानकारी नहीं";
-
-   const date = document.createElement("p");
-   date.textContent = "Date: " + formatDate(log.created_at);
-
-   row.append(title, detail, date);
-   logList.appendChild(row);
-  });
-
-  logSection.appendChild(logList);
+ // Existing general activity log
+ const logSection=addSectionTitle(content,"🕒 User Activity Log");
+ const {data:logs,error:logError}=await db.rpc("get_kaamsetu_user_activity",{p_user_id:userId});
+ if(logError){
+  addEmpty(logSection,"Activity Log लोड नहीं हुई: "+logError.message);
+ }else if(!Array.isArray(logs)||logs.length===0){
+  addEmpty(logSection,"अभी इस User की कोई Activity Log उपलब्ध नहीं है।");
+ }else{
+  addActivityRows(logSection,logs,"activity_type","activity_details","created_at");
  }
 
- /* Registered Businesses */
- const businessSection = addSectionTitle(content, "🏢 Registered Businesses");
- const businesses = Array.isArray(data.businesses) ? data.businesses : [];
+ // NEW: Login / Logout history
+ const authSection=addSectionTitle(content,"🔐 Login & Logout History");
+ addEmpty(authSection,"Login History लोड हो रही है...");
+ const {data:authHistory,error:authError}=await db.rpc(
+  "get_kaamsetu_auth_history",{p_user_id:userId}
+ );
+ authSection.innerHTML="";
+ const authHeading=document.createElement("h3");
+ authHeading.textContent="🔐 Login & Logout History";
+ authSection.appendChild(authHeading);
 
- if (!businesses.length) {
-  addEmpty(businessSection, "इस User ने अभी कोई Business Register नहीं किया है।");
- } else {
-  const list = document.createElement("div");
-  list.className = "detail-list";
+ if(authError){
+  addEmpty(authSection,"History लोड नहीं हुई: "+authError.message);
+ }else{
+  const history=authHistory||{};
+  const summary=document.createElement("div");
+  summary.className="profile-grid";
+  addDetailItem(summary,"Total Login",history.total_logins||0);
+  addDetailItem(summary,"Total Logout",history.total_logouts||0);
+  addDetailItem(summary,"Last Login",formatDate(history.last_login));
+  addDetailItem(summary,"Last Logout",formatDate(history.last_logout));
+  authSection.appendChild(summary);
 
-  businesses.forEach(b => {
-   const row = document.createElement("div");
-   row.className = "detail-row";
+  const entries=Array.isArray(history.history)?history.history:[];
+  if(!entries.length){
+   addEmpty(authSection,"अभी कोई Login / Logout History उपलब्ध नहीं है।");
+  }else{
+   const list=document.createElement("div");
+   list.className="detail-list";
+   entries.forEach(entry=>{
+    const row=document.createElement("div");
+    row.className="detail-row";
+    const title=document.createElement("strong");
+    title.textContent=entry.event_type==="login"?"🟢 Login":"🔴 Logout";
+    const date=document.createElement("p");
+    date.textContent=formatDate(entry.created_at);
+    row.append(title,date);
+    list.appendChild(row);
+   });
+   authSection.appendChild(list);
+  }
+ }
 
-   const title = document.createElement("strong");
-   title.textContent = b.name || "बिना नाम";
-
-   const p1 = document.createElement("p");
-   p1.textContent = "Category: " + (b.category || "—") + " | City: " + (b.city || "—");
-
-   const p2 = document.createElement("p");
-   p2.textContent = "Status: " + (b.approved ? "Approved" : "Pending");
-
-   row.append(title, p1, p2);
+ const businessSection=addSectionTitle(content,"🏢 Registered Businesses");
+ const businesses=Array.isArray(data.businesses)?data.businesses:[];
+ if(!businesses.length){
+  addEmpty(businessSection,"इस User ने अभी कोई Business Register नहीं किया है।");
+ }else{
+  const list=document.createElement("div");
+  list.className="detail-list";
+  businesses.forEach(b=>{
+   const row=document.createElement("div");
+   row.className="detail-row";
+   const title=document.createElement("strong");
+   title.textContent=b.name||"बिना नाम";
+   const p1=document.createElement("p");
+   p1.textContent="Category: "+(b.category||"—")+" | City: "+(b.city||"—");
+   const p2=document.createElement("p");
+   p2.textContent="Status: "+(b.approved?"Approved":"Pending");
+   row.append(title,p1,p2);
    list.appendChild(row);
   });
-
   businessSection.appendChild(list);
  }
 
- /* User Reviews */
- const reviewSection = addSectionTitle(content, "⭐ User Reviews");
- const reviews = Array.isArray(data.reviews) ? data.reviews : [];
-
- if (!reviews.length) {
-  addEmpty(reviewSection, "इस User ने अभी कोई Review नहीं दिया है।");
- } else {
-  const list = document.createElement("div");
-  list.className = "detail-list";
-
-  reviews.forEach(r => {
-   const row = document.createElement("div");
-   row.className = "detail-row";
-
-   const title = document.createElement("strong");
-   title.textContent = (r.business || "Business") + " · " + (r.rating || 0) + " / 5 ⭐";
-
-   const review = document.createElement("p");
-   review.textContent = r.review || "";
-
-   const date = document.createElement("p");
-   date.textContent = "Date: " + formatDate(r.date);
-
-   row.append(title, review, date);
+ const reviewSection=addSectionTitle(content,"⭐ User Reviews");
+ const reviews=Array.isArray(data.reviews)?data.reviews:[];
+ if(!reviews.length){
+  addEmpty(reviewSection,"इस User ने अभी कोई Review नहीं दिया है।");
+ }else{
+  const list=document.createElement("div");
+  list.className="detail-list";
+  reviews.forEach(r=>{
+   const row=document.createElement("div");
+   row.className="detail-row";
+   const title=document.createElement("strong");
+   title.textContent=(r.business||"Business")+" · "+(r.rating||0)+" / 5 ⭐";
+   const review=document.createElement("p");
+   review.textContent=r.review||"";
+   const date=document.createElement("p");
+   date.textContent="Date: "+formatDate(r.date);
+   row.append(title,review,date);
    list.appendChild(row);
   });
-
   reviewSection.appendChild(list);
  }
 }
 
 function closeUserDetails() {
  document.getElementById("userDetailsModal").classList.remove("show");
- document.body.style.overflow = "";
+ document.body.style.overflow="";
 }
-
 function renderUsers() {
- const rows = document.getElementById("userRows");
- const search = document.getElementById("userSearchInput").value.trim().toLowerCase();
-
- const filtered = allUsers.filter(u => {
-  const text = [u.full_name,u.email,u.phone,u.city,u.user_id].join(" ").toLowerCase();
-  return text.includes(search);
- });
-
- rows.innerHTML = "";
-
- if (!filtered.length) {
-  rows.innerHTML = '<tr><td colspan="7" class="empty">कोई User नहीं मिला।</td></tr>';
+ const rows=document.getElementById("userRows");
+ const search=document.getElementById("userSearchInput").value.trim().toLowerCase();
+ const filtered=allUsers.filter(u=>
+  [u.full_name,u.email,u.phone,u.city,u.user_id].join(" ").toLowerCase().includes(search)
+ );
+ rows.innerHTML="";
+ if(!filtered.length){
+  rows.innerHTML='<tr><td colspan="7" class="empty">कोई User नहीं मिला।</td></tr>';
   return;
  }
+ filtered.forEach(u=>{
+  const tr=document.createElement("tr");
+  tr.appendChild(makeCell(u.full_name||"नाम उपलब्ध नहीं"));
+  tr.appendChild(makeCell(u.email||"—"));
+  tr.appendChild(makeCell(u.phone||"—"));
+  tr.appendChild(makeCell(u.city||"—"));
+  tr.appendChild(makeCell(u.registered_at?new Date(u.registered_at).toLocaleString("en-IN"):"—"));
 
- filtered.forEach(u => {
-  const tr = document.createElement("tr");
-  tr.appendChild(makeCell(u.full_name || "नाम उपलब्ध नहीं"));
-  tr.appendChild(makeCell(u.email || "—"));
-  tr.appendChild(makeCell(u.phone || "—"));
-  tr.appendChild(makeCell(u.city || "—"));
-
-  const date = u.registered_at
-   ? new Date(u.registered_at).toLocaleString("en-IN")
-   : "—";
-  tr.appendChild(makeCell(date));
-
-  const status = userStatuses[u.user_id] || "unknown";
-  const statusCell = document.createElement("td");
-  const pill = document.createElement("span");
-  pill.className = "pill " +
-   (status === "blocked" ? "blocked" : status === "active" ? "active-status" : "unknown");
-  pill.textContent =
-   status === "blocked" ? "Blocked" :
-   status === "active" ? "Active" : "Checking...";
+  const status=userStatuses[u.user_id]||"unknown";
+  const statusCell=document.createElement("td");
+  const pill=document.createElement("span");
+  pill.className="pill "+(status==="blocked"?"blocked":status==="active"?"active-status":"unknown");
+  pill.textContent=status==="blocked"?"Blocked":status==="active"?"Active":"Checking...";
   statusCell.appendChild(pill);
   tr.appendChild(statusCell);
 
-  const actionCell = document.createElement("td");
-  const actions = document.createElement("div");
-  actions.className = "actions";
+  const actionCell=document.createElement("td");
+  const actions=document.createElement("div");
+  actions.className="actions";
+  const detailsButton=document.createElement("button");
+  detailsButton.className="btn blue";
+  detailsButton.textContent="View Details";
+  detailsButton.addEventListener("click",()=>viewUserDetails(u.user_id));
 
-  const detailsButton = document.createElement("button");
-  detailsButton.className = "btn blue";
-  detailsButton.textContent = "View Details";
-  detailsButton.addEventListener("click", () => viewUserDetails(u.user_id));
-
-  const accessButton = document.createElement("button");
-  accessButton.className = "btn " + (status === "blocked" ? "green" : "orange");
-  accessButton.textContent =
-   status === "blocked" ? "Unblock" :
-   status === "active" ? "Block" : "Checking...";
-  accessButton.disabled = status === "unknown" || u.user_id === currentUserId;
-
-  if (u.user_id === currentUserId) {
-   accessButton.textContent = "Your Admin Account";
-  }
-
-  accessButton.addEventListener("click", () => toggleUserAccess(u.user_id, u.email || "इस User"));
-
-  actions.append(detailsButton, accessButton);
+  const accessButton=document.createElement("button");
+  accessButton.className="btn "+(status==="blocked"?"green":"orange");
+  accessButton.textContent=status==="blocked"?"Unblock":status==="active"?"Block":"Checking...";
+  accessButton.disabled=status==="unknown"||u.user_id===currentUserId;
+  if(u.user_id===currentUserId)accessButton.textContent="Your Admin Account";
+  accessButton.addEventListener("click",()=>toggleUserAccess(u.user_id,u.email||"इस User"));
+  actions.append(detailsButton,accessButton);
   actionCell.appendChild(actions);
   tr.appendChild(actionCell);
   rows.appendChild(tr);
  });
 }
 
-document.getElementById("loginForm").addEventListener("submit", async function(e) {
+document.getElementById("loginForm").addEventListener("submit",async function(e){
  e.preventDefault();
-
- const btn = document.getElementById("loginBtn");
- btn.disabled = true;
- btn.textContent = "Login हो रहा है...";
- loginMessage.textContent = "";
-
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- const { data: loginData, error } = await db.auth.signInWithPassword({ email, password });
-
- if (error) {
-  loginMessage.textContent = "Login नहीं हुआ: " + error.message;
-  btn.disabled = false;
-  btn.textContent = "Login करें →";
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+ btn.textContent="Login हो रहा है...";
+ loginMessage.textContent="";
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const {data:loginData,error}=await db.auth.signInWithPassword({email,password});
+ if(error){
+  loginMessage.textContent="Login नहीं हुआ: "+error.message;
+  btn.disabled=false;
+  btn.textContent="Login करें →";
   return;
  }
-
- currentUserId = loginData.user.id;
- const isAdmin = await verifyAdmin();
-
- if (isAdmin) {
+ currentUserId=loginData.user.id;
+ const isAdmin=await verifyAdmin();
+ if(isAdmin){
   showDashboard();
-  await Promise.all([loadBusinesses(), loadUsers()]);
+  await Promise.all([loadBusinesses(),loadUsers()]);
  }
-
- btn.disabled = false;
- btn.textContent = "Login करें →";
+ btn.disabled=false;
+ btn.textContent="Login करें →";
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async function() {
+document.getElementById("logoutBtn").addEventListener("click",async function(){
  await db.auth.signOut();
- currentUserId = null;
+ currentUserId=null;
  closeUserDetails();
  showLogin("आप Logout हो गए हैं।");
 });
-
-document.getElementById("refreshBtn").addEventListener("click", loadBusinesses);
-document.getElementById("refreshUsersBtn").addEventListener("click", loadUsers);
-document.getElementById("searchInput").addEventListener("input", renderBusinesses);
-document.getElementById("userSearchInput").addEventListener("input", renderUsers);
-document.getElementById("closeDetailsBtn").addEventListener("click", closeUserDetails);
-
-document.getElementById("userDetailsModal").addEventListener("click", function(e) {
- if (e.target === this) closeUserDetails();
+document.getElementById("refreshBtn").addEventListener("click",loadBusinesses);
+document.getElementById("refreshUsersBtn").addEventListener("click",loadUsers);
+document.getElementById("searchInput").addEventListener("input",renderBusinesses);
+document.getElementById("userSearchInput").addEventListener("input",renderUsers);
+document.getElementById("closeDetailsBtn").addEventListener("click",closeUserDetails);
+document.getElementById("userDetailsModal").addEventListener("click",function(e){
+ if(e.target===this)closeUserDetails();
 });
-
-document.addEventListener("keydown", function(e) {
- if (e.key === "Escape") closeUserDetails();
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape")closeUserDetails();
 });
-
-document.querySelectorAll(".tab-btn").forEach(btn => {
- btn.addEventListener("click", () => {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById(btn.dataset.tab).classList.add("active");
  });
 });
 
 async function startApp() {
- const { data: { session } } = await db.auth.getSession();
- if (!session) {
-  showLogin();
-  return;
- }
-
- currentUserId = session.user.id;
- const isAdmin = await verifyAdmin();
-
- if (isAdmin) {
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){showLogin();return;}
+ currentUserId=session.user.id;
+ const isAdmin=await verifyAdmin();
+ if(isAdmin){
   showDashboard();
-  await Promise.all([loadBusinesses(), loadUsers()]);
+  await Promise.all([loadBusinesses(),loadUsers()]);
  }
 }
-
 startApp();
 </script>
 </body>
