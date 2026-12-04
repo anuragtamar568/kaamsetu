@@ -5,33 +5,39 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102c59">
-<title>KAAMSETU | Login & Signup</title>
+<title>KAAMSETU | Customer & Service Login</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:'Hind Siliguri',sans-serif;background:linear-gradient(135deg,#07152e,#123d70,#087e91);min-height:100vh;color:#17243b;display:flex;align-items:center;justify-content:center;padding:20px}
-.card{width:100%;max-width:440px;background:#fff;border-radius:24px;padding:30px;box-shadow:0 25px 70px #0005}
-.brand{text-align:center;margin-bottom:24px}
+body{margin:0;font-family:'Hind Siliguri',sans-serif;background:linear-gradient(135deg,#07152e,#123d70,#087e91);min-height:100vh;color:#17243b;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:100%;max-width:460px;background:white;border-radius:24px;padding:28px;box-shadow:0 25px 70px #0005}
+.brand{text-align:center;margin-bottom:20px}
 .logo{width:65px;height:65px;border-radius:20px;background:linear-gradient(135deg,#123d70,#08a6a0);color:white;display:grid;place-items:center;font-size:30px;margin:auto auto 12px}
 h1{margin:0;color:#102c59;font-size:30px}
 .brand p{margin:4px 0;color:#718096}
-.tabs{display:flex;background:#edf2f7;padding:5px;border-radius:12px;margin:22px 0}
+.tabs{display:flex;background:#edf2f7;padding:5px;border-radius:12px;margin:20px 0}
 .tabs button{width:50%;border:0;padding:11px;border-radius:9px;font:600 16px 'Hind Siliguri';background:transparent;color:#52627a;cursor:pointer}
-.tabs button.active{background:#123d70;color:#fff}
-label{display:block;font-weight:600;margin:14px 0 5px}
-input{width:100%;padding:13px 14px;border:1px solid #d6deea;border-radius:10px;font:16px 'Hind Siliguri';outline:none}
+.tabs button.active{background:#123d70;color:white}
+.role-title{font-weight:700;margin:16px 0 9px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{border:2px solid #e1e8f0;border-radius:13px;padding:13px 8px;text-align:center;cursor:pointer;transition:.2s}
+.role.selected{border-color:#087e91;background:#eafafa}
+.role input{display:none}
+.role .emoji{font-size:27px;display:block}
+.role strong{display:block;color:#123d70;font-size:15px}
+.role small{color:#718096;font-size:12px}
+label.field{display:block;font-weight:600;margin:14px 0 5px}
+input[type=email],input[type=password]{width:100%;padding:13px 14px;border:1px solid #d6deea;border-radius:10px;font:16px 'Hind Siliguri';outline:none}
 input:focus{border-color:#087e91;box-shadow:0 0 0 3px #087e9120}
 .mainbtn{width:100%;border:0;border-radius:11px;padding:14px;margin-top:22px;background:linear-gradient(90deg,#123d70,#087e91);color:white;font:700 17px 'Hind Siliguri';cursor:pointer}
 .mainbtn:disabled{opacity:.6;cursor:wait}
 .message{display:none;margin-top:16px;padding:12px;border-radius:10px;font-size:14px;line-height:1.5}
 .message.success{display:block;background:#e8f8ef;color:#17643b}
 .message.error{display:block;background:#fff0f0;color:#a52c2c}
-.account{display:none;text-align:center}
-.account h2{color:#123d70}
-.email{background:#edf5fa;border-radius:10px;padding:12px;word-break:break-all}
 .home{display:block;text-align:center;margin-top:20px;color:#123d70;text-decoration:none;font-weight:600}
-.small{font-size:13px;color:#78869a;text-align:center;margin-top:18px}
+.small{font-size:13px;color:#78869a;text-align:center;margin-top:18px;line-height:1.6}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -42,35 +48,45 @@ input:focus{border-color:#087e91;box-shadow:0 0 0 3px #087e9120}
     <p>हर काम का डिजिटल साथी</p>
   </div>
 
-  <div id="authArea">
-    <div class="tabs">
-      <button id="loginTab" class="active" type="button">Login</button>
-      <button id="signupTab" type="button">Signup</button>
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="signupTab" type="button">Signup</button>
+  </div>
+
+  <form id="authForm">
+    <div id="roleSection" class="hidden">
+      <div class="role-title">आप KAAMSETU पर क्या करना चाहते हैं?</div>
+      <div class="roles">
+        <label class="role selected" id="customerRole">
+          <input type="radio" name="accountType" value="customer" checked>
+          <span class="emoji">🛍️</span>
+          <strong>Customer</strong>
+          <small>सेवाएँ खोजें और बुक करें</small>
+        </label>
+        <label class="role" id="providerRole">
+          <input type="radio" name="accountType" value="service_provider">
+          <span class="emoji">🏪</span>
+          <strong>Service Provider</strong>
+          <small>अपना बिजनेस चलाएँ</small>
+        </label>
+      </div>
     </div>
 
-    <form id="authForm">
-      <label for="email">ईमेल पता</label>
-      <input id="email" type="email" placeholder="अपना ईमेल लिखें" required autocomplete="email">
+    <label class="field" for="email">ईमेल पता</label>
+    <input id="email" type="email" placeholder="अपना ईमेल लिखें" required autocomplete="email">
 
-      <label for="password">पासवर्ड</label>
-      <input id="password" type="password" placeholder="कम से कम 6 अक्षर" minlength="6" required autocomplete="current-password">
+    <label class="field" for="password">पासवर्ड</label>
+    <input id="password" type="password" placeholder="कम से कम 6 अक्षर" minlength="6" required autocomplete="current-password">
 
-      <button class="mainbtn" id="submitBtn" type="submit">Login करें</button>
-    </form>
-    <div id="message" class="message" role="status"></div>
-  </div>
+    <button class="mainbtn" id="submitBtn" type="submit">Login करें</button>
+  </form>
 
-  <div id="accountArea" class="account">
-    <div style="font-size:55px">🎉</div>
-    <h2>आपका अकाउंट तैयार है!</h2>
-    <p>आप KAAMSETU में लॉगिन हैं।</p>
-    <div class="email" id="userEmail"></div>
-    <button class="mainbtn" id="logoutBtn" type="button">Logout करें</button>
-    <div id="accountMessage" class="message"></div>
-  </div>
+  <div id="message" class="message" role="status"></div>
 
   <a class="home" href="./index.html">← मुख्य वेबसाइट पर जाएँ</a>
-  <div class="small">आपकी जानकारी सुरक्षित रखने के लिए Supabase Authentication का उपयोग किया जाता है।</div>
+  <div class="small">
+    🔒 आपकी जानकारी सुरक्षित रखने के लिए Supabase Authentication का उपयोग किया जाता है।
+  </div>
 </div>
 
 <script>
@@ -78,58 +94,95 @@ const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const authArea = document.getElementById("authArea");
-const accountArea = document.getElementById("accountArea");
+const form = document.getElementById("authForm");
 const loginTab = document.getElementById("loginTab");
 const signupTab = document.getElementById("signupTab");
+const roleSection = document.getElementById("roleSection");
 const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
+const customerRole = document.getElementById("customerRole");
+const providerRole = document.getElementById("providerRole");
 
 let mode = "login";
-let loggingOut = false;
+let redirecting = false;
 
-function showMessage(text, type) {
+function showMessage(text,type){
   message.textContent = text;
   message.className = "message " + type;
 }
 
-function showAccount(user) {
-  authArea.style.display = "none";
-  accountArea.style.display = "block";
-  document.getElementById("userEmail").textContent = user.email || "ईमेल उपलब्ध नहीं";
-}
-
-function showAuth() {
-  accountArea.style.display = "none";
-  authArea.style.display = "block";
-}
-
-function setMode(nextMode) {
-  mode = nextMode;
-  loginTab.classList.toggle("active", mode === "login");
-  signupTab.classList.toggle("active", mode === "signup");
-  submitBtn.textContent = mode === "login" ? "Login करें" : "नया अकाउंट बनाएँ";
+function setMode(next){
+  mode = next;
+  loginTab.classList.toggle("active",mode==="login");
+  signupTab.classList.toggle("active",mode==="signup");
+  roleSection.classList.toggle("hidden",mode!=="signup");
+  submitBtn.textContent = mode==="login" ? "Login करें" : "Signup करें";
   document.getElementById("password").autocomplete =
-    mode === "login" ? "current-password" : "new-password";
+    mode==="login" ? "current-password" : "new-password";
   message.className = "message";
 }
 
-loginTab.addEventListener("click", () => setMode("login"));
-signupTab.addEventListener("click", () => setMode("signup"));
+loginTab.addEventListener("click",()=>setMode("login"));
+signupTab.addEventListener("click",()=>setMode("signup"));
 
-async function recordAuthActivity(eventType) {
-  const { error } = await db.rpc("log_my_auth_activity", {
-    p_event_type: eventType
+document.querySelectorAll('input[name="accountType"]').forEach(input=>{
+  input.addEventListener("change",()=>{
+    customerRole.classList.toggle("selected",input.value==="customer" && input.checked);
+    providerRole.classList.toggle("selected",input.value==="service_provider" && input.checked);
   });
+});
 
-  if (error) {
-    console.error("Auth history record failed:", error.message);
-    return false;
+async function recordAuthActivity(type){
+  try{
+    await db.rpc("log_my_auth_activity",{p_event_type:type});
+  }catch(e){
+    console.warn("Activity log:",e.message);
   }
-  return true;
 }
 
-document.getElementById("authForm").addEventListener("submit", async (event) => {
+/* पुराने Business Owner को businesses table से पहचानना */
+async function getAccountDestination(user){
+  let hasBusiness = false;
+
+  try{
+    const {data,error} = await db
+      .from("businesses")
+      .select("id")
+      .eq("user_id",user.id)
+      .limit(1)
+      .maybeSingle();
+
+    if(!error && data) hasBusiness = true;
+    if(error) console.warn("Business lookup:",error.message);
+  }catch(e){
+    console.warn(e);
+  }
+
+  const savedType = user.user_metadata?.kaamsetu_account_type;
+
+  if(hasBusiness){
+    return "./owner-dashboard.html";
+  }
+
+  if(savedType === "service_provider"){
+    return "./index.html";
+  }
+
+  return "./dashboard.html";
+}
+
+async function goToCorrectDashboard(user){
+  if(redirecting) return;
+  redirecting = true;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "आपका Dashboard खुल रहा है...";
+
+  const destination = await getAccountDestination(user);
+  window.location.replace(destination);
+}
+
+form.addEventListener("submit",async(event)=>{
   event.preventDefault();
 
   const email = document.getElementById("email").value.trim();
@@ -139,89 +192,63 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
   submitBtn.textContent = "कृपया प्रतीक्षा करें...";
   message.className = "message";
 
-  try {
-    if (mode === "signup") {
-      const { data, error } = await db.auth.signUp({
+  try{
+    if(mode==="signup"){
+      const accountType = document.querySelector('input[name="accountType"]:checked').value;
+
+      const {data,error} = await db.auth.signUp({
         email,
         password,
-        options: {
-          emailRedirectTo: window.location.href.split("?")[0]
+        options:{
+          data:{
+            kaamsetu_account_type:accountType
+          },
+          emailRedirectTo:window.location.href.split("?")[0]
         }
       });
 
-      if (error) throw error;
+      if(error) throw error;
 
-      if (data.session) {
+      if(data.session && data.user){
         await recordAuthActivity("login");
-        showAccount(data.user);
-        showMessage("अकाउंट सफलतापूर्वक बन गया और आप लॉगिन हो गए हैं।", "success");
-      } else {
-        showMessage("Signup सफल! अपने ईमेल में आए Confirmation Link पर क्लिक करें। फिर यहाँ Login करें।", "success");
+        showMessage("अकाउंट बन गया! आपका Dashboard खुल रहा है।","success");
+        await goToCorrectDashboard(data.user);
+      }else{
+        showMessage(
+          "Signup सफल! अपने Email में Confirmation Link खोलें। फिर इसी पेज पर Login करें। आपका चुना हुआ Account Type सुरक्षित रहेगा।",
+          "success"
+        );
       }
-    } else {
-      const { data, error } = await db.auth.signInWithPassword({
+    }else{
+      const {data,error} = await db.auth.signInWithPassword({
         email,
         password
       });
 
-      if (error) throw error;
+      if(error) throw error;
 
       await recordAuthActivity("login");
-      showAccount(data.user);
-      showMessage("आप सफलतापूर्वक Login हो गए हैं।", "success");
+      showMessage("Login सफल! Dashboard खुल रहा है...","success");
+      await goToCorrectDashboard(data.user);
     }
-  } catch (error) {
-    showMessage(error.message || "कुछ समस्या हुई। दोबारा कोशिश करें।", "error");
-  } finally {
+  }catch(error){
+    showMessage(error.message || "कुछ समस्या हुई। दोबारा कोशिश करें।","error");
     submitBtn.disabled = false;
-    submitBtn.textContent = mode === "login" ? "Login करें" : "नया अकाउंट बनाएँ";
+    submitBtn.textContent = mode==="login" ? "Login करें" : "Signup करें";
   }
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  if (loggingOut) return;
-  loggingOut = true;
+async function checkSession(){
+  const {data,error} = await db.auth.getSession();
 
-  const button = document.getElementById("logoutBtn");
-  const box = document.getElementById("accountMessage");
-  button.disabled = true;
-  button.textContent = "Logout हो रहा है...";
-  box.className = "message";
-
-  try {
-    // Record logout while the user's session is still active.
-    const recorded = await recordAuthActivity("logout");
-    if (!recorded) {
-      throw new Error("Logout History रिकॉर्ड नहीं हो पाई। कृपया दोबारा कोशिश करें।");
-    }
-
-    const { error } = await db.auth.signOut();
-    if (error) throw error;
-
-    showAuth();
-    setMode("login");
-    showMessage("आप सफलतापूर्वक Logout हो गए हैं।", "success");
-  } catch (error) {
-    box.textContent = error.message || "Logout में समस्या हुई।";
-    box.className = "message error";
-  } finally {
-    loggingOut = false;
-    button.disabled = false;
-    button.textContent = "Logout करें";
+  if(!error && data.session){
+    await goToCorrectDashboard(data.session.user);
   }
-});
-
-async function checkSession() {
-  const { data, error } = await db.auth.getSession();
-  if (!error && data.session) showAccount(data.session.user);
-  else showAuth();
 }
 
-db.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT") {
-    showAuth();
-  } else if (session) {
-    showAccount(session.user);
+db.auth.onAuthStateChange((event)=>{
+  if(event==="SIGNED_OUT"){
+    redirecting = false;
   }
 });
 
