@@ -76,7 +76,6 @@ input:focus{border-color:#087e91;box-shadow:0 0 0 3px #087e9120}
 <script>
 const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const authArea = document.getElementById("authArea");
@@ -87,10 +86,22 @@ const submitBtn = document.getElementById("submitBtn");
 const message = document.getElementById("message");
 
 let mode = "login";
+let loggingOut = false;
 
 function showMessage(text, type) {
   message.textContent = text;
   message.className = "message " + type;
+}
+
+function showAccount(user) {
+  authArea.style.display = "none";
+  accountArea.style.display = "block";
+  document.getElementById("userEmail").textContent = user.email || "ईमेल उपलब्ध नहीं";
+}
+
+function showAuth() {
+  accountArea.style.display = "none";
+  authArea.style.display = "block";
 }
 
 function setMode(nextMode) {
@@ -106,15 +117,16 @@ function setMode(nextMode) {
 loginTab.addEventListener("click", () => setMode("login"));
 signupTab.addEventListener("click", () => setMode("signup"));
 
-function showAccount(user) {
-  authArea.style.display = "none";
-  accountArea.style.display = "block";
-  document.getElementById("userEmail").textContent = user.email || "ईमेल उपलब्ध नहीं";
-}
+async function recordAuthActivity(eventType) {
+  const { error } = await db.rpc("log_my_auth_activity", {
+    p_event_type: eventType
+  });
 
-function showAuth() {
-  accountArea.style.display = "none";
-  authArea.style.display = "block";
+  if (error) {
+    console.error("Auth history record failed:", error.message);
+    return false;
+  }
+  return true;
 }
 
 document.getElementById("authForm").addEventListener("submit", async (event) => {
@@ -140,8 +152,9 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
       if (error) throw error;
 
       if (data.session) {
-        showMessage("अकाउंट सफलतापूर्वक बन गया और आप लॉगिन हो गए हैं।", "success");
+        await recordAuthActivity("login");
         showAccount(data.user);
+        showMessage("अकाउंट सफलतापूर्वक बन गया और आप लॉगिन हो गए हैं।", "success");
       } else {
         showMessage("Signup सफल! अपने ईमेल में आए Confirmation Link पर क्लिक करें। फिर यहाँ Login करें।", "success");
       }
@@ -153,7 +166,9 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
 
       if (error) throw error;
 
+      await recordAuthActivity("login");
       showAccount(data.user);
+      showMessage("आप सफलतापूर्वक Login हो गए हैं।", "success");
     }
   } catch (error) {
     showMessage(error.message || "कुछ समस्या हुई। दोबारा कोशिश करें।", "error");
@@ -164,36 +179,53 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
 });
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
+  if (loggingOut) return;
+  loggingOut = true;
+
   const button = document.getElementById("logoutBtn");
+  const box = document.getElementById("accountMessage");
   button.disabled = true;
+  button.textContent = "Logout हो रहा है...";
+  box.className = "message";
 
-  const { error } = await db.auth.signOut();
+  try {
+    // Record logout while the user's session is still active.
+    const recorded = await recordAuthActivity("logout");
+    if (!recorded) {
+      throw new Error("Logout History रिकॉर्ड नहीं हो पाई। कृपया दोबारा कोशिश करें।");
+    }
 
-  button.disabled = false;
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
 
-  if (error) {
-    const box = document.getElementById("accountMessage");
-    box.textContent = error.message;
-    box.className = "message error";
-  } else {
     showAuth();
     setMode("login");
     showMessage("आप सफलतापूर्वक Logout हो गए हैं।", "success");
+  } catch (error) {
+    box.textContent = error.message || "Logout में समस्या हुई।";
+    box.className = "message error";
+  } finally {
+    loggingOut = false;
+    button.disabled = false;
+    button.textContent = "Logout करें";
   }
 });
 
 async function checkSession() {
   const { data, error } = await db.auth.getSession();
   if (!error && data.session) showAccount(data.session.user);
+  else showAuth();
 }
 
 db.auth.onAuthStateChange((event, session) => {
-  if (session) showAccount(session.user);
-  else if (event === "SIGNED_OUT") showAuth();
+  if (event === "SIGNED_OUT") {
+    showAuth();
+  } else if (session) {
+    showAccount(session.user);
+  }
 });
 
 checkSession();
 </script>
 </body>
 </html>
-
