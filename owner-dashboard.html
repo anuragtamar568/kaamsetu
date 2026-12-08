@@ -4,15 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAAMSETU | Owner Dashboard</title>
+<meta name="theme-color" content="#102c59">
+<title>KAAMSETU | Service Provider Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#17233d}
-header{background:linear-gradient(120deg,#102c59,#1765bd);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-header h2{margin:0;font-size:23px}
+body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#f4f7fc;color:#17233d}
+header{background:linear-gradient(120deg,#102c59,#1765bd);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h2{margin:0;font-size:22px}
 header a{color:white;text-decoration:none;background:#ffffff20;padding:10px 15px;border-radius:10px}
+header button{background:#fff;color:#b42323;border:0;padding:10px 15px;border-radius:9px;font:700 14px 'Hind Siliguri';cursor:pointer}
 main{max-width:1100px;margin:30px auto;padding:0 16px}
 .welcome{margin-bottom:22px}
 .welcome h1{margin:0 0 8px;font-size:27px}
@@ -24,8 +27,8 @@ main{max-width:1100px;margin:30px auto;padding:0 16px}
 .stat-value{font-size:30px;font-weight:800;margin-top:5px}
 .business{margin-top:18px}
 .business h3{margin:0 0 8px}
-.business-stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
-.business-stats div{background:#f4f7fc;padding:12px 15px;border-radius:10px;min-width:120px}
+.business-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.business-stats div{background:#f4f7fc;padding:12px 15px;border-radius:10px;min-width:110px}
 .business-stats strong{display:block;font-size:20px;margin-top:5px}
 .btn{display:inline-block;background:#1765bd;color:white;padding:11px 17px;border-radius:10px;text-decoration:none;margin-top:12px;border:0;cursor:pointer;font-weight:700}
 .notice{background:#eaf2ff;padding:15px;border-radius:12px;color:#24528c;margin:18px 0}
@@ -37,10 +40,10 @@ footer{text-align:center;color:#8793a8;padding:35px 10px}
 <body>
 
 <header>
-  <h2>KAAMSETU OWNER DASHBOARD</h2>
-  <div>
-    <a href="my-business.html">My Business</a>
+  <h2>🏪 KAAMSETU SERVICE PROVIDER</h2>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
     <a href="index.html">Website</a>
+    <button id="logoutBtn">Logout</button>
   </div>
 </header>
 
@@ -81,111 +84,139 @@ footer{text-align:center;color:#8793a8;padding:35px 10px}
     <div id="businessList"></div>
 
     <div class="notice">
-      नोट: Views और WhatsApp Clicks की गिनती तभी शुरू होगी जब हम मुख्य वेबसाइट में Tracking जोड़ेंगे।
+      अपने बिजनेस, Services, Bookings और Customer Chats को यहाँ से मैनेज करें।
     </div>
-    <a class="btn" href="my-business.html">अपने बिजनेस मैनेज करें</a>
+
+    <div class="grid">
+      <a class="btn" href="my-business.html">🏪 My Business</a>
+      <a class="btn" href="my-services.html">🛠️ My Services</a>
+      <a class="btn" href="owner-bookings.html">📅 Manage Bookings</a>
+      <a class="btn" href="chat-inbox.html">💬 My Chats</a>
+      <a class="btn" href="notifications.html">🔔 Notifications</a>
+    </div>
   </section>
 </main>
 
 <footer>© 2026 KAAMSETU | हर काम का डिजिटल साथी</footer>
 
 <script>
-const SUPABASE_URL = "https://zkreuqtmxsuzvwquppkc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+const SUPABASE_URL="https://zkreuqtmxsuzvwquppkc.supabase.co";
+const SUPABASE_KEY="sb_publishable_LkpaVpHFimoyNAWCKMGpXg_emnMtJ6q";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
 
 function showError(message){
-  document.getElementById("loading").style.display="none";
-  document.getElementById("message").innerHTML =
-    '<div class="error">'+message+'</div>';
+ document.getElementById("loading").style.display="none";
+ document.getElementById("message").innerHTML=
+  '<div class="error">'+message+'</div>';
 }
 
 async function loadDashboard(){
-  try{
-    const {data:{session},error:sessionError} = await db.auth.getSession();
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
 
-    if(sessionError) throw sessionError;
-
-    if(!session){
-      showError('पहले Login करें। <a href="account.html">Login / Signup करें</a>');
-      return;
-    }
-
-    document.getElementById("userEmail").textContent = session.user.email;
-
-    const {data:businesses,error:businessError} = await db
-      .from("businesses")
-      .select("id,business_name,category,city,is_approved")
-      .eq("user_id",session.user.id)
-      .order("id",{ascending:false});
-
-    if(businessError) throw businessError;
-
-    const {data:stats,error:statsError} = await db.rpc("get_my_business_stats");
-
-    if(statsError) throw statsError;
-
-    const statMap = {};
-    (stats || []).forEach(item => statMap[String(item.business_id)] = item);
-
-    let views=0, clicks=0, reviews=0, ratingTotal=0;
-
-    (stats || []).forEach(item => {
-      views += Number(item.views || 0);
-      clicks += Number(item.whatsapp_clicks || 0);
-      reviews += Number(item.review_count || 0);
-      if(Number(item.review_count || 0)>0){
-        ratingTotal += Number(item.average_rating || 0) * Number(item.review_count);
-      }
-    });
-
-    document.getElementById("totalViews").textContent=views;
-    document.getElementById("totalClicks").textContent=clicks;
-    document.getElementById("totalReviews").textContent=reviews;
-    document.getElementById("averageRating").textContent=
-      reviews ? (ratingTotal/reviews).toFixed(1)+" / 5" : "0.0";
-
-    const list=document.getElementById("businessList");
-
-    if(!businesses || businesses.length===0){
-      list.innerHTML='<div class="card">अभी आपके अकाउंट से कोई बिजनेस जुड़ा नहीं है। <br><a class="btn" href="my-business.html">बिजनेस जोड़ें</a></div>';
-    }else{
-      list.innerHTML=businesses.map(b=>{
-        const s=statMap[String(b.id)] || {};
-        return `
-          <div class="card business">
-            <h3>${escapeHTML(b.business_name)}</h3>
-            <div class="muted">${escapeHTML(b.category || "")} • ${escapeHTML(b.city || "")}</div>
-            <div class="business-stats">
-              <div>Views<strong>${Number(s.views||0)}</strong></div>
-              <div>WhatsApp<strong>${Number(s.whatsapp_clicks||0)}</strong></div>
-              <div>Reviews<strong>${Number(s.review_count||0)}</strong></div>
-              <div>Rating<strong>${s.average_rating ? Number(s.average_rating).toFixed(1)+" / 5" : "0.0 / 5"}</strong></div>
-            </div>
-            <p>${b.is_approved ? "✅ Approved" : "⏳ Approval Pending"}</p>
-          </div>`;
-      }).join("");
-    }
-
-    document.getElementById("loading").style.display="none";
-    document.getElementById("dashboard").style.display="block";
-    if(window.lucide) lucide.createIcons();
-
-  }catch(error){
-    console.error(error);
-    showError("Dashboard लोड नहीं हुआ: "+escapeHTML(error.message || "Unknown error"));
+  if(!data.session){
+   location.replace("./account.html");
+   return;
   }
+
+  const user=data.session.user;
+
+  const {data:businesses,error:businessError}=await db
+   .from("businesses")
+   .select("id,business_name,category,city,is_approved")
+   .eq("user_id",user.id)
+   .order("id",{ascending:false});
+
+  if(businessError)throw businessError;
+
+  const isProvider=user.user_metadata?.kaamsetu_account_type==="service_provider";
+  const hasBusiness=businesses && businesses.length>0;
+
+  // Customer को Owner Dashboard में प्रवेश नहीं मिलेगा।
+  if(!isProvider && !hasBusiness){
+   location.replace("./dashboard.html");
+   return;
+  }
+
+  document.getElementById("userEmail").textContent=user.email||"";
+
+  if(!hasBusiness){
+   document.getElementById("loading").style.display="none";
+   document.getElementById("dashboard").style.display="block";
+   document.getElementById("businessList").innerHTML=
+    '<div class="card">अभी आपके अकाउंट से कोई बिजनेस जुड़ा नहीं है।<br><a class="btn" href="my-business.html">अपना बिजनेस जोड़ें</a></div>';
+   return;
+  }
+
+  const {data:stats,error:statsError}=await db.rpc("get_my_business_stats");
+  if(statsError)throw statsError;
+
+  const statMap={};
+  (stats||[]).forEach(item=>statMap[String(item.business_id)]=item);
+
+  let views=0,clicks=0,reviews=0,ratingTotal=0;
+
+  (stats||[]).forEach(item=>{
+   const count=Number(item.review_count||0);
+   views+=Number(item.views||0);
+   clicks+=Number(item.whatsapp_clicks||0);
+   reviews+=count;
+   if(count>0)ratingTotal+=Number(item.average_rating||0)*count;
+  });
+
+  document.getElementById("totalViews").textContent=views;
+  document.getElementById("totalClicks").textContent=clicks;
+  document.getElementById("totalReviews").textContent=reviews;
+  document.getElementById("averageRating").textContent=
+   reviews?(ratingTotal/reviews).toFixed(1)+" / 5":"0.0";
+
+  document.getElementById("businessList").innerHTML=businesses.map(b=>{
+   const s=statMap[String(b.id)]||{};
+   return `
+    <div class="card business">
+     <h3>${escapeHTML(b.business_name)}</h3>
+     <div class="muted">${escapeHTML(b.category||"")} • ${escapeHTML(b.city||"")}</div>
+     <div class="business-stats">
+      <div>Views<strong>${Number(s.views||0)}</strong></div>
+      <div>WhatsApp<strong>${Number(s.whatsapp_clicks||0)}</strong></div>
+      <div>Reviews<strong>${Number(s.review_count||0)}</strong></div>
+      <div>Rating<strong>${s.average_rating?Number(s.average_rating).toFixed(1)+" / 5":"0.0 / 5"}</strong></div>
+     </div>
+     <p>${b.is_approved?"✅ Approved":"⏳ Approval Pending"}</p>
+    </div>`;
+  }).join("");
+
+  document.getElementById("loading").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+  if(window.lucide)lucide.createIcons();
+
+ }catch(error){
+  console.error(error);
+  showError("Dashboard लोड नहीं हुआ: "+escapeHTML(error.message||"Unknown error"));
+ }
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[char]);
-}
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
+ if(!confirm("क्या आप Logout करना चाहते हैं?"))return;
+
+ const {error:logError}=await db.rpc("log_my_auth_activity",{p_event_type:"logout"});
+ if(logError)console.warn("Logout history:",logError.message);
+
+ const {error}=await db.auth.signOut();
+ if(error){alert("Logout नहीं हुआ: "+error.message);return;}
+
+ location.replace("./account.html");
+});
 
 loadDashboard();
 </script>
-  <script src="./chat-widget.js"></script>
+<script src="./chat-widget.js"></script>
 </body>
 </html>
