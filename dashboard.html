@@ -5,13 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102c59">
-<title>KAAMSETU | Dashboard</title>
+<title>KAAMSETU | Customer Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fc;color:#17243b;font-family:'Hind Siliguri',sans-serif}
-header{background:#102c59;color:#fff;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#102c59;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font-size:24px;font-weight:800}.logo span{color:#61d6a0}
 header a{color:white;text-decoration:none;font-weight:600}
 .container{width:min(1100px,92%);margin:30px auto}
@@ -26,9 +26,10 @@ header a{color:white;text-decoration:none;font-weight:600}
 .icon{width:48px;height:48px;background:#eaf4f8;border-radius:13px;display:grid;place-items:center;font-size:25px;margin-bottom:12px}
 .card h3{margin:0 0 5px;color:#102c59;font-size:19px}
 .card p{margin:0;color:#64748b;font-size:14px}
-.logout{background:#fff;color:#b42323;border:1px solid #f0dada;padding:10px 16px;border-radius:9px;font:700 14px 'Hind Siliguri';cursor:pointer}
-.status{padding:15px;border-radius:12px;background:#fff;border:1px solid #e5eaf2;margin-bottom:18px;color:#64748b}
+.logout{background:white;color:#b42323;border:1px solid #f0dada;padding:10px 16px;border-radius:9px;font:700 14px 'Hind Siliguri';cursor:pointer}
+.status{padding:15px;border-radius:12px;background:white;border:1px solid #e5eaf2;margin-bottom:18px;color:#64748b}
 footer{text-align:center;color:#64748b;padding:30px 10px}
+#loading{text-align:center;padding:50px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.grid{grid-template-columns:1fr}.hero h1{font-size:25px}}
 </style>
@@ -42,42 +43,30 @@ footer{text-align:center;color:#64748b;padding:30px 10px}
  </div>
 </header>
 
-<main class="container">
+<main class="container" id="mainContent" style="display:none">
  <section class="hero">
-  <h1>👋 आपका Dashboard</h1>
-  <p>KAAMSETU की सभी सुविधाएँ अब एक ही जगह।</p>
-  <div class="user" id="userEmail">आपका अकाउंट लोड हो रहा है...</div>
+  <h1>👋 आपका Customer Dashboard</h1>
+  <p>अपनी जरूरत की Services खोजें और आसानी से Booking करें।</p>
+  <div class="user" id="userEmail"></div>
  </section>
 
- <div class="status" id="status">आपका Dashboard तैयार हो रहा है...</div>
+ <div class="status">✅ Customer अकाउंट में आपका स्वागत है। यहाँ से आप अपनी बुकिंग और सेवाएँ मैनेज कर सकते हैं।</div>
 
- <h2 class="section-title">👤 आपका अकाउंट</h2>
+ <h2 class="section-title">🛍️ Services</h2>
  <div class="grid">
-  <a class="card" href="./account.html"><div class="icon">🔐</div><h3>Login / Account</h3><p>अपना अकाउंट खोलें और Login करें।</p></a>
-  <a class="card" href="./profile.html"><div class="icon">👤</div><h3>My Profile</h3><p>अपनी व्यक्तिगत जानकारी अपडेट करें।</p></a>
-  <a class="card" href="./notifications.html"><div class="icon">🔔</div><h3>Notifications</h3><p>नई सूचनाएँ और अपडेट देखें।</p></a>
- </div>
-
- <h2 class="section-title">🏢 Business Management</h2>
- <div class="grid">
-  <a class="card" href="./my-business.html"><div class="icon">🏪</div><h3>My Business</h3><p>अपना बिजनेस जोड़ें और मैनेज करें।</p></a>
-  <a class="card" href="./my-services.html"><div class="icon">🛠️</div><h3>My Services</h3><p>अपनी Services और फीस मैनेज करें।</p></a>
-  <a class="card" href="./owner-dashboard.html"><div class="icon">📊</div><h3>Owner Dashboard</h3><p>Views, WhatsApp Clicks और Reviews देखें।</p></a>
- </div>
-
- <h2 class="section-title">📅 Booking Management</h2>
- <div class="grid">
+  <a class="card" href="./index.html"><div class="icon">🔎</div><h3>Business Search</h3><p>अपने आसपास के बिजनेस और सर्विस खोजें।</p></a>
   <a class="card" href="./book-service.html"><div class="icon">📅</div><h3>Book a Service</h3><p>उपलब्ध Services देखें और Booking करें।</p></a>
-  <a class="card" href="./owner-bookings.html"><div class="icon">🔔</div><h3>Manage Bookings</h3><p>ग्राहकों की बुकिंग देखें, Confirm, Reject और Complete करें।</p></a>
+  <a class="card" href="./chat-inbox.html"><div class="icon">💬</div><h3>My Chats</h3><p>Service Providers से बातचीत करें।</p></a>
  </div>
 
- <h2 class="section-title">🌐 अन्य सुविधाएँ</h2>
+ <h2 class="section-title">👤 मेरा अकाउंट</h2>
  <div class="grid">
-  <a class="card" href="./index.html"><div class="icon">🔎</div><h3>Business Search</h3><p>पूरे KAAMSETU पर बिजनेस खोजें।</p></a>
-  <a class="card" href="./admin.html"><div class="icon">🛡️</div><h3>Admin Panel</h3><p>केवल अधिकृत Admin के लिए।</p></a>
+  <a class="card" href="./profile.html"><div class="icon">👤</div><h3>My Profile</h3><p>अपनी व्यक्तिगत जानकारी देखें और अपडेट करें।</p></a>
+  <a class="card" href="./notifications.html"><div class="icon">🔔</div><h3>Notifications</h3><p>अपनी Booking और Chat की सूचनाएँ देखें।</p></a>
  </div>
 </main>
 
+<div id="loading">आपका Customer Dashboard लोड हो रहा है...</div>
 <footer>KAAMSETU · हर काम का डिजिटल साथी</footer>
 
 <script>
@@ -87,28 +76,58 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function init(){
  const {data,error}=await db.auth.getSession();
- if(error||!data.session){
-  document.body.innerHTML=`
-   <div style="max-width:500px;margin:100px auto;padding:25px;text-align:center;font-family:sans-serif">
-    <h2>🔐 Login जरूरी है</h2>
-    <p>Dashboard देखने के लिए पहले KAAMSETU में Login करें।</p>
-    <a href="./account.html">Login / Signup करें</a>
-   </div>`;
+
+ if(error || !data.session){
+  location.replace("./account.html");
   return;
  }
- document.getElementById("userEmail").textContent="📧 "+data.session.user.email;
- document.getElementById("status").textContent="✅ आप सफलतापूर्वक Login हैं। सभी सुविधाएँ नीचे उपलब्ध हैं।";
+
+ const user=data.session.user;
+
+ // पहले जाँचें कि यह अकाउंट किसी Business का Owner तो नहीं है।
+ const {data:business,error:businessError}=await db
+  .from("businesses")
+  .select("id")
+  .eq("user_id",user.id)
+  .limit(1)
+  .maybeSingle();
+
+ if(businessError){
+  document.getElementById("loading").textContent=
+   "अकाउंट जाँच नहीं हो सकी: "+businessError.message;
+  return;
+ }
+
+ if(business){
+  location.replace("./owner-dashboard.html");
+  return;
+ }
+
+ // Service Provider को Customer Dashboard में नहीं आने दें।
+ if(user.user_metadata?.kaamsetu_account_type==="service_provider"){
+  location.replace("./index.html");
+  return;
+ }
+
+ document.getElementById("userEmail").textContent="📧 "+(user.email||"");
+ document.getElementById("loading").style.display="none";
+ document.getElementById("mainContent").style.display="block";
 }
+
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
  if(!confirm("क्या आप Logout करना चाहते हैं?"))return;
+
  const {error:logError}=await db.rpc("log_my_auth_activity",{p_event_type:"logout"});
- if(logError){alert("Logout history सेव नहीं हुई: "+logError.message);return;}
+ if(logError) console.warn("Logout history:",logError.message);
+
  const {error}=await db.auth.signOut();
  if(error){alert("Logout नहीं हुआ: "+error.message);return;}
- location.href="./account.html";
+
+ location.replace("./account.html");
 });
+
 init();
 </script>
- <script src="./chat-widget.js"></script>
+<script src="./chat-widget.js"></script>
 </body>
 </html>
